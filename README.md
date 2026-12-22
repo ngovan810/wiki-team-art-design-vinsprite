@@ -1,0 +1,40 @@
+# Wiki team Art & Design Vinsprite
+
+Wiki cho team Art & Design: quy trình từ nhận brief đến bàn giao, cách dùng AI (ChatGPT, Midjourney, Magnific) ở từng bước, prompt mẫu và thư viện skill.
+
+Xem wiki: mở trang GitHub Pages của repo này.
+
+## Cấu trúc
+
+| Thư mục, file | Nội dung |
+|---|---|
+| `index.html` | Trang wiki: flow công việc ở trên, mô tả các bước ở dưới, tab bên trái |
+| `bai/` | Mỗi bài wiki là một file Markdown `.md` |
+| `skills/` | Mỗi skill là một file `.md` (xem `skills/README.md`) |
+| `trang/` | Các trang HTML có sẵn (bản địa hóa XLSX sang Figma, thực hành Sugar Heist) |
+| `data/bai-viet.json` | Danh sách bài lưu sẵn, chỉ dùng khi không gọi được GitHub |
+
+## Đầu mỗi bài
+
+```
+---
+tieu_de: Tên bài
+buoc: 4
+trang_thai: Có bản nháp
+nguoi_viet: Tên bạn
+ghi_chu:
+thu_tu: 5
+---
+```
+
+`buoc`: 1 Nhận brief, 2 Concept, 3 Màn hình, 4 Assets, 5 Marketing, 6 Bàn giao, 0 Quản lý dự án và file, 7 Công cụ AI và lộ trình.
+`trang_thai`: Có bản nháp, Đang viết hoặc Chưa viết.
+
+## Thêm, sửa, xoá bài
+
+- **Thêm bài:** vào tab **Viết bài** (hoặc nút **Thêm bài** trong một bước), viết, bấm **Lưu nháp** để giữ trên máy, rồi **Đăng lên GitHub**. GitHub mở trang tạo file đã điền sẵn, bấm **Commit changes**.
+- **Sửa bài:** mở bài, bấm **Sửa trên GitHub** (sửa thẳng), hoặc **Sửa thành bản nháp** để viết lại trong wiki rồi dán vào GitHub.
+- **Xoá bài:** mở bài, bấm **Xoá trên GitHub**, rồi xác nhận commit.
+- **Bản nháp** chỉ lưu trên trình duyệt của máy đang dùng. Đổi máy hoặc xoá dữ liệu trình duyệt thì mất nháp.
+
+Bài mới hiện trên wiki ngay sau khi commit (GitHub Pages có thể mất 1 đến 2 phút để cập nhật trang).

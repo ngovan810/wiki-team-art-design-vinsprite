@@ -1,0 +1,254 @@
+[
+ {
+  "slug": "cau-truc-thu-muc",
+  "tieu_de": "Cấu trúc thư mục dự án",
+  "buoc": 0,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "quy-uoc-dat-ten-file",
+  "tieu_de": "Quy ước đặt tên file",
+  "buoc": 0,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "prompt-log",
+  "tieu_de": "Prompt log và lưu prompt",
+  "buoc": 0,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 3,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "quan-ly-figma",
+  "tieu_de": "Quản lý file Figma",
+  "buoc": 0,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "Đồng nghiệp gửi bản viết",
+  "thu_tu": 4,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "quan-ly-google-drive",
+  "tieu_de": "Quản lý Google Drive",
+  "buoc": 0,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "Đồng nghiệp gửi bản viết",
+  "thu_tu": 5,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "thu-vien-skill-ai",
+  "tieu_de": "Thư viện skill AI cho junior",
+  "buoc": 0,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "",
+  "thu_tu": 6,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "doc-brief-bang-ai",
+  "tieu_de": "Đọc brief bằng AI",
+  "buoc": 1,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "brief-art-tot-gom-gi",
+  "tieu_de": "Brief art tốt gồm gì",
+  "buoc": 1,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "mau-brief-art",
+  "tieu_de": "Mẫu brief art cho game designer",
+  "buoc": 1,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "",
+  "thu_tu": 3,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "mo-rong-y-tuong-va-cham-huong-style",
+  "tieu_de": "Mở rộng ý tưởng và chấm hướng style",
+  "buoc": 2,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "tim-huong-va-khoa-style-midjourney",
+  "tieu_de": "Tìm hướng và khóa style trên Midjourney",
+  "buoc": 2,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "anh-vi-du-dung-sai",
+  "tieu_de": "Ảnh ví dụ đúng và sai cho style sheet",
+  "buoc": 2,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "",
+  "thu_tu": 3,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "hoan-thien-man-hinh",
+  "tieu_de": "Hoàn thiện các màn hình trong game",
+  "buoc": 3,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "prompt-ui",
+  "tieu_de": "Prompt UI: khung, nút, bảng",
+  "buoc": 3,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "prompt-mau-theo-loai-asset",
+  "tieu_de": "Prompt mẫu theo loại asset",
+  "buoc": 4,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "upscale-va-tach-nen-magnific",
+  "tieu_de": "Tạo asset, upscale và tách nền bằng Magnific",
+  "buoc": 4,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "chuoi-xu-ly-magnific-spaces",
+  "tieu_de": "Chuỗi xử lý Magnific Spaces",
+  "buoc": 4,
+  "trang_thai": "Chưa viết",
+  "ghi_chu": "",
+  "thu_tu": 3,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "quy-trinh-ai-dich-asset",
+  "tieu_de": "Quy trình AI dịch asset",
+  "buoc": 4,
+  "trang_thai": "Đang viết",
+  "ghi_chu": "",
+  "thu_tu": 4,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "icon-anh-store-va-ad",
+  "tieu_de": "Icon, ảnh store và ad",
+  "buoc": 5,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "checklist-truoc-khi-giao-dev",
+  "tieu_de": "Checklist trước khi giao dev",
+  "buoc": 6,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "quy-tac-dung-ai",
+  "tieu_de": "Quy tắc vàng khi dùng AI",
+  "buoc": 7,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 1,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "cong-cu-ai",
+  "tieu_de": "Công cụ AI: ChatGPT, Midjourney, Magnific",
+  "buoc": 7,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 2,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "lo-trinh-junior-den-senior",
+  "tieu_de": "Lộ trình junior đến senior",
+  "buoc": 7,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "",
+  "thu_tu": 3,
+  "loai": "md",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "ban-dia-hoa-xlsx-figma",
+  "tieu_de": "Bản địa hóa art game từ XLSX đến Figma",
+  "buoc": 4,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "Trang HTML có sẵn trong repo",
+  "thu_tu": 5,
+  "loai": "html",
+  "file": "trang/huong-dan.html",
+  "nguoi_viet": ""
+ },
+ {
+  "slug": "thuc-hanh-sugar-heist",
+  "tieu_de": "Sugar Heist: thực hành bản địa hóa",
+  "buoc": 4,
+  "trang_thai": "Có bản nháp",
+  "ghi_chu": "Trang HTML có sẵn trong repo",
+  "thu_tu": 6,
+  "loai": "html",
+  "file": "trang/thuc-hanh-sugar-heist.html",
+  "nguoi_viet": ""
+ }
+]
