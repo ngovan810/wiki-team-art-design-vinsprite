@@ -179,10 +179,10 @@ const STYLES = [
   {id:'casual',  name:'Happy 3D',     d:'Chunky cheerful 3D'},
 ];
 const IMG_CLAY = {}; const STYLE_CACHE = {}; const PREVIEW = {};
-let styleBusy = null;
+let styleBusy = null, STYLE_UI = false;   // STYLE_UI: the style ships its own UI kit (frames drawn 9-slice, buttons 3-slice)
 function preview(id){ if (!PREVIEW[id]) { const i = new Image(); i.src = 'assets/s_'+id+'/preview.webp'; PREVIEW[id] = i; } return PREVIEW[id]; }
 async function applyStyle(id){
-  if (id==='clay') { Object.assign(IMG, IMG_CLAY); CHEF = CLAY_CHEF; SV.style = 'clay'; save(); return; }
+  if (id==='clay') { Object.assign(IMG, IMG_CLAY); CHEF = CLAY_CHEF; STYLE_UI = false; SV.style = 'clay'; save(); return; }
   styleBusy = id;
   try {
     if (!STYLE_CACHE[id]) {
@@ -192,9 +192,9 @@ async function applyStyle(id){
       catch(_) { meta = await fetch('assets/s_'+id+'/meta.json').then(r=>r.json()); }
       const set = {}; const names = Object.keys(meta).filter(k=>k[0]!=='_' && src(k));
       await Promise.all(names.map(n => new Promise(res => { const i = new Image(); i.onload = () => { set[n]=i; res(); }; i.onerror = res; i.src = src(n); })));
-      STYLE_CACHE[id] = {set, chef: meta._chef};
+      STYLE_CACHE[id] = {set, chef: meta._chef, ui: !!meta._ui};
     }
-    Object.assign(IMG, IMG_CLAY, STYLE_CACHE[id].set); CHEF = STYLE_CACHE[id].chef || CLAY_CHEF;
+    Object.assign(IMG, IMG_CLAY, STYLE_CACHE[id].set); CHEF = STYLE_CACHE[id].chef || CLAY_CHEF; STYLE_UI = STYLE_CACHE[id].ui;
     SV.style = id; save();
   } catch(e) { console.warn('style load failed', e); }
   styleBusy = null;
@@ -205,9 +205,22 @@ const wokY = () => feetY() - 500*CK*(1-CHEF[0][2]);
 const counterTop = () => DH - 368;
 
 // ---------- drawing helpers ----------
+const NINE = {u_card:1, u_card_gold:1, u_panel:1};
+// text on cards/panels: dark ink, light ink on the dark velvet frames of Royale Casino
+function INK(k){ const dark = SV.style==='casino' && STYLE_UI; return dark ? ['#fbe7c0','#f2c66d','#ffd36b'][k||0] : ['#5a3018','#9a5a32','#8a5a00'][k||0]; }
+function nine(im, x, y, w, h){
+  const iw = im.width, ih = im.height, c = Math.floor(Math.min(iw, ih)*.3), d = Math.min(c, w*.45, h*.45);
+  const sx = [0, c, iw-c, iw], dx = [x, x+d, x+w-d, x+w], sy = [0, c, ih-c, ih], dy = [y, y+d, y+h-d, y+h];
+  for (let i=0;i<3;i++) for (let j=0;j<3;j++) ctx.drawImage(im, sx[i], sy[j], sx[i+1]-sx[i], sy[j+1]-sy[j], dx[i], dy[j], dx[i+1]-dx[i]+(i<2?1:0), dy[j+1]-dy[j]+(j<2?1:0));
+}
 function img(n, x, y, w, h, o){
   const im = IMG[n]; if (!im) return;
   o = o || {};
+  if (STYLE_UI && NINE[n] && w != null && h != null) {
+    const ax = o.ax==null?.5:o.ax, ay = o.ay==null?.5:o.ay;
+    ctx.save(); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); if (o.a != null) ctx.globalAlpha *= o.a;
+    nine(im, -w*ax, -h*ay, w, h); ctx.restore(); return;
+  }
   if (w == null) w = im.width*(o.s||1);
   if (h == null) h = im.height*(o.s||1)*(w/(im.width*(o.s||1)));
   const ax = o.ax==null?.5:o.ax, ay = o.ay==null?.5:o.ay;
@@ -222,7 +235,7 @@ function img(n, x, y, w, h, o){
 // long pill from a round button image: left cap, stretched centre strip, right cap (no distortion)
 function pill3(n, x, y, w, h){
   const im = IMG[n]; if (!im) return;
-  const iw = im.width, ih = im.height, cap = Math.floor(iw/2) - 2, dw = h*cap/ih, mid = Math.max(0, w - 2*dw);
+  const iw = im.width, ih = im.height, cap = Math.floor(Math.min(iw/2 - 2, ih*.5)), dw = h*cap/ih, mid = Math.max(0, w - 2*dw);
   ctx.drawImage(im, 0, 0, cap, ih, x - w/2, y - h/2, dw, h);
   ctx.drawImage(im, cap, 0, iw - 2*cap, ih, x - w/2 + dw - 1, y - h/2, mid + 2, h);
   ctx.drawImage(im, iw - cap, 0, cap, ih, x + w/2 - dw, y - h/2, dw, h);
@@ -273,7 +286,7 @@ function bigButton(id, label, x, y, w, fn, yellow, disabled){
   const h = w*0.42;
   ctx.save(); ctx.translate(x,y); if (pressed) ctx.scale(.94,.94); if (disabled) ctx.globalAlpha=.5;
   // clay pill made of the round button stretched
-  img(n, 0, 0, w, h*1.25, {});
+  if (STYLE_UI) pill3(n, 0, 0, w, h*1.25); else img(n, 0, 0, w, h*1.25, {});
   clayText(label, 0, -h*.02, h*.42, {fill:'#fff6e4', fill2:'#ffe1b0', stroke: yellow?'#c9761a':'#a3271a'});
   ctx.restore();
   if (!disabled) button(id, x, y, w, h*1.2, fn);
@@ -784,7 +797,7 @@ function drawPlay(){
   drawFlame();
   drawChef();
   drawRimFlames();
-  img('counter', 540, DH, 1404, 368, {ay:1});
+  img('counter', 540, DH, 1404, STYLE_UI ? null : 368, {ay:1});
   // serve button on the counter
   const sb = {x:828, y:DH-100, w:440, h:150};
   const pressed = press && press.id==='serve', k = pressed ? .94 : 1;
@@ -987,8 +1000,8 @@ function drawDraft(o){
     const title = op.kind==='ing' ? (r.pantry[op.k]?'More '+ING[op.k].name:'+ '+ING[op.k].name) : SPICES[op.k].name;
     clayText(title, 0, 20, 40, {});
     const desc = op.kind==='ing' ? ING[op.k].fx : SPICES[op.k].d;
-    wrap(desc, 250, 30).forEach((l,j) => clayText(l, 0, 78 + j*36, 30, {flat:1, fill:'#5a3018'}));
-    clayText(op.kind==='ing'?'INGREDIENT':rare?'RARE SPICE':'SPICE', 0, 182, 24, {flat:1, fill: rare?'#8a5a00':'#9a5a32'});
+    wrap(desc, 250, 30).forEach((l,j) => clayText(l, 0, 78 + j*36, 30, {flat:1, fill:INK()}));
+    clayText(op.kind==='ing'?'INGREDIENT':rare?'RARE SPICE':'SPICE', 0, 182, 24, {flat:1, fill: rare?INK(2):INK(1)});
     ctx.restore();
     button('card'+i, x, yy, 300, 420, () => takeCard(op));
   });
@@ -1131,7 +1144,7 @@ function drawWoks(){
     const y = DH*.3 + i*330, own = SV.woks[w.id], eq = SV.wok===w.id;
     img('u_card', 540, y, 880, 290, {});
     img(w.icon, 230, y, 220, null, {rot: Math.sin(T*2+i)*.05});
-    clayText(w.name, 380, y-70, 50, {align:'left', flat:1, fill:'#5a3018'});
+    clayText(w.name, 380, y-70, 50, {align:'left', flat:1, fill:INK()});
     wrap(w.d, 460, 30).forEach((l,j)=>clayText(l, 380, y-15+j*36, 30, {align:'left', flat:1, fill:'#7a4a2a'}));
     if (eq) clayText('EQUIPPED', 770, y+90, 36, {flat:1, fill:'#3d8a2a'});
     else if (own) bigButton('weq'+i, 'USE', 790, y+85, 220, () => { SV.wok = w.id; save(); }, true);
@@ -1143,7 +1156,7 @@ function drawStallInfo(o){
   const st = STALLS[o.i], built = SV.stalls[st.id];
   img('u_card', 540, DH*.5, 840, 1100);
   img(st.img, 540, DH*.38, 520, null);
-  clayText(st.name, 540, DH*.53, 64, {flat:1, fill:'#5a3018'});
+  clayText(st.name, 540, DH*.53, 64, {flat:1, fill:INK()});
   wrap(st.d, 680, 40).forEach((l,j)=>clayText(l, 540, DH*.59+j*48, 40, {flat:1, fill:'#7a4a2a'}));
   if (built) clayText('OPEN FOR BUSINESS', 540, DH*.68, 42, {flat:1, fill:'#3d8a2a'});
   else bigButton('build', 'BUILD  '+st.cost+' ◉', 540, DH*.69, 460, () => { if (SV.coins>=st.cost) { SV.coins -= st.cost; SV.stalls[st.id]=1; save(); sfx('burp1',1.3,.7); say(st.name+' opened!', 540, DH*.3, 60, 1.8, '#ffe08a'); overlay=null; } }, false, SV.coins<st.cost);
@@ -1162,13 +1175,13 @@ function drawDaily(){
   clayText('DAILY MENU', 540, DH*.12, 90, {});
   clayText(today(), 540, DH*.12+80, 34, {fill:'#ffe9c4'});
   img('u_card', 540, DH*.48, 880, 1060);
-  clayText(m.name+' · Heat 2', 540, DH*.3, 48, {flat:1, fill:'#5a3018'});
+  clayText(m.name+' · Heat 2', 540, DH*.3, 48, {flat:1, fill:INK()});
   clayText('Tonight\'s ingredients', 540, DH*.36, 34, {flat:1, fill:'#7a4a2a'});
   Object.keys(d.pantry).forEach((k,i)=> img(k+'_raw', 380+i*160, DH*.42, 110, null));
   clayText('House spices', 540, DH*.49, 34, {flat:1, fill:'#7a4a2a'});
-  d.spices.forEach((k,i)=>{ img(SPICES[k].icon, 420+i*240, DH*.555, 110, null); clayText(SPICES[k].name, 420+i*240, DH*.61, 28, {flat:1, fill:'#5a3018'}); });
+  d.spices.forEach((k,i)=>{ img(SPICES[k].icon, 420+i*240, DH*.555, 110, null); clayText(SPICES[k].name, 420+i*240, DH*.61, 28, {flat:1, fill:INK()}); });
   const dd = SV.daily.date===today() ? SV.daily : {};
-  clayText('Today\'s best: '+(dd.best||0)+' coins', 540, DH*.67, 34, {flat:1, fill:'#5a3018'});
+  clayText('Today\'s best: '+(dd.best||0)+' coins', 540, DH*.67, 34, {flat:1, fill:INK()});
   clayText(dd.claimed ? 'Reward claimed, play for a high score' : 'Survive it once for +150 coins', 540, DH*.71, 30, {flat:1, fill:'#b06a20'});
   bigButton('dgo', 'COOK!', 540, DH*.82, 420, startDaily);
   bigButton('dclose', 'BACK', 540, DH*.91, 360, () => { overlay = null; }, true);
