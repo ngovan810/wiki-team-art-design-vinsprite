@@ -1,0 +1,42 @@
+{
+"knit-paws": {
+"stylevn": "Crochet pets (amigurumi)",
+"status": "Playable",
+"desc": "Knitting puzzle: pick the right yarn spool to knit sweaters for pets. A crochet / needle felt style switch is in Settings."
+},
+"wok-and-roar": {
+"stylevn": "Stop-motion clay (+8 switchable styles)",
+"status": "Playable",
+"desc": "Catch food with the wok, toss to cook, tap SERVE to feed hungry monsters. Switch art style in-game: clay, felt, paper, wood, vinyl, porcelain, Mob Toy 3D, Royale Casino, Happy 3D."
+},
+"whirlbash": {
+"stylevn": "Hyper-casual 3D",
+"status": "Playable",
+"desc": "Hold and drag to spin, sweeping red soldiers into the ring; release to hurl the whole ring at the fortress."
+},
+"floatie-bash": {
+"stylevn": "Inflatable",
+"status": "Playable",
+"desc": "Hold to pump your float (+1 air), swipe to dash. The bigger number pushes the opponent back; falling out of the pool loses. 10 levels + boss."
+},
+"keepfall": {
+"stylevn": "Voxel",
+"status": "Playable",
+"desc": "Drag onto a block, then release to throw a rock and break it; loose parts fall, and each block landing on an enemy is 1 hit. 24 castles, 3 lands."
+},
+"torchbound": {
+"stylevn": "Dark fantasy",
+"status": "Playable",
+"desc": "Drag the lantern light onto ghosts to burn them; ghosts that reach you steal oil, and oil is the size of your light. 3 crypts + bosses."
+},
+"kintsugi-rush": {
+"stylevn": "Glazed porcelain",
+"status": "Playable",
+"desc": "Porcelain shards fly up and fall; drag them into the right gap before they hit the table, and finished seams turn into kintsugi gold lines. Combos and Gold Rush."
+},
+"crowd-tide": {
+"stylevn": "Hyper-casual 3D",
+"status": "Playable",
+"desc": "Drag to tilt the whole island so the blue crowd slides like a tide through x2/x3 gates and red soldiers; edges without walls drop people. Bring the castle to 0 to win."
+}
+}
