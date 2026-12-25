@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Keepfall</title>
+<meta name="claude:search" content="Keepfall is a voxel castle-smashing game. Drag onto a block of the castle and let go to throw a rock: the block breaks, anything cut loose from the ground falls, and every falling block that lands on an enemy is one hit. A preview shows exactly what will fall and how many hits each soldier takes. 24 castles in 3 lands, kings, archers, special rocks, shop and a daily castle.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#1d4f8c;touch-action:none}
+body{font-family:'Lilita One',system-ui,sans-serif;color:#fff}
+#app{position:relative;height:100%;max-width:calc(100vh*0.5625);margin:0 auto;overflow:hidden;background:#64b5f6 url(a/sky.jpg) center top/cover no-repeat}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;pointer-events:none}
+.txt{font-weight:700;color:#fff;-webkit-text-stroke:3px #3b2412;paint-order:stroke fill;text-shadow:0 2px 0 #3b2412,0 4px 5px rgba(0,0,0,.35);letter-spacing:.5px}
+#hud{left:0;right:0;top:0;height:120px;display:none}
+#hearts{position:absolute;display:flex;gap:2px;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#hearts i{width:30px;height:27px;background:url(a/ui/heart.webp) center/contain no-repeat}
+#hearts i.off{background-image:url(a/ui/heart0.webp)}
+#sign{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:176px;height:82px;background:url(a/ui/sign.webp) center/100% 100% no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:21px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+#coins{position:absolute;right:12px;top:14px;display:flex;align-items:center;gap:6px;font-size:25px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+#coins i{width:34px;height:34px;background:url(a/ui/coin.webp) center/contain no-repeat}
+#foes{position:absolute;left:12px;top:14px;display:flex;align-items:center;gap:6px;font-size:22px}
+#foes i{width:34px;height:34px;background:url(a/ui/skull.webp) center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#pauseB{position:absolute;right:12px;top:56px;width:40px;height:40px;background:url(a/ui/pause.webp) center/contain no-repeat;border:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#bar{left:6px;right:6px;bottom:8px;height:104px;background:url(a/ui/plank.webp) center/100% 100% no-repeat;display:none;align-items:center;justify-content:center;gap:8px;padding:0 26px;filter:drop-shadow(0 -2px 6px rgba(0,0,0,.35))}
+.slot{position:relative;width:70px;height:70px;background:url(a/ui/slot.webp) center/100% 100% no-repeat;pointer-events:auto;cursor:pointer;border:0;transition:transform .1s}
+.slot.sel{background-image:url(a/ui/slotsel.webp);transform:translateY(-6px) scale(1.06)}
+.slot.off{filter:grayscale(1) brightness(.6)}
+.slot b{position:absolute;inset:9px;background:center/contain no-repeat}
+.slot span{position:absolute;right:2px;bottom:-4px;font-size:21px}
+#rocksLbl{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);font-size:18px;display:none}
+#labels{left:0;top:0;right:0;bottom:0;overflow:hidden}
+.lab{position:absolute;transform:translate(-50%,-100%);font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:2px}
+.hp{display:flex;gap:1px}.hp i{width:13px;height:12px;background:url(a/ui/heart.webp) center/contain no-repeat}
+.hp i.off{background-image:url(a/ui/heart0.webp)}
+.dmg{font-size:22px;color:#ff5040;-webkit-text-stroke:3px #3b0a06}
+.dmg.kill{color:#fff}
+.dmg.kill::before{content:'';display:inline-block;width:26px;height:26px;margin-right:2px;vertical-align:-6px;background:url(a/ui/skull.webp) center/contain no-repeat}
+.timer{font-size:20px;color:#ffe066}
+.timer.hot{color:#ff5a4a;animation:pulse .3s infinite alternate}
+@keyframes pulse{to{transform:translate(-50%,-100%) scale(1.25)}}
+.pop{position:absolute;transform:translate(-50%,-50%);font-size:24px;animation:popup 1s forwards}
+@keyframes popup{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+#combo{left:50%;top:22%;transform:translate(-50%,-50%) rotate(-6deg);font-size:46px;color:#ffd23a;-webkit-text-stroke:5px #6a2a08;text-align:center;line-height:1;opacity:0}
+#combo.on{animation:combo 1.1s forwards}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.3)}15%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.2)}25%{transform:translate(-50%,-50%) rotate(-6deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) rotate(-6deg) scale(1)}}
+#aimInfo{font-size:19px;transform:translate(-50%,-100%);white-space:nowrap}
+#hand{width:76px;height:76px;background:url(a/ui/hand.webp) center/contain no-repeat;transform:translate(-30%,-6%);display:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));z-index:6}
+#tip{left:50%;bottom:150px;transform:translateX(-50%);font-size:20px;text-align:center;width:92%;display:none}
+.coinfly{position:absolute;width:26px;height:26px;background:url(a/ui/coin.webp) center/contain no-repeat;transition:all .6s cubic-bezier(.5,-0.3,.7,1);z-index:7}
+/* screens */
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+.scr.on{display:flex}
+.dim{background:rgba(20,30,50,.45)}
+.panel{position:relative;width:min(92%,420px);background:url(a/ui/panel.webp) center/100% 100% no-repeat;padding:44px 34px 36px;display:flex;flex-direction:column;align-items:center;gap:10px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.panel h2{font-size:34px;margin-bottom:2px}
+.btn{border:0;cursor:pointer;pointer-events:auto;background:url(a/ui/btngreen.webp) center/100% 100% no-repeat;height:66px;min-width:210px;padding:0 26px 6px;font-family:inherit;font-size:28px;color:#fff;-webkit-text-stroke:3px #1d4a12;paint-order:stroke fill;font-weight:700;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transition:transform .08s}
+.btn:active{transform:scale(.94)}
+.btn.o{background-image:url(a/ui/btnorange.webp);-webkit-text-stroke-color:#6a3006}
+.btn.sm{height:52px;min-width:150px;font-size:22px}
+.btn.off{filter:grayscale(1) brightness(.7)}
+#title .logo{font-size:64px;color:#ffd23a;-webkit-text-stroke:6px #4a1f06;letter-spacing:2px;transform:rotate(-4deg);margin-bottom:6px}
+#title .sub{font-size:20px;margin-bottom:26px}
+#title .col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.stars{display:flex;gap:6px;margin:2px 0 6px}
+.stars i{width:56px;height:56px;background:url(a/ui/star0.webp) center/contain no-repeat}
+.stars i.on{background-image:url(a/ui/star.webp);animation:starIn .4s backwards}
+@keyframes starIn{0%{transform:scale(2.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dark{color:#fff;font-size:21px;text-align:center}
+#lands{display:flex;gap:6px;margin-bottom:4px}
+#grid{display:grid;grid-template-columns:repeat(4,64px);gap:10px 10px;margin:6px 0 8px}
+.lv{position:relative;width:64px;height:64px;background:url(a/ui/slot.webp) center/100% 100% no-repeat;border:0;cursor:pointer;font-family:inherit;font-size:24px;color:#fff;-webkit-text-stroke:3px #3b2412;paint-order:stroke fill;font-weight:700}
+.lv.lock{filter:grayscale(1) brightness(.55)}
+.lv.boss::after{content:'';position:absolute;top:-14px;right:-10px;width:30px;height:30px;background:url(a/ui/crown.webp) center/contain no-repeat}
+.lv .st{position:absolute;left:0;right:0;bottom:-11px;display:flex;justify-content:center}
+.lv .st i{width:17px;height:17px;background:url(a/ui/star0.webp) center/contain no-repeat}.lv .st i.on{background-image:url(a/ui/star.webp)}
+.shopItem{display:flex;align-items:center;gap:10px;width:100%;background:rgba(40,20,8,.35);border-radius:8px;padding:6px 8px}
+.shopItem b{width:46px;height:46px;background:center/contain no-repeat;flex:none}
+.shopItem div{flex:1;font-size:18px;line-height:1.05}
+.shopItem small{display:block;font-size:14px;color:#ffe9b8;-webkit-text-stroke:3px #3b2412}
+.shopItem button{min-width:92px;height:44px;font-size:19px;padding:0 10px 4px}
+.cost::before{content:'';display:inline-block;width:20px;height:20px;vertical-align:-3px;margin-right:3px;background:url(a/ui/coin.webp) center/contain no-repeat}
+#rules .rule{display:flex;align-items:center;gap:10px;width:100%;font-size:19px;line-height:1.1}
+#rules .rule em{font-style:normal;font-size:32px;color:#ffd23a;width:30px;text-align:center}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:20;background:#4c9fe3}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="labels" class="ui"></div>
+  <div id="hearts" class="ui"></div>
+  <div id="hud" class="ui">
+        <div id="sign" class="txt">CASTLE 1</div>
+    <div id="coins" class="txt"><i></i><span id="coinN">0</span></div>
+    <div id="foes" class="txt"><i></i><span id="foeN">0</span></div>
+    <button id="pauseB"></button>
+  </div>
+  <div id="combo" class="ui txt"></div>
+  <div id="tip" class="ui txt"></div>
+  <div id="hand" class="ui"></div>
+  <div id="rocksLbl" class="ui txt">ROCKS 5</div>
+  <div id="bar" class="ui"></div>
+
+  <div id="title" class="scr">
+    <div class="logo txt">KEEPFALL</div>
+    <div class="sub txt">Cut it loose. Let it fall.</div>
+    <div class="col">
+      <button class="btn" id="bPlay">PLAY</button>
+      <div class="row"><button class="btn o sm" id="bMap">CASTLES</button><button class="btn o sm" id="bShop">SHOP</button></div>
+      <button class="btn o sm" id="bDaily">DAILY CASTLE</button>
+      <button class="btn o sm" id="bRules">HOW IT WORKS</button>
+    </div>
+  </div>
+  <div id="map" class="scr dim"><div class="panel">
+    <h2 class="txt" id="landName">Green Vale</h2>
+    <div id="lands"></div>
+    <div id="grid"></div>
+    <button class="btn o sm" data-close>BACK</button>
+  </div></div>
+  <div id="shop" class="scr dim"><div class="panel">
+    <h2 class="txt">SHOP</h2>
+    <div class="txt dark" id="shopCoins"></div>
+    <div id="shopList" style="width:100%;display:flex;flex-direction:column;gap:7px"></div>
+    <button class="btn o sm" data-close>BACK</button>
+  </div></div>
+  <div id="rules" class="scr dim"><div class="panel">
+    <h2 class="txt">HOW IT WORKS</h2>
+    <div class="rule txt"><em>1</em>Drag onto a block, let go: the rock breaks it.</div>
+    <div class="rule txt"><em>2</em>Anything no longer joined to the ground falls.</div>
+    <div class="rule txt"><em>3</em>Each block that lands on an enemy = 1 hit.</div>
+    <div class="rule txt"><em>4</em>An enemy that drops 2+ cells = 1 hit.</div>
+    <div class="rule txt"><em>!</em>Hold your finger: red blocks will fall, the number is the hits.</div>
+    <button class="btn sm" data-close>GOT IT</button>
+  </div></div>
+  <div id="result" class="scr dim"><div class="panel">
+    <h2 class="txt" id="resT">CASTLE FALLS!</h2>
+    <div class="stars" id="resStars"><i></i><i></i><i></i></div>
+    <div class="txt dark" id="resInfo"></div>
+    <div class="row"><button class="btn o sm" id="resRetry">RETRY</button><button class="btn sm" id="resNext">NEXT</button></div>
+    <button class="btn o sm" id="resMenu" style="min-width:120px">MENU</button>
+  </div></div>
+  <div id="pause" class="scr dim"><div class="panel">
+    <h2 class="txt">PAUSED</h2>
+    <button class="btn" id="pResume">RESUME</button>
+    <button class="btn o sm" id="pRetry">RETRY</button>
+    <button class="btn o sm" id="pRules">HOW IT WORKS</button>
+    <button class="btn o sm" id="pMenu">MENU</button>
+  </div></div>
+  <div id="load" class="txt">Loading…</div>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

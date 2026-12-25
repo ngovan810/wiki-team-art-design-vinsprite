@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1b1730">
+<title>Wok &amp; Roar</title>
+<meta name="claude:search" content="Wok &amp; Roar is a claymation action game played in portrait on a phone or with a mouse. You toss a sizzling wok to cook dumplings, chillies and noodles in the flame, then flick the whole wok to feed a parade of hungry clay monsters marching on your night-market stall. It looks like a stop-motion plasticine film with warm lantern light. Arcade cooking battle, roguelite wave defense.">
+<style>
+@font-face{font-family:'Lilita';src:url(assets/lilita.woff2) format('woff2');font-display:block}
+html,body{margin:0;height:100%;background:#120f1f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block;width:100vw;height:100vh;height:100dvh}
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fbe9c6;font:22px 'Lilita',system-ui,sans-serif;letter-spacing:1px;background:radial-gradient(circle at 50% 60%,#3a2a3a,#120f1f 70%)}
+#boot .bar{width:220px;height:14px;border-radius:9px;background:#3b2618;margin-top:14px;box-shadow:inset 0 2px 3px #0008;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(#ffb347,#e2552b);border-radius:9px}
+</style>
+</head>
+<body>
+<div id="boot"><div>Heating the wok…</div><div class="bar"><i id="bootbar"></i></div></div>
+<canvas id="c"></canvas>
+<script src="game.js"></script>
+</body>
+</html>

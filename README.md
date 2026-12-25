@@ -12,6 +12,7 @@ Xem wiki: mở trang GitHub Pages của repo này.
 | `bai/` | Mỗi bài wiki là một file Markdown `.md` |
 | `skills/` | Mỗi skill là một file `.md` (xem `skills/README.md`) |
 | `trang/` | Các trang HTML có sẵn (bản địa hóa XLSX sang Figma, thực hành Sugar Heist) |
+| `thu-vien-style/` | Thư viện style art: 36 art style, 12 UI kit, game chơi thử (`play/`). Mở từ nhóm tab **Thư viện style** bên trái |
 | `data/bai-viet.json` | Danh sách bài lưu sẵn, chỉ dùng khi không gọi được GitHub |
 
 ## Đầu mỗi bài

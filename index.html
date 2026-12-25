@@ -21,6 +21,8 @@ button { font: inherit; color: inherit; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .top h1 { margin: 0; font-size: 18px; font-weight: 600; }
 .top .meta { color: var(--muted); font-size: 13px; }
+.style-frame { width: 100%; height: calc(100vh - 120px); min-height: 600px; border: 1px solid var(--line); border-radius: var(--radius); background: #111; }
+.flow-wrap[hidden] { display: none; }
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 56px); }
 nav.tabs { border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
 nav.tabs .nhom { font-size: 12px; color: var(--muted); margin: 14px 8px 4px; text-transform: uppercase; letter-spacing: .04em; }
@@ -136,6 +138,10 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     <button type="button" data-go="buoc/0">Quản lý dự án và file</button>
     <button type="button" data-go="buoc/7">Công cụ AI và lộ trình</button>
     <button type="button" data-go="skill">Thư viện skill</button>
+    <div class="nhom">Thư viện style</div>
+    <button type="button" data-go="style/art">Art style</button>
+    <button type="button" data-go="style/ui">UI kit</button>
+    <button type="button" data-go="style/play">Game chơi thử</button>
     <div class="nhom">Theo dõi và viết bài</div>
     <button type="button" data-go="danh-sach">Danh sách bài</button>
     <button type="button" data-go="viet-bai">Viết bài</button>
@@ -609,6 +615,13 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
 
   // ---------- Điều hướng ----------
   function route() { return decodeURIComponent((location.hash || '#tong-quan').slice(1)) || 'tong-quan'; }
+  // Thư viện style art: trang riêng trong thu-vien-style/, nhúng vào đây theo tab
+  function manStyle(tab) {
+    const ten = { art: 'Art style', ui: 'UI kit', play: 'Game chơi thử' };
+    if (!ten[tab]) tab = 'art';
+    return '<div class="crumb">Thư viện style · ' + ten[tab] + ' · <a href="thu-vien-style/?tab=' + tab + '" target="_blank" rel="noopener">Mở toàn màn hình</a></div>' +
+      '<iframe class="style-frame" title="Thư viện style: ' + ten[tab] + '" src="thu-vien-style/?embed=1&tab=' + tab + '"></iframe>';
+  }
   function hienThi() {
     const r = route(), v = $('#view');
     let h;
@@ -618,8 +631,10 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     else if (r.startsWith('skill/')) h = manMotSkill(r.slice(6));
     else if (r === 'danh-sach') h = manDanhSach();
     else if (r === 'viet-bai') h = manVietBai();
+    else if (r.startsWith('style/')) h = manStyle(r.slice(6));
     else h = manTongQuan();
     v.innerHTML = h;
+    document.querySelector('.flow-wrap').hidden = r.startsWith('style/');
     veFlow(r);
     if (r === 'viet-bai') { const t = $('#f-noi-dung'); if (t) $('#xem-truoc').innerHTML = markdown(t.value); }
     window.scrollTo({ top: 0 });

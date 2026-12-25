@@ -1,0 +1,61 @@
+{
+  "name": "Thú móc len (Magnific, 25/12/2026)",
+  "defaultOn": true,
+  "images": {
+    "background": "background.jpg",
+    "spool": "spool.png",
+    "spoolTop": "spoolTop.png",
+    "card": "card.png",
+    "board": "board.png",
+    "tray": "tray.png",
+    "btn": "btn.png",
+    "stitch": "stitch.png",
+    "ui_plate": "ui_plate.png",
+    "ui_ring": "ui_ring.png",
+    "ui_bar": "ui_bar.png",
+    "ui_pill": "ui_pill.png",
+    "ui_tag": "ui_tag.png",
+    "ui_ribbon": "ui_ribbon.png",
+    "ui_home": "ui_home.png",
+    "ui_gear": "ui_gear.png",
+    "barfill": "barfill.png",
+    "ui_ribbonG": "ui_ribbonG.png"
+  },
+  "pets": {
+    "cat": "pets/cat.png",
+    "dog": "pets/dog.png",
+    "penguin": "pets/penguin.png",
+    "fox": "pets/fox.png",
+    "bunny": "pets/bunny.png",
+    "bear": "pets/bear.png"
+  },
+  "petBody": {
+    "default": [
+      0.5,
+      0.7,
+      0.3,
+      0.17
+    ]
+  },
+  "sounds": {
+    "tap": "tap.wav",
+    "stitch": "stitch.wav",
+    "done": "done.wav",
+    "bad": "bad.wav",
+    "row": "row.wav",
+    "win": "win.wav",
+    "lose": "lose.wav",
+    "thaw": "thaw.wav",
+    "unlock": "unlock.wav",
+    "boost": "boost.wav"
+  },
+  "volume": {
+    "stitch": 0.6
+  },
+  "music": "",
+  "musicVolume": 0.35,
+  "bgFit": [
+    1.3,
+    -4
+  ]
+}

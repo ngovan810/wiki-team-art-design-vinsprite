@@ -1,0 +1,78 @@
+{
+  "name": "Thú len nỉ (Magnific, 27/11/2026)",
+  "defaultOn": true,
+  "images": {
+    "background": "background.png",
+    "spool": "spool.png",
+    "spoolTop": "spoolTop.png"
+  },
+  "pets": {
+    "cat": "pets/cat.png",
+    "dog": "pets/dog.png",
+    "penguin": "pets/penguin.png",
+    "fox": "pets/fox.png",
+    "bunny": "pets/bunny.png",
+    "bear": "pets/bear.png"
+  },
+  "petBody": {
+    "default": [
+      0.5,
+      0.7,
+      0.3,
+      0.17
+    ],
+    "cat": [
+      0.5,
+      0.72,
+      0.3,
+      0.15
+    ],
+    "dog": [
+      0.5,
+      0.72,
+      0.3,
+      0.15
+    ],
+    "penguin": [
+      0.5,
+      0.66,
+      0.31,
+      0.19
+    ],
+    "fox": [
+      0.43,
+      0.71,
+      0.23,
+      0.14
+    ],
+    "bunny": [
+      0.5,
+      0.71,
+      0.32,
+      0.15
+    ],
+    "bear": [
+      0.5,
+      0.7,
+      0.31,
+      0.17
+    ]
+  },
+  "sounds": {
+    "tap": "tap.wav",
+    "stitch": "stitch.wav",
+    "done": "done.wav",
+    "bad": "bad.wav",
+    "row": "row.wav",
+    "win": "win.wav",
+    "lose": "lose.wav",
+    "thaw": "thaw.wav",
+    "unlock": "unlock.wav",
+    "boost": "boost.wav"
+  },
+  "volume": {
+    "stitch": 0.6
+  },
+  "music": "",
+  "musicVolume": 0.35
+}
