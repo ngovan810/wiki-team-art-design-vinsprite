@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Crowd Tide</title>
+<meta name="claude:search" content="Crowd Tide is a 3D hyper-casual crowd game. Drag to tilt a floating stone island so your blue crowd slides like a tide through multiplier gates, picks up grey people and crushes red armies and the red castle. Careful: open edges drop people into the sky. Upgrades, a sky village that grows with every person you save, daily tide.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#1f6fd6;touch-action:none}
+body{font-family:'Nunito',system-ui,sans-serif;color:#2b3a66}
+#app{position:relative;height:100%;max-width:calc(100vh*0.5625);margin:0 auto;overflow:hidden}
+#sky{position:absolute;inset:0;background:#2f8df0 url(a/sky.jpg) center/cover no-repeat;transition:filter .6s}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;pointer-events:none}
+.t{font-family:'Lilita One';color:#fff;paint-order:stroke fill}
+/* glossy pills from the UI kit, 3-slice */
+.pill{display:flex;align-items:center;justify-content:center;border-style:solid;border-width:0 calc(var(--h)*.5);border-image:url(a/ui/pillo.webp) 0 128 fill / 0 calc(var(--h)*.5) stretch;height:var(--h);font-family:'Lilita One';color:#fff;-webkit-text-stroke:2px #a8480a;paint-order:stroke fill;text-shadow:0 2px 0 #a8480a}
+#hud{left:0;right:0;top:0;padding:12px 12px 0;display:flex;align-items:flex-start;justify-content:space-between}
+#lvl{--h:42px;font-size:21px;min-width:132px;padding:0 4px;margin-top:2px}
+#coins{position:relative;--h:38px;height:38px;min-width:118px;margin-top:4px;border-style:solid;border-width:0 19px;border-image:url(a/ui/darkpill.webp) 0 140 fill / 0 19px stretch;font-family:'Lilita One';font-size:20px;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-left:24px;text-shadow:0 2px 0 #0b1a3a}
+#coins::before{content:'';position:absolute;left:-30px;top:-7px;width:50px;height:50px;background:url(a/ui/coin.webp) center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,40,.35))}
+.rb{width:48px;height:48px;background:center/contain no-repeat;pointer-events:auto;border:0;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,40,.35))}
+#pause{background-image:url(a/ui/pause.webp)}
+/* number badges that float over the world */
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bd{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;--h:30px;height:var(--h);min-width:calc(var(--h)*1.6);padding:0 2px;border-style:solid;border-width:0 calc(var(--h)*.45);border-image:url(a/ui/badger.webp) 0 68 fill / 0 calc(var(--h)*.45) stretch;font-family:'Lilita One';font-size:calc(var(--h)*.64);color:#fff;-webkit-text-stroke:1.6px #8a1208;paint-order:stroke fill;text-shadow:0 2px 0 #8a1208;white-space:nowrap;filter:drop-shadow(0 3px 2px rgba(0,0,40,.3));will-change:transform}
+.bd.b{border-image-source:url(a/ui/badgeb.webp);-webkit-text-stroke-color:#0d3f8f;text-shadow:0 2px 0 #0d3f8f;--h:40px}
+.bd.big{--h:38px}.bd.king{--h:44px}
+.bd.castle{--h:42px}
+.bd.ok{animation:thump .45s ease-in-out infinite}
+.bd.shield{filter:grayscale(1) brightness(1.05) drop-shadow(0 3px 2px rgba(0,0,40,.3))}
+.gl{position:absolute;left:0;top:0;font-family:'Lilita One';color:#fff;font-size:44px;-webkit-text-stroke:3.5px #0d4aa8;paint-order:stroke fill;text-shadow:0 3px 0 #0d4aa8,0 6px 10px rgba(0,20,80,.3);white-space:nowrap;will-change:transform}
+.gl.g{-webkit-text-stroke-color:#1c7a12;text-shadow:0 3px 0 #1c7a12,0 6px 10px rgba(0,40,0,.3)}
+.gl.r{-webkit-text-stroke-color:#a8160b;text-shadow:0 3px 0 #a8160b,0 6px 10px rgba(80,0,0,.3)}
+.tag{position:absolute;left:0;top:0;--h:40px;padding:0 6px;font-size:21px;white-space:nowrap}
+.tag::after{content:'';position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:10px solid transparent;border-top:13px solid #e8730e;border-bottom:0}
+@keyframes thump{50%{scale:1.14}}
+@keyframes bob{50%{translate:0 -7px}}
+.bob{animation:bob .7s ease-in-out infinite}
+.fly{position:absolute;left:0;top:0;font-family:'Lilita One';font-size:24px;color:#fff;-webkit-text-stroke:2px #0d3f8f;paint-order:stroke fill;text-shadow:0 2px 0 #0d3f8f;pointer-events:none;white-space:nowrap}
+.fly.r{-webkit-text-stroke-color:#8a1208;text-shadow:0 2px 0 #8a1208}
+/* banner tips */
+#tip{left:4%;right:4%;top:66px;height:92px;display:flex;align-items:center;justify-content:center;background:url(a/ui/ribbon.webp) center/100% 100% no-repeat;padding:0 16% 18px;text-align:center;font-family:'Lilita One';font-size:20px;line-height:1.05;color:#fff;-webkit-text-stroke:2px #a8480a;paint-order:stroke fill;text-shadow:0 2px 0 #a8480a;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 4px 3px rgba(0,0,40,.3))}
+#tip.on{opacity:1;transform:scale(1)}
+#big{left:0;right:0;top:40%;text-align:center;font-family:'Lilita One';font-size:52px;color:#ffe23a;-webkit-text-stroke:4px #b23a0e;paint-order:stroke fill;text-shadow:0 5px 0 #b23a0e,0 8px 18px rgba(80,20,0,.35);opacity:0;transform:scale(.5) rotate(-5deg);transition:opacity .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
+#big.on{opacity:1;transform:scale(1) rotate(-5deg)}
+#hand{width:70px;height:74px;background:url(a/ui/hand.webp) center/contain no-repeat;display:none;filter:drop-shadow(0 4px 3px rgba(0,0,40,.35));z-index:3}
+#htxt{left:0;right:0;text-align:center;font-family:'Lilita One';font-size:30px;color:#fff;-webkit-text-stroke:3px #0d3f8f;paint-order:stroke fill;text-shadow:0 3px 0 #0d3f8f;display:none}
+#stick{width:56px;height:46px;background:url(a/ui/arrow.webp) center/contain no-repeat;display:none;transform-origin:20% 50%;filter:drop-shadow(0 3px 2px rgba(0,0,40,.35))}
+#knob{width:26px;height:26px;border-radius:50%;background:url(a/ui/badgew.webp) center/100% 100%;display:none}
+/* screens */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto}
+.screen.on{display:flex}
+#home{justify-content:space-between;padding:6vh 14px 4vh;background:linear-gradient(rgba(10,40,120,0),rgba(10,40,120,.35))}
+#logo{width:92%;max-width:430px;aspect-ratio:900/506;background:url(a/ui/logo.webp) center/contain no-repeat;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,20,80,.35))}
+.btn{border:0;background:none;cursor:pointer;font-family:'Lilita One';color:#fff;--h:62px;height:var(--h);min-width:200px;padding:0 8px;border-style:solid;border-width:0 calc(var(--h)*.5);border-image:url(a/ui/pillg.webp) 0 128 fill / 0 calc(var(--h)*.5) stretch;font-size:26px;text-shadow:0 3px 0 #1f6a12;-webkit-text-stroke:2px #1f6a12;paint-order:stroke fill;filter:drop-shadow(0 4px 3px rgba(0,20,60,.35));display:flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.95)}
+.btn.o{border-image-source:url(a/ui/pillo.webp);text-shadow:0 3px 0 #a8480a;-webkit-text-stroke-color:#a8480a}
+.btn.b{border-image-source:url(a/ui/pillb.webp);text-shadow:0 3px 0 #0d3f8f;-webkit-text-stroke-color:#0d3f8f}
+.btn.s{--h:50px;font-size:20px;min-width:0;flex:1}
+.btn i{width:28px;height:28px;background:center/contain no-repeat;flex:none}
+#play{--h:84px;font-size:36px;min-width:250px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.06}}
+#ups{display:flex;gap:8px;width:100%;max-width:400px}
+.card{flex:1;min-width:0;background-color:transparent;aspect-ratio:480/584;background:url(a/ui/card.webp) center/100% 100% no-repeat;border:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9% 5% 8%;cursor:pointer;filter:drop-shadow(0 4px 3px rgba(0,20,60,.3))}
+.card b{font-family:'Lilita One';font-weight:400;font-size:17px;color:#1d4fa8}
+.card .ic{width:62%;aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,40,.25))}
+.card small{font-size:11px;text-align:center;line-height:1.1;font-weight:900;color:#4a5a80}
+.cost{display:flex;align-items:center;gap:3px;font-family:'Lilita One';font-size:17px;--h:30px;height:30px;border-style:solid;border-width:0 15px;border-image:url(a/ui/pillg.webp) 0 128 fill / 0 15px stretch;padding:0 1px;color:#fff;text-shadow:0 2px 0 #1f6a12}
+.cost.no{filter:saturate(.15) brightness(.78)}
+.cost i{width:18px;height:18px;background:url(a/ui/coin.webp) center/contain no-repeat}
+.row{display:flex;gap:8px;width:100%;max-width:400px}
+.pop{width:88%;max-width:350px;border-style:solid;border-width:30px;border-image:url(a/ui/panel.webp) 92 fill / 30px stretch;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 2px;animation:popin .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 8px 10px rgba(0,20,60,.4))}
+@keyframes popin{from{scale:.5;opacity:0}}
+.pop h2{font-family:'Lilita One';font-weight:400;font-size:38px;color:#ffe23a;-webkit-text-stroke:3px #b23a0e;paint-order:stroke fill;text-shadow:0 3px 0 #b23a0e;margin-top:-4px}
+.pop p{font-weight:900;color:#4a5a80;text-align:center;font-size:15px;line-height:1.2}
+.stars{display:flex;gap:2px;align-items:flex-end}.stars i{width:64px;height:64px;background:url(a/ui/stargrey.webp) center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,40,.25))}.stars i.on{background-image:url(a/ui/star.webp);animation:popin .4s cubic-bezier(.3,1.8,.5,1) both}.stars i:nth-child(2){width:82px;height:82px}.stars i:nth-child(2).on{animation-delay:.15s}.stars i:nth-child(3).on{animation-delay:.3s}
+.gain{display:flex;align-items:center;gap:6px;font-family:'Lilita One';font-size:28px;color:#1d4fa8}.gain i{width:34px;height:34px;background:url(a/ui/coin.webp) center/contain no-repeat}
+.saved{display:flex;align-items:center;gap:8px;font-family:'Lilita One';font-size:19px;color:#1d4fa8}
+.saved i{width:42px;height:42px;background:url(a/ui/ic_start.webp) center/contain no-repeat}
+.newb{display:none;flex-direction:column;align-items:center;font-family:'Lilita One';font-size:17px;color:#e8730e}
+.newb i{width:96px;height:96px;background:center/contain no-repeat;animation:popin .5s cubic-bezier(.3,1.8,.5,1) .4s both}
+#vill{justify-content:flex-start;padding:14px 12px;background:linear-gradient(rgba(255,255,255,.1),rgba(20,60,150,.25)),#2f8df0 url(a/sky.jpg) center/cover}
+#win,#lose,#paused{background:rgba(10,30,80,.38)}
+#vtop{width:100%;display:flex;align-items:center;justify-content:space-between}
+#vtitle{flex:1;height:84px;background:url(a/ui/ribbon.webp) center/contain no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:16px;font-family:'Lilita One';font-size:24px;color:#fff;-webkit-text-stroke:2px #a8480a;paint-order:stroke fill;text-shadow:0 2px 0 #a8480a}
+#vpop{--h:40px;margin:2px 0 6px;font-size:22px;padding:0 10px;border-image-source:url(a/ui/pillb.webp);-webkit-text-stroke-color:#0d3f8f;text-shadow:0 2px 0 #0d3f8f;gap:6px}
+#vpop i{width:30px;height:30px;background:url(a/ui/ic_start.webp) center/contain no-repeat}
+#vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;width:100%;max-width:390px}
+.vb{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.vb i{position:absolute;inset:0;background:center/contain no-repeat;filter:drop-shadow(0 4px 3px rgba(0,20,60,.35))}
+.vb.lock i{filter:saturate(0) brightness(.55) contrast(.9)}
+.vb.next i{filter:saturate(.2) brightness(.8)}
+.vb span{position:relative;font-family:'Lilita One';font-size:13px;color:#fff;-webkit-text-stroke:1.5px #1b2a55;paint-order:stroke fill;text-shadow:0 2px 0 #1b2a55}
+#vbar{width:86%;max-width:330px;height:26px;margin:8px 0 4px;border-style:solid;border-width:0 13px;border-image:url(a/ui/darkpill.webp) 0 140 fill / 0 13px stretch;padding:4px 0;position:relative}
+#vbar b{display:block;height:100%;border-style:solid;border-width:0 9px;border-image:url(a/ui/pillg.webp) 0 128 fill / 0 9px stretch;min-width:18px;margin:0 -6px}
+#vbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14px;color:#fff;-webkit-text-stroke:1.5px #0b1a3a;paint-order:stroke fill}
+#vnote{font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(10,30,90,.7);font-size:14px;text-align:center}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#2f8df0 url(a/sky.jpg) center/cover;z-index:9}
+#lbar{width:220px;height:26px;border-style:solid;border-width:0 13px;border-image:url(a/ui/darkpill.webp) 0 140 fill / 0 13px stretch;padding:4px 0}
+#lbar b{display:block;height:100%;width:0;border-style:solid;border-width:0 9px;border-image:url(a/ui/pillg.webp) 0 128 fill / 0 9px stretch;margin:0 -6px}
+#lpct{font-family:'Lilita One';color:#fff;text-shadow:0 2px 0 #0d3f8f;font-size:18px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sky"></div>
+  <canvas id="cv"></canvas>
+  <div id="labels"></div>
+  <div class="ui" id="hud" style="display:none">
+    <button class="rb" id="pause" aria-label="Pause"></button>
+    <div class="pill" id="lvl">LEVEL 1</div>
+    <div id="coins">0</div>
+  </div>
+  <div class="ui" id="tip"></div>
+  <div class="ui" id="big"></div>
+  <div class="ui" id="knob"></div>
+  <div class="ui" id="stick"></div>
+  <div class="ui" id="hand"></div>
+  <div class="ui" id="htxt">DRAG TO TILT</div>
+
+  <div class="screen" id="home">
+    <div id="logo"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%">
+      <button class="btn" id="play">LEVEL 1</button>
+      <div class="row"><button class="btn b s" id="bvill"><i style="background-image:url(a/v/windmill.webp)"></i><span>VILLAGE</span></button><button class="btn o s" id="bdaily"><i style="background-image:url(a/ui/star.webp)"></i><span id="dtxt">DAILY</span></button></div>
+    </div>
+    <div id="ups"></div>
+  </div>
+  <div class="screen" id="vill">
+    <div id="vtop"><button class="rb" id="vback" style="background-image:url(a/ui/home.webp)"></button><div id="vtitle">SKY VILLAGE</div><div style="width:48px"></div></div>
+    <div class="pill" id="vpop"><i></i><span>0</span></div>
+    <div id="vgrid"></div>
+    <div id="vbar"><b></b><span></span></div>
+    <div id="vnote">Everyone you bring home lives here.<br>Each building: +1 starting crowd, +5% coins.</div>
+  </div>
+  <div class="screen" id="win"><div class="pop"><h2>VICTORY!</h2><div class="stars"><i></i><i></i><i></i></div>
+    <div class="saved"><i></i><span id="wsaved">+0 to your village</span></div>
+    <div class="newb" id="wnew"><i></i><span></span></div>
+    <div class="gain"><i></i><span id="wgain">0</span></div>
+    <button class="btn" id="next">NEXT</button><button class="btn o s" id="wx2" style="flex:none;min-width:200px">x2 COINS (AD)</button></div></div>
+  <div class="screen" id="lose"><div class="pop"><h2>OUT OF PEOPLE</h2><p id="lwhy"></p>
+    <button class="btn o" id="revive"><i style="background-image:url(a/ui/ic_start.webp)"></i>+15 PEOPLE (AD)</button><button class="btn" id="retry">TRY AGAIN</button></div></div>
+  <div class="screen" id="paused"><div class="pop"><h2>PAUSED</h2><button class="btn" id="resume">RESUME</button><button class="btn o" id="quit">HOME</button></div></div>
+  <div id="load"><div style="width:86%;max-width:400px;aspect-ratio:900/506;background:url(a/ui/logo.webp) center/contain no-repeat"></div><div id="lbar"><b></b></div><span id="lpct">Loading 0%</span></div>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

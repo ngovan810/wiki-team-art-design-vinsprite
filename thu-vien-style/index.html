@@ -5,61 +5,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thư viện style art | Wiki Vinsprite</title>
 <meta name="claude:search" content="A gallery of 36 art styles and 12 game UI kits (HUD, buttons, panels, icons), grouped into style families (craft materials, painterly 2D, anime and 2D illustration, market 3D like Supercell or match-3, retro, luxury casino, dark fantasy and sci-fi), for game prototypes, each shown as the same mobile game scene drawn in that style. Click a style to read its guideline: material prompt sentence, lighting, colours, UI, pitfalls, and a grade. Like an art direction bible or style guide for game art.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15131a);--card:light-dark(#fff,#211e28);--ink:light-dark(#1d1a22,#f1ece4);--mute:light-dark(#6b6470,#a9a1ad);--acc:#ff6a2b;--line:light-dark(#e2dacd,#332e3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Lilita One',system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
-header{background:#1b1622;color:#f6efe5;padding:28px 16px 22px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header h1{font-size:clamp(34px,6vw,52px)}
-header p{max-width:70ch;color:#d8cfd9;margin:10px 0 0}
-.strip{display:flex;gap:6px;overflow:hidden;margin-top:18px;border-radius:12px}
-.strip img{height:150px;flex:1 1 0;object-fit:cover;width:0}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-nav button{font:600 15px 'Be Vietnam Pro',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
-nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding-bottom:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
-.card img{width:100%;aspect-ratio:9/12;object-fit:cover;object-position:center 60%;display:block}
-.card div{padding:10px 12px 12px}
-.card h3{font-size:19px}
-.card small{color:var(--mute);display:block;margin-top:2px}
-.g{display:inline-block;font-weight:600;font-size:13px;border-radius:6px;padding:1px 7px;margin-top:6px}
-.gA{background:#2f9e5a;color:#fff}.gB{background:#e8a33a;color:#1b1622}.gC{background:#8a8290;color:#fff}
-.card:focus-visible,nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#det{position:fixed;inset:0;background:rgb(0 0 0/.6);display:none;z-index:5;overflow:auto;padding:16px}
-#det.on{display:block}
-.box{max-width:980px;margin:0 auto;background:var(--card);border-radius:16px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);overflow:hidden}
-.box img{width:100%;height:100%;object-fit:cover}
-.in{padding:22px}
-.in h2{font-size:34px}
-.in dl{margin:14px 0 0}.in dt{font-weight:600;margin-top:12px}.in dd{margin:2px 0 0;color:var(--ink)}
-pre{background:light-dark(#f4efe6,#15131a);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;margin:6px 0 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row button{font:600 14px 'Be Vietnam Pro',sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-.row button.sec{background:var(--line);color:var(--ink)}
-.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
-.how h2{font-size:26px}
-.how ol{margin:8px 0 0;padding-left:20px}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:18px;overflow-x:auto}
-.tabs button{font:400 20px 'Lilita One',sans-serif;background:none;border:0;color:var(--mute);padding:12px 16px;min-height:48px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
-.gcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
-.gcard img,.gcard .ph{width:100%;aspect-ratio:9/14;object-fit:cover;display:block}
-.gcard .ph{display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--line) 0 12px,transparent 12px 24px);color:var(--mute);font-weight:600}
-.gcard div{padding:12px}.gcard h3{font-size:22px}.gcard p{margin:6px 0 0;font-size:14px;color:var(--mute)}
-.st{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin-top:6px;background:#2f9e5a;color:#fff}.st.wip{background:#8a8290}
-.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:18px 0 40px}
-.docs a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
-.docs a b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:21px;display:block}.docs a span{color:var(--mute);font-size:14px}
-.docs a:hover,.gcard:hover{border-color:var(--acc)}
-.grid.play{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));padding-top:18px}
-@media(max-width:700px){.box{grid-template-columns:1fr}.box img{max-height:60vh}}
-html.embed header,html.embed #tabs{display:none}html.embed main{padding-top:8px}
+/* Giao diện theo wiki Vinsprite: chữ hệ thống, nền xám trung tính, chip nhỏ, ô tìm kiếm */
+:root { --bg:#1b1c1f; --panel:#232428; --panel-2:#2b2c31; --line:#3a3b41; --fg:#ececec; --muted:#a2a3a9; --accent:#5b8def; --ok:#3fbf6a; --warn:#e39a2d; --none:#6b6d74; --radius:10px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+@media (prefers-color-scheme: light) { :root { --bg:#f6f6f4; --panel:#fff; --panel-2:#f0f0ee; --line:#dcdcd8; --fg:#1d1d1f; --muted:#6a6b70; --none:#a8a9ae; } }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 var(--font); }
+h1,h2,h3 { margin:0; font-weight:600; line-height:1.3; }
+a { color:var(--accent); }
+.wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+header { border-bottom:1px solid var(--line); padding:18px 0 14px; }
+header h1 { font-size:20px; }
+header p { color:var(--muted); margin:4px 0 0; max-width:80ch; }
+.strip { display:none; }
+.tabs { display:flex; gap:2px; margin-top:14px; border-bottom:1px solid var(--line); overflow-x:auto; }
+.tabs button { all:unset; cursor:pointer; padding:8px 14px; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+.tabs button[aria-selected=true] { color:var(--fg); font-weight:600; border-color:var(--accent); }
+.tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px; }
+.tools input { flex:1 1 260px; font:inherit; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+.tools input:focus { outline:2px solid var(--accent); border-color:transparent; }
+.tools .dem { color:var(--muted); font-size:13px; }
+nav { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+nav button { all:unset; cursor:pointer; font-size:13px; padding:4px 10px; border:1px solid var(--line); border-radius:99px; color:var(--muted); background:var(--panel); }
+nav button:hover { color:var(--fg); }
+nav button[aria-pressed=true] { background:var(--panel-2); color:var(--fg); border-color:var(--accent); font-weight:600; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; padding-bottom:32px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; cursor:pointer; text-align:left; padding:0; color:inherit; font:inherit; }
+.card:hover, .gcard:hover { border-color:var(--accent); }
+.card img { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 60%; display:block; }
+.card div { padding:10px 12px 12px; }
+.card h3 { font-size:15px; }
+.card small { color:var(--muted); display:block; font-size:13px; }
+.g { display:inline-block; font-weight:600; font-size:12px; border-radius:6px; padding:0 7px; margin-top:6px; }
+.gA { background:var(--ok); color:#fff; } .gB { background:var(--warn); color:#1d1d1f; } .gC { background:var(--none); color:#fff; }
+.card:focus-visible, nav button:focus-visible, .tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.trong { color:var(--muted); padding:24px 0; }
+#det { position:fixed; inset:0; background:rgb(0 0 0/.55); display:none; z-index:5; overflow:auto; padding:16px; }
+#det.on { display:block; }
+.box { max-width:1000px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); overflow:hidden; }
+.box img { width:100%; height:100%; object-fit:cover; }
+.in { padding:20px 22px; }
+.in h2 { font-size:22px; }
+.in dl { margin:10px 0 0; } .in dt { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-top:14px; } .in dd { margin:2px 0 0; }
+pre { background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; white-space:pre-wrap; font:13px/1.5 var(--mono); margin:6px 0 0; }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.row button { font:600 13px var(--font); padding:7px 14px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+.row button.sec { background:var(--panel-2); color:var(--fg); border:1px solid var(--line); }
+.how { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:0 0 24px; }
+.how h2 { font-size:15px; }
+.how ol { margin:6px 0 0; padding-left:20px; }
+.gcard { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; color:inherit; text-decoration:none; }
+.gcard img, .gcard .ph { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; display:block; }
+.gcard .ph { display:grid; place-items:center; background:repeating-linear-gradient(45deg,var(--panel-2) 0 12px,transparent 12px 24px); color:var(--muted); font-weight:600; }
+.gcard div { padding:10px 12px 12px; } .gcard h3 { font-size:16px; } .gcard small { color:var(--muted); display:block; font-size:13px; } .gcard p { margin:6px 0 0; font-size:13px; color:var(--muted); }
+.st { display:inline-block; font-size:12px; font-weight:600; border-radius:6px; padding:0 7px; margin-top:6px; background:var(--ok); color:#fff; } .st.wip { background:var(--none); }
+.grid.play { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+@media (max-width:700px) { .box { grid-template-columns:1fr; } .box img { max-height:55vh; } }
+html.embed header { display:none; } html.embed .tabs { display:none; }
 </style>
 </head>
 <body>
@@ -70,6 +73,7 @@ html.embed header,html.embed #tabs{display:none}html.embed main{padding-top:8px}
 </div></header>
 <main class="wrap">
 <div class="tabs" role="tablist" id="tabs"></div>
+<div class="tools"><input id="q" type="search" placeholder="Tìm style: tên, chất liệu, genre, theme, game tham chiếu…" aria-label="Tìm style"><span class="dem" id="dem"></span></div>
 <nav id="nav"></nav>
 <div class="grid" id="grid">Đang tải…</div>
 <div id="other"></div>
@@ -94,10 +98,16 @@ const F=[['all','Tất cả'],['craft','Chất liệu thủ công'],['paint','H�
 function tabs(){$('tabs').innerHTML=TB.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${T===k}">${t}</button>`).join('')}
 function nav(){$('nav').style.display=T==='art'?'':'none';$('nav').innerHTML=F.filter(x=>x[0]!=='ui').map(([k,t])=>`<button data-f="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}
 function ok(s){return f==='all'||s.grade===f||s.fam===f||(f==='used'&&s.status.startsWith('Đã dùng'))||(f==='new'&&s.status.startsWith('Mới'))}
+const bo=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function khop(...xs){const q=bo($('q').value).trim();if(!q)return true;const h=bo(xs.flat().join(' '));return q.split(/\s+/).every(w=>h.includes(w))}
+function dem(n,tong,ten){$('dem').textContent=n===tong?`${tong} ${ten}`:`${n} / ${tong} ${ten}`}
 function grid(){const o=$('other'),g=$('grid');o.innerHTML='';g.style.display='';g.className='grid';$('how').style.display=T==='art'||T==='ui'?'':'none';
- if(T==='play'){g.className='grid play';g.innerHTML=G.map(x=>{const st=`<span class="st${x.url?'':' wip'}">${esc(x.status)}</span>`,body=`${x.cover?`<img loading="lazy" src="${esc(x.cover)}" alt="">`:'<span class="ph">Đang làm</span>'}<div><h3>${esc(x.name)}</h3><small>Style: ${esc(x.stylevn)}</small>${st}<p>${esc(x.desc)}</p></div>`;return x.url?`<a class="gcard" href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="gcard">${body}</div>`}).join('');return}
- if(T==='ui'){$('grid').innerHTML=UI.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/ui/${esc(s.id)}_t.jpg" alt="" style="aspect-ratio:4/3"><div><h3>${esc(s.vn)}</h3><small>Hợp: ${esc(s.arts.join(', '))}</small></div></button>`).join('');return}
- $('grid').innerHTML=D.filter(ok).map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>${esc(s.famname)}</small><span class="g g${esc(s.grade)}">${esc(s.grade)}</span></div></button>`).join('')}
+ $('q').placeholder=T==='play'?'Tìm game: tên, style, cách chơi…':T==='ui'?'Tìm UI kit: tên, art style hợp…':'Tìm style: tên, chất liệu, genre, theme, game tham chiếu…';
+ const rong='<p class="trong">Không có kết quả. Thử từ khác hoặc chọn "Tất cả".</p>';
+ if(T==='play'){g.className='grid play';const L=G.filter(x=>khop(x.name,x.stylevn,x.style,x.desc,x.status));dem(L.length,G.length,'game');g.innerHTML=L.map(x=>{const st=`<span class="st${x.url?'':' wip'}">${esc(x.status)}</span>`,body=`${x.cover?`<img loading="lazy" src="${esc(x.cover)}" alt="">`:'<span class="ph">Đang làm</span>'}<div><h3>${esc(x.name)}</h3><small>Style: ${esc(x.stylevn)}</small>${st}<p>${esc(x.desc)}</p></div>`;return x.url?`<a class="gcard" href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="gcard">${body}</div>`}).join('')||rong;return}
+ if(T==='ui'){const L=UI.filter(s=>khop(s.vn,s.id,s.arts,s.famname,s.desc));dem(L.length,UI.length,'UI kit');g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/ui/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>Hợp: ${esc(s.arts.join(', '))}</small></div></button>`).join('')||rong;return}
+ const L=D.filter(s=>ok(s)&&khop(s.vn,s.alias,s.id,s.famname,s.genres,s.themes,s.look,s.status,(s.refs||[]).map(r=>r[0])));dem(L.length,D.length,'style');
+ g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>${esc(s.famname)}</small><small>${esc(s.genres)}</small><span class="g g${esc(s.grade)}">Hạng ${esc(s.grade)}</span></div></button>`).join('')||rong}
 function show(id){const u=UI.find(x=>x.id===id);if(u){const r=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
  $('det').innerHTML=`<div class="box"><img src="img/ui/${esc(u.id)}.jpg" alt="Bảng UI mẫu ${esc(u.vn)}" style="object-fit:contain;background:#ddd"><div class="in"><h2>${esc(u.vn)}</h2><dl>${r('ID',u.id)}${r('Hợp với art style',u.arts.join(', '))}<dt>Câu UI (dán vào prompt khi vẽ UI)</dt><dd><pre id="mat">${esc(u.desc)}</pre><div class="row"><button id="cp">Copy</button><button class="sec" id="cl">Đóng</button></div></dd>${r('Cách dùng','Vẽ bảng UI kit trống cho game bằng câu này, lấy khung hình mục tiêu của game làm reference, cắt từng mảnh. Chữ và số vẽ bằng font; khung, nút, thanh, icon là ảnh.')}</dl></div></div>`;
  $('det').className='on';$('cp').onclick=async e=>{try{await navigator.clipboard.writeText(u.desc);e.target.textContent='Đã copy'}catch(_){e.target.textContent='Chọn chữ để copy'}};$('cl').onclick=()=>{history.replaceState(null,'',' ');$('det').className=''};return}
@@ -111,7 +121,8 @@ function show(id){const u=UI.find(x=>x.id===id);if(u){const r=(t,v)=>v?`<dt>${t}
  $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(s.mat);e.target.textContent='Đã copy'}catch(_){e.target.textContent='Chọn chữ để copy'}};
  $('cl').onclick=()=>{history.replaceState(null,'',' ');$('det').className=''};
 }
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;T=b.dataset.t;tabs();nav();grid()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;T=b.dataset.t;$('q').value='';tabs();nav();grid()};
+$('q').oninput=()=>grid();
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;nav();grid()};
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.id};
 $('det').onclick=e=>{if(e.target.id==='det'){history.replaceState(null,'',' ');$('det').className=''}};
