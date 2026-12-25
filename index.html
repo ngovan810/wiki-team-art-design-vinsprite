@@ -117,60 +117,76 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
 .editor .preview { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-height: 340px; overflow: auto; }
 @media (max-width: 900px) { .editor { grid-template-columns: 1fr; } }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 10; }
+.top-right { display: flex; align-items: center; gap: 14px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.lang button { all: unset; cursor: pointer; padding: 4px 10px; font-size: 13px; color: var(--muted); }
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button:hover { color: var(--fg); }
+.lang button[aria-pressed=true] { background: var(--panel-2); color: var(--fg); font-weight: 600; }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 760px) { .top { flex-wrap: wrap; } .top-right .meta { display: none; } }
+blockquote { margin: 10px 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Wiki team Art &amp; Design Vinsprite</h1>
-  <span class="meta" id="nguon-du-lieu"></span>
+  <h1 data-i18n="site.title">Wiki team Art &amp; Design Vinsprite</h1>
+  <div class="top-right">
+    <span class="meta" id="nguon-du-lieu"></span>
+    <div class="lang" id="lang" role="group" aria-label="Ngôn ngữ / Language / 语言">
+      <button type="button" data-lang="vi" lang="vi">VI</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+    </div>
+  </div>
 </header>
 <div class="layout">
-  <nav class="tabs" id="tabs" aria-label="Mục lục wiki">
-    <button type="button" data-go="tong-quan">Tổng quan</button>
-    <div class="nhom">Các bước công việc</div>
-    <button type="button" data-go="buoc/1">1. Nhận brief</button>
-    <button type="button" data-go="buoc/2">2. Concept</button>
-    <button type="button" data-go="buoc/3">3. Màn hình</button>
-    <button type="button" data-go="buoc/4">4. Assets</button>
-    <button type="button" data-go="buoc/5">5. Marketing</button>
-    <button type="button" data-go="buoc/6">6. Bàn giao</button>
-    <div class="nhom">Dùng ở mọi bước</div>
-    <button type="button" data-go="buoc/0">Quản lý dự án và file</button>
-    <button type="button" data-go="buoc/7">Công cụ AI và lộ trình</button>
-    <button type="button" data-go="skill">Thư viện skill</button>
-    <div class="nhom">Thư viện style</div>
-    <button type="button" data-go="style/art">Art style</button>
-    <button type="button" data-go="style/ui">UI kit</button>
-    <button type="button" data-go="style/play">Game chơi thử</button>
-    <div class="nhom">Theo dõi và viết bài</div>
-    <button type="button" data-go="danh-sach">Danh sách bài</button>
-    <button type="button" data-go="viet-bai">Viết bài</button>
+  <nav class="tabs" id="tabs" data-i18n-aria="nav.aria" aria-label="Mục lục wiki">
+    <button type="button" data-go="tong-quan" data-i18n="nav.overview">Tổng quan</button>
+    <div class="nhom" data-i18n="nav.g.steps">Các bước công việc</div>
+    <button type="button" data-go="buoc/1" data-i18n-step="1">1. Nhận brief</button>
+    <button type="button" data-go="buoc/2" data-i18n-step="2">2. Concept</button>
+    <button type="button" data-go="buoc/3" data-i18n-step="3">3. Màn hình</button>
+    <button type="button" data-go="buoc/4" data-i18n-step="4">4. Assets</button>
+    <button type="button" data-go="buoc/5" data-i18n-step="5">5. Marketing</button>
+    <button type="button" data-go="buoc/6" data-i18n-step="6">6. Bàn giao</button>
+    <div class="nhom" data-i18n="nav.g.every">Dùng ở mọi bước</div>
+    <button type="button" data-go="buoc/0" data-i18n-step="0">Quản lý dự án và file</button>
+    <button type="button" data-go="buoc/7" data-i18n-step="7">Công cụ AI và lộ trình</button>
+    <button type="button" data-go="skill" data-i18n="nav.skill">Thư viện skill</button>
+    <div class="nhom" data-i18n="nav.g.style">Thư viện style</div>
+    <button type="button" data-go="style/art" data-i18n="style.art">Art style</button>
+    <button type="button" data-go="style/ui" data-i18n="style.ui">UI kit</button>
+    <button type="button" data-go="style/play" data-i18n="style.play">Game chơi thử</button>
+    <div class="nhom" data-i18n="nav.g.write">Theo dõi và viết bài</div>
+    <button type="button" data-go="danh-sach" data-i18n="nav.list">Danh sách bài</button>
+    <button type="button" data-go="viet-bai" data-i18n="nav.write">Viết bài</button>
   </nav>
   <main>
     <div class="flow-wrap">
       <div class="flow-scroll">
         <div class="flow" id="flow">
           <svg id="noi" aria-hidden="true"></svg>
-          <div class="node static n-start" id="n-start"><i class="dot ok"></i><span class="ten">Bắt đầu</span></div>
-          <button type="button" class="node n-b1" id="n-1" data-go="buoc/1"><i class="dot" data-step="1"></i><span class="ten">Nhận brief</span><span class="badge" data-step="1" hidden></span></button>
-          <button type="button" class="node n-b2" id="n-2" data-go="buoc/2"><i class="dot" data-step="2"></i><span class="ten">Concept</span><span class="badge" data-step="2" hidden></span></button>
-          <button type="button" class="node n-b3" id="n-3" data-go="buoc/3"><i class="dot" data-step="3"></i><span class="ten">Màn hình</span><span class="badge" data-step="3" hidden></span></button>
-          <button type="button" class="node n-b4" id="n-4" data-go="buoc/4"><i class="dot" data-step="4"></i><span class="ten">Assets</span><span class="badge" data-step="4" hidden></span></button>
-          <button type="button" class="node n-dich" id="n-dich" data-go="bai/quy-trinh-ai-dich-asset"><i class="dot" id="dot-dich"></i><span class="ten">Dịch chữ</span><span class="badge dang" id="badge-dich" hidden></span></button>
-          <button type="button" class="node n-b5" id="n-5" data-go="buoc/5"><i class="dot" data-step="5"></i><span class="ten">Marketing</span><span class="badge" data-step="5" hidden></span></button>
-          <button type="button" class="node n-b6" id="n-6" data-go="buoc/6"><i class="dot" data-step="6"></i><span class="ten">Bàn giao</span><span class="badge" data-step="6" hidden></span></button>
-          <button type="button" class="node n-b0" id="n-0" data-go="buoc/0"><i class="dot" data-step="0"></i><span class="ten">Quản lý file</span><span class="badge" data-step="0" hidden></span></button>
+          <div class="node static n-start" id="n-start"><i class="dot ok"></i><span class="ten" data-i18n="flow.start">Bắt đầu</span></div>
+          <button type="button" class="node n-b1" id="n-1" data-go="buoc/1"><i class="dot" data-step="1"></i><span class="ten" data-i18n-flow="1">Nhận brief</span><span class="badge" data-step="1" hidden></span></button>
+          <button type="button" class="node n-b2" id="n-2" data-go="buoc/2"><i class="dot" data-step="2"></i><span class="ten" data-i18n-flow="2">Concept</span><span class="badge" data-step="2" hidden></span></button>
+          <button type="button" class="node n-b3" id="n-3" data-go="buoc/3"><i class="dot" data-step="3"></i><span class="ten" data-i18n-flow="3">Màn hình</span><span class="badge" data-step="3" hidden></span></button>
+          <button type="button" class="node n-b4" id="n-4" data-go="buoc/4"><i class="dot" data-step="4"></i><span class="ten" data-i18n-flow="4">Assets</span><span class="badge" data-step="4" hidden></span></button>
+          <button type="button" class="node n-dich" id="n-dich" data-go="bai/quy-trinh-ai-dich-asset"><i class="dot" id="dot-dich"></i><span class="ten" data-i18n="flow.loc">Dịch chữ</span><span class="badge dang" id="badge-dich" hidden></span></button>
+          <button type="button" class="node n-b5" id="n-5" data-go="buoc/5"><i class="dot" data-step="5"></i><span class="ten" data-i18n-flow="5">Marketing</span><span class="badge" data-step="5" hidden></span></button>
+          <button type="button" class="node n-b6" id="n-6" data-go="buoc/6"><i class="dot" data-step="6"></i><span class="ten" data-i18n-flow="6">Bàn giao</span><span class="badge" data-step="6" hidden></span></button>
+          <button type="button" class="node n-b0" id="n-0" data-go="buoc/0"><i class="dot" data-step="0"></i><span class="ten" data-i18n="flow.files">Quản lý file</span><span class="badge" data-step="0" hidden></span></button>
         </div>
       </div>
       <div class="chu-giai">
-        <span><i class="dot ok"></i>Đủ bản nháp</span>
-        <span><i class="dot warn"></i>Đang hoàn thiện</span>
-        <span><i class="dot"></i>Chưa có bài</span>
-        <span>Còn N: số bài chưa có bản nháp</span>
-        <span>Quản lý file dùng ở mọi bước</span>
+        <span><i class="dot ok"></i><span data-i18n="legend.ok">Đủ bản nháp</span></span>
+        <span><i class="dot warn"></i><span data-i18n="legend.warn">Đang hoàn thiện</span></span>
+        <span><i class="dot"></i><span data-i18n="legend.none">Chưa có bài</span></span>
+        <span data-i18n="legend.left">Còn N: số bài chưa có bản nháp</span>
+        <span data-i18n="legend.files">Quản lý file dùng ở mọi bước</span>
       </div>
     </div>
-    <div id="view"><p class="muted">Đang tải wiki…</p></div>
+    <div id="view"><p class="muted" data-i18n="loading">Đang tải wiki…</p></div>
   </main>
 </div>
 
@@ -183,7 +199,136 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   const TRANG_THAI = ['Có bản nháp', 'Đang viết', 'Chưa viết'];
   const NHAP_KEY = 'wiki-vinsprite-nhap';
 
-  const BUOC = {
+  // ---------- Ngôn ngữ ----------
+  // Giao diện có 3 ngôn ngữ: vi (gốc), en, zh. Bài viết giữ tiếng Việt.
+  const LANGS = ['vi', 'en', 'zh'];
+  const LANG_KEY = 'wiki-vinsprite-lang';
+  const LANG = (function () {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) { try { localStorage.setItem(LANG_KEY, q); } catch (e) {} return q; }
+    let s = null; try { s = localStorage.getItem(LANG_KEY); } catch (e) {}
+    return LANGS.includes(s) ? s : 'vi';
+  })();
+  const LOCALE = { vi: 'vi-VN', en: 'en-GB', zh: 'zh-CN' }[LANG];
+  document.documentElement.lang = { vi: 'vi', en: 'en', zh: 'zh-Hans' }[LANG];
+
+  const I18N = {
+    vi: {
+      'site.title': 'Wiki team Art & Design Vinsprite', 'nav.aria': 'Mục lục wiki', 'nav.overview': 'Tổng quan', 'nav.g.steps': 'Các bước công việc',
+      'nav.g.every': 'Dùng ở mọi bước', 'nav.skill': 'Thư viện skill', 'nav.g.style': 'Thư viện style', 'nav.g.write': 'Theo dõi và viết bài',
+      'nav.list': 'Danh sách bài', 'nav.write': 'Viết bài', 'style.art': 'Art style', 'style.ui': 'UI kit', 'style.play': 'Game chơi thử',
+      'flow.start': 'Bắt đầu', 'flow.loc': 'Dịch chữ', 'flow.files': 'Quản lý file',
+      'legend.ok': 'Đủ bản nháp', 'legend.warn': 'Đang hoàn thiện', 'legend.none': 'Chưa có bài', 'legend.left': 'Còn N: số bài chưa có bản nháp', 'legend.files': 'Quản lý file dùng ở mọi bước',
+      'loading': 'Đang tải wiki…', 'load.fail': 'Không tải được wiki. Thử tải lại trang.',
+      'src.github': 'Dữ liệu mới nhất từ GitHub', 'src.manifest': 'Đang dùng danh sách lưu sẵn (không gọi được GitHub)',
+      'st.Có bản nháp': 'Có bản nháp', 'st.Đang viết': 'Đang viết', 'st.Chưa viết': 'Chưa viết', 'st.unknown': 'Chưa rõ', 'left': 'Còn {0}',
+      'ov.lead': '<b>{0}</b> trên <b>{1}</b> bài đã có bản nháp, còn <b>{2}</b> bài chưa viết. Mục tiêu là ít nhất 1 bài mới mỗi tuần.',
+      'ov.total': 'Tổng số bài', 'ov.steps': 'Mô tả các bước', 'ov.count': '{0} / {1} bài có bản nháp', 'ov.how': 'Cách góp bài',
+      'ov.writer': 'Người viết', 'ov.writer.t': 'Người phụ trách wiki viết chính, Dan góp thêm. Ai trong team cũng được viết và góp ý.',
+      'ov.pace': 'Nhịp viết', 'ov.pace.t': 'Ít nhất 1 bài mới mỗi tuần. Xong dự án nào, thêm một bài học, prompt hoặc skill dùng tốt.',
+      'ov.add': 'Thêm bài', 'ov.add.t': 'Mở tab {0}, lưu nháp trên máy, rồi đăng lên GitHub.', 'ov.repo': 'Repo',
+      'step.goal': 'Mục tiêu: {0}', 'step.tasks': 'Việc chính', 'step.ai': 'AI dùng ở đâu', 'step.posts.step': 'Bài trong bước này', 'step.posts.sec': 'Bài trong mục này',
+      'step.none': 'Chưa có bài nào.', 'step.add': 'Thêm bài vào {0}',
+      'post.missing': 'Không tìm thấy bài này. Có thể bài vừa bị xoá hoặc đổi tên.', 'post.writer': 'Người viết: {0}', 'post.full': 'Mở toàn trang',
+      'post.editGh': 'Sửa trên GitHub', 'post.editDraft': 'Sửa thành bản nháp', 'post.delGh': 'Xoá trên GitHub', 'post.noTr': '', 'post.trNote': '',
+      'skill.title': 'Thư viện skill', 'skill.lead': 'Skill là một file hướng dẫn hoặc bộ prompt dùng lại được cho một việc cụ thể, ví dụ dịch asset hay đặt tên file. Bản dùng chung được nén thành folder trên Google Drive để junior tải về dùng ngay.',
+      'skill.add': 'Thêm skill', 'skill.gh': 'Xem thư mục skills trên GitHub', 'skill.empty': 'Chưa có skill nào. Bấm <b>Thêm skill</b> để viết skill đầu tiên: tên, mô tả, công cụ dùng, link tải trên Drive và cách dùng.',
+      'skill.step': 'Bước {0}', 'skill.missing': 'Không tìm thấy skill này.', 'skill.tool': 'Công cụ: {0}', 'skill.dl': 'Tải skill',
+      'list.lead': 'Bài chưa viết đứng trước trong mỗi bước. Bấm vào một bài để mở.', 'list.status': 'Trạng thái', 'list.all': 'Tất cả',
+      'list.step': 'Bước', 'list.post': 'Bài', 'list.writer': 'Người viết', 'list.note': 'Ghi chú', 'list.empty': 'Không có bài nào ở trạng thái này.',
+      'ed.notice': 'Bản nháp được lưu trên trình duyệt của máy này, người khác chưa thấy. Khi xong, bấm <b>Đăng lên GitHub</b>: GitHub mở trang tạo file đã điền sẵn, bạn bấm <b>Commit changes</b> để đăng. Bài mới hiện trên wiki sau khi đăng.',
+      'ed.langNote': '',
+      'ed.type': 'Loại', 'ed.typePost': 'Bài wiki', 'ed.typeSkill': 'Skill', 'ed.title': 'Tiêu đề', 'ed.titlePh': 'Ví dụ: Cách dựng nút 9-slice', 'ed.file': 'Tên file', 'ed.filePh': 'tự tạo từ tiêu đề',
+      'ed.step': 'Bước', 'ed.status': 'Trạng thái', 'ed.writer': 'Người viết', 'ed.note': 'Ghi chú', 'ed.desc': 'Mô tả ngắn', 'ed.tool': 'Công cụ', 'ed.toolPh': 'ChatGPT, Midjourney…', 'ed.link': 'Link tải (Google Drive)',
+      'ed.body': 'Nội dung (Markdown)', 'ed.bodyPh': '## Mục tiêu\n\nViết nội dung ở đây…', 'ed.preview': 'Xem trước', 'ed.save': 'Lưu nháp', 'ed.publish': 'Đăng lên GitHub', 'ed.new': 'Bản nháp mới', 'ed.del': 'Xoá bản nháp này',
+      'ed.saved': 'Bản nháp đã lưu trên máy này', 'ed.noTitle': '(chưa có tiêu đề)', 'ed.savedAt': 'lưu {0}', 'ed.open': 'Mở', 'ed.delShort': 'Xoá', 'ed.none': 'Chưa có bản nháp nào.',
+      'toast.saved': 'Đã lưu nháp trên máy này', 'toast.needTitle': 'Bài cần có tiêu đề', 'toast.copiedEdit': 'Đã sao chép nội dung. Dán đè vào trang sửa trên GitHub rồi bấm Commit changes.',
+      'toast.copyFail': 'Không sao chép được, hãy chép tay từ ô nội dung.', 'toast.exists': 'Đã có file cùng tên. Hãy đổi tên file hoặc tiêu đề.',
+      'toast.longCopied': 'Bài dài nên đã sao chép nội dung. Dán vào trang GitHub rồi bấm Commit changes.', 'toast.longFail': 'Bài dài: hãy chép nội dung rồi dán vào trang GitHub.', 'toast.copied': 'Đã sao chép',
+      'confirm.delDraft': 'Xoá bản nháp này khỏi máy?', 'confirm.delOpen': 'Xoá bản nháp đang mở?', 'copy': 'Sao chép',
+      'style.crumb': 'Thư viện style', 'style.full': 'Mở toàn màn hình'
+    },
+    en: {
+      'site.title': 'Vinsprite Art & Design Team Wiki', 'nav.aria': 'Wiki contents', 'nav.overview': 'Overview', 'nav.g.steps': 'Workflow steps',
+      'nav.g.every': 'Used at every step', 'nav.skill': 'Skill library', 'nav.g.style': 'Style library', 'nav.g.write': 'Track and write',
+      'nav.list': 'All articles', 'nav.write': 'Write an article', 'style.art': 'Art styles', 'style.ui': 'UI kits', 'style.play': 'Playable games',
+      'flow.start': 'Start', 'flow.loc': 'Localisation', 'flow.files': 'Files',
+      'legend.ok': 'All drafted', 'legend.warn': 'In progress', 'legend.none': 'No articles yet', 'legend.left': 'N left: articles without a draft', 'legend.files': 'File management is used at every step',
+      'loading': 'Loading the wiki…', 'load.fail': 'Could not load the wiki. Try reloading the page.',
+      'src.github': 'Latest data from GitHub', 'src.manifest': 'Using the saved list (GitHub could not be reached)',
+      'st.Có bản nháp': 'Drafted', 'st.Đang viết': 'Being written', 'st.Chưa viết': 'Not written', 'st.unknown': 'Unknown', 'left': '{0} left',
+      'ov.lead': '<b>{0}</b> of <b>{1}</b> articles have a draft, <b>{2}</b> are not written yet. The goal is at least 1 new article a week.',
+      'ov.total': 'Total articles', 'ov.steps': 'The steps', 'ov.count': '{0} / {1} articles drafted', 'ov.how': 'How to contribute',
+      'ov.writer': 'Writers', 'ov.writer.t': 'The wiki owner writes most articles and Dan adds more. Anyone on the team can write and give feedback.',
+      'ov.pace': 'Pace', 'ov.pace.t': 'At least 1 new article a week. After each project, add a lesson, prompt or skill that worked well.',
+      'ov.add': 'Add an article', 'ov.add.t': 'Open the {0} tab, save a draft on your machine, then publish to GitHub.', 'ov.repo': 'Repo',
+      'step.goal': 'Goal: {0}', 'step.tasks': 'Main tasks', 'step.ai': 'Where AI helps', 'step.posts.step': 'Articles in this step', 'step.posts.sec': 'Articles in this section',
+      'step.none': 'No articles yet.', 'step.add': 'Add an article to {0}',
+      'post.missing': 'Article not found. It may have just been deleted or renamed.', 'post.writer': 'Writer: {0}', 'post.full': 'Open full page',
+      'post.editGh': 'Edit on GitHub', 'post.editDraft': 'Edit as a draft', 'post.delGh': 'Delete on GitHub',
+      'post.noTr': 'Articles are written in Vietnamese.', 'post.trNote': 'English translation. The Vietnamese article is the original.',
+      'skill.title': 'Skill library', 'skill.lead': 'A skill is a reusable instruction file or prompt set for one specific job, such as translating assets or naming files. The shared version is zipped into a Google Drive folder so juniors can download and use it right away.',
+      'skill.add': 'Add a skill', 'skill.gh': 'See the skills folder on GitHub', 'skill.empty': 'No skills yet. Click <b>Add a skill</b> to write the first one: name, description, tools, Drive download link and how to use it.',
+      'skill.step': 'Step {0}', 'skill.missing': 'Skill not found.', 'skill.tool': 'Tools: {0}', 'skill.dl': 'Download skill',
+      'list.lead': 'Unwritten articles come first within each step. Click an article to open it.', 'list.status': 'Status', 'list.all': 'All',
+      'list.step': 'Step', 'list.post': 'Article', 'list.writer': 'Writer', 'list.note': 'Note', 'list.empty': 'No articles with this status.',
+      'ed.notice': 'Drafts are saved in this browser only, nobody else can see them yet. When you are done, click <b>Publish to GitHub</b>: GitHub opens a pre-filled new-file page, and you click <b>Commit changes</b> to publish. The article appears on the wiki after that.',
+      'ed.langNote': 'Articles are written in Vietnamese.',
+      'ed.type': 'Type', 'ed.typePost': 'Wiki article', 'ed.typeSkill': 'Skill', 'ed.title': 'Title', 'ed.titlePh': 'Example: Building a 9-slice button', 'ed.file': 'File name', 'ed.filePh': 'made from the title',
+      'ed.step': 'Step', 'ed.status': 'Status', 'ed.writer': 'Writer', 'ed.note': 'Note', 'ed.desc': 'Short description', 'ed.tool': 'Tools', 'ed.toolPh': 'ChatGPT, Midjourney…', 'ed.link': 'Download link (Google Drive)',
+      'ed.body': 'Content (Markdown)', 'ed.bodyPh': '## Goal\n\nWrite the content here…', 'ed.preview': 'Preview', 'ed.save': 'Save draft', 'ed.publish': 'Publish to GitHub', 'ed.new': 'New draft', 'ed.del': 'Delete this draft',
+      'ed.saved': 'Drafts saved on this machine', 'ed.noTitle': '(no title yet)', 'ed.savedAt': 'saved {0}', 'ed.open': 'Open', 'ed.delShort': 'Delete', 'ed.none': 'No drafts yet.',
+      'toast.saved': 'Draft saved on this machine', 'toast.needTitle': 'The article needs a title', 'toast.copiedEdit': 'Content copied. Paste it over the GitHub edit page, then click Commit changes.',
+      'toast.copyFail': 'Could not copy, please copy the content box by hand.', 'toast.exists': 'A file with that name already exists. Change the file name or title.',
+      'toast.longCopied': 'The article is long, so the content was copied. Paste it into the GitHub page, then click Commit changes.', 'toast.longFail': 'Long article: copy the content and paste it into the GitHub page.', 'toast.copied': 'Copied',
+      'confirm.delDraft': 'Delete this draft from this machine?', 'confirm.delOpen': 'Delete the open draft?', 'copy': 'Copy',
+      'style.crumb': 'Style library', 'style.full': 'Open full screen'
+    },
+    zh: {
+      'site.title': 'Vinsprite 美术与设计团队 Wiki', 'nav.aria': 'Wiki 目录', 'nav.overview': '总览', 'nav.g.steps': '工作步骤',
+      'nav.g.every': '每一步都用', 'nav.skill': '技能库', 'nav.g.style': '风格库', 'nav.g.write': '跟进与写文章',
+      'nav.list': '文章列表', 'nav.write': '写文章', 'style.art': '美术风格', 'style.ui': 'UI 套件', 'style.play': '试玩游戏',
+      'flow.start': '开始', 'flow.loc': '文字本地化', 'flow.files': '文件管理',
+      'legend.ok': '草稿齐全', 'legend.warn': '完善中', 'legend.none': '暂无文章', 'legend.left': '剩 N：尚无草稿的文章数', 'legend.files': '文件管理用于每一步',
+      'loading': '正在加载 Wiki…', 'load.fail': '无法加载 Wiki，请刷新页面重试。',
+      'src.github': '来自 GitHub 的最新数据', 'src.manifest': '正在使用已保存的列表（无法连接 GitHub）',
+      'st.Có bản nháp': '有草稿', 'st.Đang viết': '撰写中', 'st.Chưa viết': '未撰写', 'st.unknown': '未知', 'left': '剩 {0}',
+      'ov.lead': '<b>{1}</b> 篇文章中已有 <b>{0}</b> 篇草稿，还有 <b>{2}</b> 篇未撰写。目标是每周至少 1 篇新文章。',
+      'ov.total': '文章总数', 'ov.steps': '各步骤说明', 'ov.count': '{0} / {1} 篇有草稿', 'ov.how': '如何投稿',
+      'ov.writer': '作者', 'ov.writer.t': 'Wiki 负责人主笔，Dan 补充。团队里任何人都可以写文章和提意见。',
+      'ov.pace': '节奏', 'ov.pace.t': '每周至少 1 篇新文章。每做完一个项目，补充一条好用的经验、提示词或技能。',
+      'ov.add': '添加文章', 'ov.add.t': '打开 {0} 页签，在本机保存草稿，然后发布到 GitHub。', 'ov.repo': '仓库',
+      'step.goal': '目标：{0}', 'step.tasks': '主要工作', 'step.ai': 'AI 用在哪里', 'step.posts.step': '本步骤的文章', 'step.posts.sec': '本栏目的文章',
+      'step.none': '暂无文章。', 'step.add': '向「{0}」添加文章',
+      'post.missing': '找不到这篇文章，可能刚被删除或改名。', 'post.writer': '作者：{0}', 'post.full': '整页打开',
+      'post.editGh': '在 GitHub 上编辑', 'post.editDraft': '改为草稿编辑', 'post.delGh': '在 GitHub 上删除',
+      'post.noTr': '文章内容为越南语。', 'post.trNote': '中文译文，越南语文章为原文。',
+      'skill.title': '技能库', 'skill.lead': '技能是针对某项具体工作、可重复使用的说明文件或提示词集合，例如翻译素材或命名文件。共享版本打包成 Google Drive 文件夹，新人下载即可使用。',
+      'skill.add': '添加技能', 'skill.gh': '在 GitHub 上查看 skills 文件夹', 'skill.empty': '还没有技能。点击 <b>添加技能</b> 写第一个：名称、描述、使用工具、Drive 下载链接和用法。',
+      'skill.step': '第 {0} 步', 'skill.missing': '找不到这个技能。', 'skill.tool': '工具：{0}', 'skill.dl': '下载技能',
+      'list.lead': '每个步骤中未撰写的文章排在前面。点击文章即可打开。', 'list.status': '状态', 'list.all': '全部',
+      'list.step': '步骤', 'list.post': '文章', 'list.writer': '作者', 'list.note': '备注', 'list.empty': '没有处于此状态的文章。',
+      'ed.notice': '草稿只保存在本机浏览器中，其他人还看不到。写完后点击 <b>发布到 GitHub</b>：GitHub 会打开已填好的新建文件页面，点击 <b>Commit changes</b> 即可发布。发布后文章会出现在 Wiki 上。',
+      'ed.langNote': '文章用越南语撰写。',
+      'ed.type': '类型', 'ed.typePost': 'Wiki 文章', 'ed.typeSkill': '技能', 'ed.title': '标题', 'ed.titlePh': '例如：如何制作九宫格按钮', 'ed.file': '文件名', 'ed.filePh': '根据标题自动生成',
+      'ed.step': '步骤', 'ed.status': '状态', 'ed.writer': '作者', 'ed.note': '备注', 'ed.desc': '简短描述', 'ed.tool': '工具', 'ed.toolPh': 'ChatGPT、Midjourney…', 'ed.link': '下载链接（Google Drive）',
+      'ed.body': '内容（Markdown）', 'ed.bodyPh': '## 目标\n\n在这里写内容…', 'ed.preview': '预览', 'ed.save': '保存草稿', 'ed.publish': '发布到 GitHub', 'ed.new': '新草稿', 'ed.del': '删除此草稿',
+      'ed.saved': '本机已保存的草稿', 'ed.noTitle': '（暂无标题）', 'ed.savedAt': '保存于 {0}', 'ed.open': '打开', 'ed.delShort': '删除', 'ed.none': '暂无草稿。',
+      'toast.saved': '草稿已保存在本机', 'toast.needTitle': '文章需要标题', 'toast.copiedEdit': '内容已复制。粘贴覆盖 GitHub 编辑页面，然后点击 Commit changes。',
+      'toast.copyFail': '无法复制，请手动复制内容框。', 'toast.exists': '已有同名文件，请修改文件名或标题。',
+      'toast.longCopied': '文章较长，内容已复制。粘贴到 GitHub 页面，然后点击 Commit changes。', 'toast.longFail': '文章较长：请复制内容并粘贴到 GitHub 页面。', 'toast.copied': '已复制',
+      'confirm.delDraft': '从本机删除此草稿？', 'confirm.delOpen': '删除当前打开的草稿？', 'copy': '复制',
+      'style.crumb': '风格库', 'style.full': '全屏打开'
+    }
+  };
+  function t(k) {
+    const a = arguments;
+    const s = (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.vi[k] != null ? I18N.vi[k] : k);
+    return s.replace(/\{(\d)\}/g, (m, n) => (a[+n + 1] == null ? '' : a[+n + 1]));
+  }
+  function tt(s) { return t('st.' + s) === 'st.' + s ? s : t('st.' + s); }
+
+  const BUOC_VI = {
     1: { ten: 'Nhận brief', nhan: 'Bước 1', mo_ta: 'Đọc GDD và prototype, tóm brief bằng AI, hỏi lại game designer chỗ còn thiếu.',
          muc_tieu: 'Hiểu đúng game và yêu cầu hình ảnh trước khi bắt đầu vẽ.',
          viec: ['Đọc GDD và chơi thử prototype để hiểu nhịp game.', 'Kiểm brief art có đủ: người chơi, cảm xúc, danh sách nhân vật, vật thể, màn hình, game tham khảo, hạn chót.', 'Hỏi lại game designer chỗ còn thiếu trước khi làm concept.'],
@@ -217,7 +362,77 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
          viec: ['Đọc quy tắc vàng khi dùng AI trước khi bắt đầu.', 'Chọn đúng công cụ cho từng việc.', 'Xem mình đang ở cấp nào và việc cần làm để lên cấp.'],
          ai: ['ChatGPT: đọc brief, mở rộng ý tưởng, ảnh nền trong suốt, chữ trên ảnh, dịch.', 'Midjourney: tìm hướng style, khóa style, icon, texture lặp.', 'Magnific: phóng to, tách nền, mở khung, đổi ánh sáng.'] }
   };
+  const BUOC_EN = {
+    1: { ten: 'Brief intake', nhan: 'Step 1', mo_ta: 'Read the GDD and prototype, summarise the brief with AI, ask the game designer about anything missing.',
+         muc_tieu: 'Understand the game and the visual requirements correctly before you start drawing.',
+         viec: ['Read the GDD and play the prototype to feel the rhythm of the game.', 'Check that the art brief covers: players, mood, list of characters, objects, screens, reference games, deadline.', 'Ask the game designer about any gaps before starting concept work.'],
+         ai: ['ChatGPT: summarise the GDD into a list of visual requirements.', 'ChatGPT: list the unclear points in the brief to ask about.'] },
+    2: { ten: 'Concept', nhan: 'Step 2', mo_ta: 'Expand visual ideas, explore style directions, lock the style code, build a style sheet for the game designer to approve.',
+         muc_tieu: 'A one-page style sheet approved by the game designer before real assets are made.',
+         viec: ['A moodboard of 15 to 30 images, noting what you take from each one.', 'Make 2 to 3 style directions, each with 1 style frame on a real screen layout.', 'Lock the style with a style code, make the main character from 3 angles, and have the artist redraw the details.', 'Assemble the style sheet: style frame, characters, palette, style code, do and don\'t examples.'],
+         ai: ['ChatGPT: expand 15 to 20 visual directions from the brief.', 'Midjourney: explore style directions, lock them with --sref.', 'Midjourney Edit Model, ChatGPT Images: keep the character consistent across poses.'] },
+    3: { ten: 'Screens', nhan: 'Step 3', mo_ta: 'Finish the in-game screens in the approved style and the UI guideline.',
+         muc_tieu: 'Finish the in-game screens in the approved style.',
+         viec: ['Build the screens following the project\'s UI guideline.', 'Build frames, buttons and panels as 9-slice so they scale without breaking.', 'Always set text with real fonts, never AI-drawn lettering.'],
+         ai: ['Midjourney: explore decoration and material directions for the UI set.', 'ChatGPT Images: make single buttons on a transparent background, with a pressed state.'] },
+    4: { ten: 'Assets', nhan: 'Step 4', mo_ta: 'Make production assets to dev spec, including in-game text localisation.',
+         muc_tieu: 'Clean assets that match dev specs, including in-game text localisation.',
+         viec: ['Generate assets with the prompt template for each type, using the right style code.', 'Upscale and remove backgrounds, then the artist hand-finishes hands, eyes, outlines and colours.', 'Localisation: get the Excel file from the game designer, translate, the game designer checks each language, replace the text in Figma, check overflow and fonts.'],
+         ai: ['Midjourney, ChatGPT Images: generate assets.', 'Magnific: upscale, remove backgrounds, angle variations.', 'ChatGPT: translate text with the glossary, keeping length limits.'] },
+    5: { ten: 'Marketing', nhan: 'Step 5', mo_ta: 'Make the icon, store images and ad assets, with variants for A/B tests.',
+         muc_tieu: 'An icon and store images that make people stop scrolling and tap install.',
+         viec: ['Make 2 to 3 icons for A/B testing, still recognisable at 48 px.', 'Store images and assets for video ads.', 'Never use images that look very different from the real game.'],
+         ai: ['Midjourney: icons.', 'ChatGPT: store images with text, ad hook ideas.', 'Magnific: expand the frame, relight.'] },
+    6: { ten: 'Handover', nhan: 'Step 6', mo_ta: 'Export files to spec, hand them to dev, archive the source files and prompts.',
+         muc_tieu: 'Dev can use it right away, and the team can still find the files 6 months later.',
+         viec: ['Run the pre-handover checklist: right style, no AI artefacts left, right specs.', 'Export with the right names and folders, with the source files.', 'Record prompts, tools and style codes in the prompt log.'],
+         ai: ['ChatGPT: write handover notes, check and batch-rename files by the naming rule.'] },
+    0: { ten: 'Project and file management', nhan: 'Used at every step', mo_ta: 'Figma, Google Drive, file naming, saving prompts, AI skill library.',
+         muc_tieu: 'Anyone on the team can find files and prompts again, even after 6 months.',
+         viec: ['One shared Google Drive folder structure for each project.', 'How to split files and pages, and name frames and components in Figma.', 'One file naming rule: project code, asset type, version, language code when needed.', 'A shared AI skill library, zipped into a Drive folder for juniors.'],
+         ai: ['ChatGPT: turn a brief into an asset list.', 'ChatGPT: batch-rename files by the naming rule.', 'Magnific Spaces: save processing chains so the whole team can rerun them.'] },
+    7: { ten: 'AI tools and career path', nhan: 'Reference', mo_ta: 'Rules for using AI, ChatGPT, Midjourney, Magnific, the junior-to-senior path.',
+         muc_tieu: 'ChatGPT to think and revise with words, Midjourney to make images and keep the style, Magnific to finish and run processing chains.',
+         viec: ['Read the golden rules for AI before you start.', 'Pick the right tool for each job.', 'See which level you are at and what to do to level up.'],
+         ai: ['ChatGPT: read briefs, expand ideas, transparent images, text on images, translation.', 'Midjourney: explore styles, lock styles, icons, tiling textures.', 'Magnific: upscale, remove backgrounds, expand frames, relight.'] }
+  };
+  const BUOC_ZH = {
+    1: { ten: '接收需求', nhan: '第 1 步', mo_ta: '阅读 GDD 和原型，用 AI 总结需求，向游戏策划询问缺失的部分。',
+         muc_tieu: '开始画之前，正确理解游戏和画面要求。',
+         viec: ['阅读 GDD 并试玩原型，了解游戏节奏。', '检查美术需求是否齐全：玩家、情绪、角色清单、物件、界面、参考游戏、截止日期。', '开始做概念前，向游戏策划问清缺失的部分。'],
+         ai: ['ChatGPT：把 GDD 总结成画面需求清单。', 'ChatGPT：列出需求中不清楚、需要追问的地方。'] },
+    2: { ten: '概念', nhan: '第 2 步', mo_ta: '扩展画面创意，寻找风格方向，锁定风格代码，制作风格表交游戏策划审核。',
+         muc_tieu: '在做正式素材之前，有一页经游戏策划批准的风格表。',
+         viec: ['情绪板 15 到 30 张图，注明每张图取什么。', '做 2 到 3 个风格方向，每个方向在真实界面框上做 1 张风格帧。', '用风格代码锁定风格，主角做 3 个角度，由美术重绘细节。', '整合风格表：风格帧、角色、配色、风格代码、正确与错误示例。'],
+         ai: ['ChatGPT：从需求扩展出 15 到 20 个画面方向。', 'Midjourney：探索风格方向，用 --sref 锁定。', 'Midjourney Edit Model、ChatGPT Images：换姿势时保持角色一致。'] },
+    3: { ten: '界面', nhan: '第 3 步', mo_ta: '按已定风格和 UI 规范完成游戏内各界面。',
+         muc_tieu: '按已定风格完成游戏内各界面。',
+         viec: ['按项目 UI 规范搭建各界面。', '边框、按钮、面板做成九宫格（9-slice），缩放不变形。', '文字一律用真实字体，不用 AI 画的字。'],
+         ai: ['Midjourney：为 UI 套件寻找装饰和材质方向。', 'ChatGPT Images：做透明底的单个按钮，含按下状态。'] },
+    4: { ten: '素材', nhan: '第 4 步', mo_ta: '按开发标准制作量产素材，包括游戏内文字本地化。',
+         muc_tieu: '干净、符合开发规格的素材，包括游戏内文字本地化。',
+         viec: ['按每类素材的提示词模板生成，使用正确的风格代码。', '放大、去背景，再由美术手工修整手、眼睛、描边和颜色。', '本地化：从游戏策划处拿到 Excel，翻译，游戏策划逐语言检查，在 Figma 中替换文字，检查文字溢出和字体。'],
+         ai: ['Midjourney、ChatGPT Images：生成素材。', 'Magnific：放大、去背景、视角变体。', 'ChatGPT：按术语表翻译，保持长度限制。'] },
+    5: { ten: '市场', nhan: '第 5 步', mo_ta: '制作图标、商店图和广告素材，并准备 A/B 测试版本。',
+         muc_tieu: '让刷到的人停下来并点击安装的图标和商店图。',
+         viec: ['做 2 到 3 个图标做 A/B 测试，缩到 48 px 仍可辨认。', '商店图和视频广告素材。', '不使用与真实游戏差别很大的图。'],
+         ai: ['Midjourney：图标。', 'ChatGPT：带文字的商店图、广告钩子创意。', 'Magnific：扩展画面、改光照。'] },
+    6: { ten: '交付', nhan: '第 6 步', mo_ta: '按规格导出文件，交给开发，保存源文件和提示词。',
+         muc_tieu: '开发拿来就能用，6 个月后团队仍能找到文件。',
+         viec: ['交付前跑检查清单：风格正确、没有 AI 瑕疵、规格正确。', '按正确命名和目录导出，附源文件。', '把提示词、工具和风格代码记入提示词日志。'],
+         ai: ['ChatGPT：写交付说明，按命名规则检查并批量命名文件。'] },
+    0: { ten: '项目与文件管理', nhan: '每一步都用', mo_ta: 'Figma、Google Drive、文件命名、保存提示词、AI 技能库。',
+         muc_tieu: '团队里任何人都能找回文件和提示词，即使 6 个月后。',
+         viec: ['每个项目一套统一的 Google Drive 目录结构。', '在 Figma 中如何拆分文件和页面，如何命名 frame 和 component。', '一套文件命名规则：项目代码、素材类型、版本，需要时加语言代码。', '共用的 AI 技能库，打包成 Drive 文件夹给新人。'],
+         ai: ['ChatGPT：把需求整理成素材清单。', 'ChatGPT：按命名规则批量命名文件。', 'Magnific Spaces：保存处理流程，全组都能重跑。'] },
+    7: { ten: 'AI 工具与成长路线', nhan: '参考', mo_ta: '使用 AI 的规则，ChatGPT、Midjourney、Magnific，从初级到高级的路线。',
+         muc_tieu: 'ChatGPT 用来思考和用文字修改，Midjourney 用来出图和保持风格，Magnific 用来精修和运行处理流程。',
+         viec: ['开始前先读 AI 使用黄金法则。', '为每项工作选对工具。', '看看自己处于哪个级别，以及升级要做什么。'],
+         ai: ['ChatGPT：读需求、扩展创意、透明底图、图上文字、翻译。', 'Midjourney：探索风格、锁定风格、图标、无缝纹理。', 'Magnific：放大、去背景、扩展画面、改光照。'] }
+  };
+  const BUOC = { vi: BUOC_VI, en: BUOC_EN, zh: BUOC_ZH }[LANG];
   const THU_TU_BUOC = [1, 2, 3, 4, 5, 6, 0, 7];
+  function tenBuocNav(k) { return (k >= 1 && k <= 6 ? k + '. ' : '') + BUOC[k].ten; }
 
   let BAI = [];      // danh sách bài
   let SKILL = [];    // danh sách skill
@@ -232,7 +447,24 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'bai-moi';
   }
   function lopTrangThai(s) { return s === 'Có bản nháp' ? 'ok' : s === 'Đang viết' ? 'warn' : ''; }
-  function pill(s) { return '<span class="pill"><i class="dot ' + lopTrangThai(s) + '"></i>' + esc(s || 'Chưa rõ') + '</span>'; }
+  function pill(s) { return '<span class="pill"><i class="dot ' + lopTrangThai(s) + '"></i>' + esc(s ? tt(s) : t('st.unknown')) + '</span>'; }
+
+  // Chữ cố định trong HTML
+  function dichTrang() {
+    document.title = t('site.title');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-step]').forEach((el) => { el.textContent = tenBuocNav(Number(el.dataset.i18nStep)); });
+    document.querySelectorAll('[data-i18n-flow]').forEach((el) => { el.textContent = BUOC[Number(el.dataset.i18nFlow)].ten; });
+    document.querySelectorAll('#lang [data-lang]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)); });
+  }
+  function doiNgonNgu(l) {
+    if (l === LANG) return;
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+    const u = new URL(location.href);
+    if (l === 'vi') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+    location.href = u.toString();
+  }
 
   // Front matter: các dòng "khoa: gia tri" giữa hai dòng ---
   function tachFrontMatter(txt) {
@@ -291,7 +523,7 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
         const buf = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) { buf.push(lines[i]); i++; }
         i++;
-        html += '<pre><button type="button" class="btn copy">Sao chép</button><code>' + esc(buf.join('\n')) + '</code></pre>';
+        html += '<pre><button type="button" class="btn copy">' + esc(t('copy')) + '</button><code>' + esc(buf.join('\n')) + '</code></pre>';
         continue;
       }
       if (/^\s*$/.test(line)) { i++; continue; }
@@ -346,6 +578,19 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     if (!r.ok) throw new Error('api ' + r.status);
     return (await r.json()).filter((f) => f.type === 'file' && /\.md$/i.test(f.name) && !f.name.startsWith('_') && !/^readme\.md$/i.test(f.name));
   }
+  // Bài viết và trang HTML giữ tiếng Việt; chỉ giao diện được dịch.
+  async function apBanDich(b) {
+    if (LANG === 'vi') return b;
+    if (b.loai === 'html') {
+      b.file_goc_vi = b.file;
+      if (b.tieu_de_dich && b.tieu_de_dich[LANG]) b.tieu_de = b.tieu_de_dich[LANG];
+      if (b.ghi_chu_dich && b.ghi_chu_dich[LANG] != null) b.ghi_chu = b.ghi_chu_dich[LANG];
+      if (b.file_dich && b.file_dich[LANG]) { b.file = b.file_dich[LANG]; b.da_dich = true; }
+      return b;
+    }
+    b.da_dich = false; // Bài viết giữ tiếng Việt
+    return b;
+  }
   async function taiDuLieu() {
     let manifest = [];
     try { manifest = await fetch('data/bai-viet.json', { cache: 'no-store' }).then((r) => r.json()); } catch (e) { manifest = []; }
@@ -365,7 +610,8 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
       }));
       NGUON = 'manifest';
     }
-    BAI = mdBai.concat(htmlBai).sort((a, b) => (a.buoc - b.buoc) || (a.thu_tu - b.thu_tu) || a.tieu_de.localeCompare(b.tieu_de, 'vi'));
+    BAI = await Promise.all(mdBai.concat(htmlBai).map(apBanDich));
+    BAI.sort((a, b) => (a.buoc - b.buoc) || (a.thu_tu - b.thu_tu) || a.tieu_de.localeCompare(b.tieu_de, LOCALE));
     try {
       const files = await lietKeThuMuc('skills');
       SKILL = await Promise.all(files.map(async (f) => {
@@ -374,7 +620,7 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
         return { slug: f.name.replace(/\.md$/i, ''), file: 'skills/' + f.name, ten: meta.ten || f.name, mo_ta: meta.mo_ta || '', cong_cu: meta.cong_cu || '', buoc: meta.buoc || '', link: meta.link || '', nguoi_viet: meta.nguoi_viet || '', noi_dung: body };
       }));
     } catch (e) { SKILL = []; }
-    $('#nguon-du-lieu').textContent = NGUON === 'github' ? 'Dữ liệu mới nhất từ GitHub' : 'Đang dùng danh sách lưu sẵn (không gọi được GitHub)';
+    $('#nguon-du-lieu').textContent = NGUON === 'github' ? t('src.github') : t('src.manifest');
   }
 
   function thongKeBuoc() {
@@ -399,12 +645,12 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     document.querySelectorAll('.flow .badge[data-step]').forEach((b) => {
       const o = tk[b.dataset.step];
       const con = o ? o.tong - o.nhap : 0;
-      b.hidden = !con; b.textContent = 'Còn ' + con;
+      b.hidden = !con; b.textContent = t('left', con);
     });
     const dich = BAI.find((b) => b.slug === 'quy-trinh-ai-dich-asset');
     const dd = $('#dot-dich'), bd = $('#badge-dich');
     dd.classList.remove('ok', 'warn');
-    if (dich) { const c = lopTrangThai(dich.trang_thai); if (c) dd.classList.add(c); bd.hidden = dich.trang_thai === 'Có bản nháp'; bd.textContent = dich.trang_thai; }
+    if (dich) { const c = lopTrangThai(dich.trang_thai); if (c) dd.classList.add(c); bd.hidden = dich.trang_thai === 'Có bản nháp'; bd.textContent = tt(dich.trang_thai); }
     else bd.hidden = true;
     document.querySelectorAll('[data-go]').forEach((el) => {
       const g = el.dataset.go;
@@ -439,23 +685,23 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     const tong = BAI.length, nhap = BAI.filter((b) => b.trang_thai === 'Có bản nháp').length;
     const dang = BAI.filter((b) => b.trang_thai === 'Đang viết').length, chua = tong - nhap - dang;
     const tk = thongKeBuoc();
-    let h = '<p class="lead"><b>' + nhap + '</b> trên <b>' + tong + '</b> bài đã có bản nháp, còn <b>' + chua + '</b> bài chưa viết. Mục tiêu là ít nhất 1 bài mới mỗi tuần.</p>';
+    let h = '<p class="lead">' + t('ov.lead', nhap, tong, chua) + '</p>';
     h += '<div class="grid">' +
-      '<div class="card"><div class="label">Tổng số bài</div><div class="kpi">' + tong + '</div></div>' +
-      '<div class="card"><div class="label"><i class="dot ok"></i> Có bản nháp</div><div class="kpi">' + nhap + '</div></div>' +
-      '<div class="card"><div class="label"><i class="dot warn"></i> Đang viết</div><div class="kpi">' + dang + '</div></div>' +
-      '<div class="card"><div class="label"><i class="dot"></i> Chưa viết</div><div class="kpi">' + chua + '</div></div></div>';
-    h += '<h3>Mô tả các bước</h3><div class="grid wide">';
+      '<div class="card"><div class="label">' + esc(t('ov.total')) + '</div><div class="kpi">' + tong + '</div></div>' +
+      '<div class="card"><div class="label"><i class="dot ok"></i> ' + esc(tt('Có bản nháp')) + '</div><div class="kpi">' + nhap + '</div></div>' +
+      '<div class="card"><div class="label"><i class="dot warn"></i> ' + esc(tt('Đang viết')) + '</div><div class="kpi">' + dang + '</div></div>' +
+      '<div class="card"><div class="label"><i class="dot"></i> ' + esc(tt('Chưa viết')) + '</div><div class="kpi">' + chua + '</div></div></div>';
+    h += '<h3>' + esc(t('ov.steps')) + '</h3><div class="grid wide">';
     THU_TU_BUOC.forEach((k) => {
       const s = BUOC[k], o = tk[k] || { tong: 0, nhap: 0 };
       h += '<button type="button" class="card" data-go="buoc/' + k + '"><div class="label">' + esc(s.nhan) + '</div><div><b>' + esc(s.ten) + '</b></div>' +
-        '<p class="small muted" style="margin:4px 0 6px">' + esc(s.mo_ta) + '</p><div class="small">' + o.nhap + ' / ' + o.tong + ' bài có bản nháp</div></button>';
+        '<p class="small muted" style="margin:4px 0 6px">' + esc(s.mo_ta) + '</p><div class="small">' + esc(t('ov.count', o.nhap, o.tong)) + '</div></button>';
     });
-    h += '</div><h3>Cách góp bài</h3><div class="grid wide">' +
-      '<div class="card"><div class="label">Người viết</div>Người phụ trách wiki viết chính, Dan góp thêm. Ai trong team cũng được viết và góp ý.</div>' +
-      '<div class="card"><div class="label">Nhịp viết</div>Ít nhất 1 bài mới mỗi tuần. Xong dự án nào, thêm một bài học, prompt hoặc skill dùng tốt.</div>' +
-      '<div class="card"><div class="label">Thêm bài</div>Mở tab <button type="button" class="btn" data-go="viet-bai" style="padding:2px 8px">Viết bài</button>, lưu nháp trên máy, rồi đăng lên GitHub.</div>' +
-      '<div class="card"><div class="label">Repo</div><a href="' + GH + '" target="_blank" rel="noopener">' + OWNER + '/' + REPO + '</a></div></div>';
+    h += '</div><h3>' + esc(t('ov.how')) + '</h3><div class="grid wide">' +
+      '<div class="card"><div class="label">' + esc(t('ov.writer')) + '</div>' + esc(t('ov.writer.t')) + '</div>' +
+      '<div class="card"><div class="label">' + esc(t('ov.pace')) + '</div>' + esc(t('ov.pace.t')) + '</div>' +
+      '<div class="card"><div class="label">' + esc(t('ov.add')) + '</div>' + t('ov.add.t', '<button type="button" class="btn" data-go="viet-bai" style="padding:2px 8px">' + esc(t('nav.write')) + '</button>') + '</div>' +
+      '<div class="card"><div class="label">' + esc(t('ov.repo')) + '</div><a href="' + GH + '" target="_blank" rel="noopener">' + OWNER + '/' + REPO + '</a></div></div>';
     return h;
   }
 
@@ -463,70 +709,71 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     const s = BUOC[k];
     if (!s) return manTongQuan();
     const ds = baiTheoBuoc(k);
-    let h = '<div class="crumb">' + esc(s.nhan) + '</div><h2>' + esc(s.ten) + '</h2><p class="muted">Mục tiêu: ' + esc(s.muc_tieu) + '</p>';
-    h += '<div class="grid wide"><div class="card"><div class="label">Việc chính</div><ul class="ds">' + s.viec.map((v) => '<li>' + esc(v) + '</li>').join('') + '</ul></div>' +
-      '<div class="card"><div class="label">AI dùng ở đâu</div><ul class="ds">' + s.ai.map((v) => '<li>' + esc(v) + '</li>').join('') + '</ul></div></div>';
-    h += '<h3>Bài trong ' + (k === 0 || k === 7 ? 'mục' : 'bước') + ' này</h3>';
-    h += ds.length ? '<div class="list">' + ds.map(dongBai).join('') + '</div>' : '<div class="empty">Chưa có bài nào.</div>';
-    h += '<div class="actions"><button type="button" class="btn primary" data-moi-bai="' + k + '">Thêm bài vào ' + esc(s.ten) + '</button></div>';
+    let h = '<div class="crumb">' + esc(s.nhan) + '</div><h2>' + esc(s.ten) + '</h2><p class="muted">' + esc(t('step.goal', s.muc_tieu)) + '</p>';
+    h += '<div class="grid wide"><div class="card"><div class="label">' + esc(t('step.tasks')) + '</div><ul class="ds">' + s.viec.map((v) => '<li>' + esc(v) + '</li>').join('') + '</ul></div>' +
+      '<div class="card"><div class="label">' + esc(t('step.ai')) + '</div><ul class="ds">' + s.ai.map((v) => '<li>' + esc(v) + '</li>').join('') + '</ul></div></div>';
+    h += '<h3>' + esc(t(k === 0 || k === 7 ? 'step.posts.sec' : 'step.posts.step')) + '</h3>';
+    h += ds.length ? '<div class="list">' + ds.map(dongBai).join('') + '</div>' : '<div class="empty">' + esc(t('step.none')) + '</div>';
+    h += '<div class="actions"><button type="button" class="btn primary" data-moi-bai="' + k + '">' + esc(t('step.add', s.ten)) + '</button></div>';
     return h;
   }
 
   function manBai(slug) {
     const b = BAI.find((x) => x.slug === slug);
-    if (!b) return '<div class="empty">Không tìm thấy bài này. Có thể bài vừa bị xoá hoặc đổi tên.</div>';
+    if (!b) return '<div class="empty">' + esc(t('post.missing')) + '</div>';
     const s = BUOC[b.buoc] || { ten: '', nhan: '' };
     let h = '<div class="crumb"><button type="button" data-go="buoc/' + b.buoc + '">' + esc(s.nhan + (s.nhan !== s.ten ? ' · ' + s.ten : '')) + '</button></div>';
-    h += '<h2>' + esc(b.tieu_de) + '</h2><div>' + pill(b.trang_thai) + (b.nguoi_viet ? ' <span class="small muted">Người viết: ' + esc(b.nguoi_viet) + '</span>' : '') + (b.ghi_chu ? ' <span class="small muted">· ' + esc(b.ghi_chu) + '</span>' : '') + '</div>';
+    h += '<h2>' + esc(b.tieu_de) + '</h2><div>' + pill(b.trang_thai) + (b.nguoi_viet ? ' <span class="small muted">' + esc(t('post.writer', b.nguoi_viet)) + '</span>' : '') + (b.ghi_chu ? ' <span class="small muted">· ' + esc(b.ghi_chu) + '</span>' : '') + '</div>';
+    const ghiChuDich = LANG === 'vi' ? '' : '<div class="notice" style="margin-top:12px">' + esc(t(b.da_dich ? 'post.trNote' : 'post.noTr')) + '</div>';
     if (b.loai === 'html') {
-      h += '<div class="actions"><a class="btn" href="' + esc(b.file) + '" target="_blank" rel="noopener">Mở toàn trang</a>' +
-        '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">Sửa trên GitHub</a></div>';
-      h += '<iframe class="trang" src="' + esc(b.file) + '" title="' + esc(b.tieu_de) + '"></iframe>';
+      h += '<div class="actions"><a class="btn" href="' + esc(b.file) + '" target="_blank" rel="noopener">' + esc(t('post.full')) + '</a>' +
+        '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">' + esc(t('post.editGh')) + '</a></div>';
+      h += ghiChuDich + '<iframe class="trang" src="' + esc(b.file) + '" title="' + esc(b.tieu_de) + '"></iframe>';
       return h;
     }
     h += '<div class="actions">' +
-      '<button type="button" class="btn" data-sua-nhap="' + esc(b.slug) + '">Sửa thành bản nháp</button>' +
-      '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">Sửa trên GitHub</a>' +
-      '<a class="btn danger" href="' + GH + '/delete/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">Xoá trên GitHub</a></div>';
-    h += '<div class="doc">' + markdown(b.noi_dung) + '</div>';
+      '<button type="button" class="btn" data-sua-nhap="' + esc(b.slug) + '">' + esc(t('post.editDraft')) + '</button>' +
+      '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">' + esc(t('post.editGh')) + '</a>' +
+      '<a class="btn danger" href="' + GH + '/delete/' + BRANCH + '/' + esc(b.file) + '" target="_blank" rel="noopener">' + esc(t('post.delGh')) + '</a></div>';
+    h += ghiChuDich + '<div class="doc">' + markdown(b.noi_dung) + '</div>';
     return h;
   }
 
   function manSkill() {
-    let h = '<h2>Thư viện skill</h2><p class="muted">Skill là một file hướng dẫn hoặc bộ prompt dùng lại được cho một việc cụ thể, ví dụ dịch asset hay đặt tên file. Bản dùng chung được nén thành folder trên Google Drive để junior tải về dùng ngay.</p>';
-    h += '<div class="actions"><button type="button" class="btn primary" data-moi-skill="1">Thêm skill</button>' +
-      '<a class="btn" href="' + GH + '/tree/' + BRANCH + '/skills" target="_blank" rel="noopener">Xem thư mục skills trên GitHub</a></div>';
+    let h = '<h2>' + esc(t('skill.title')) + '</h2><p class="muted">' + esc(t('skill.lead')) + '</p>';
+    h += '<div class="actions"><button type="button" class="btn primary" data-moi-skill="1">' + esc(t('skill.add')) + '</button>' +
+      '<a class="btn" href="' + GH + '/tree/' + BRANCH + '/skills" target="_blank" rel="noopener">' + esc(t('skill.gh')) + '</a></div>';
     if (!SKILL.length) {
-      h += '<div class="empty">Chưa có skill nào. Bấm <b>Thêm skill</b> để viết skill đầu tiên: tên, mô tả, công cụ dùng, link tải trên Drive và cách dùng.</div>';
+      h += '<div class="empty">' + t('skill.empty') + '</div>';
       return h;
     }
     h += '<div class="grid wide">' + SKILL.map((k) =>
-      '<button type="button" class="card" data-go="skill/' + esc(k.slug) + '"><div class="label">' + esc(k.cong_cu || 'Skill') + (k.buoc ? ' · Bước ' + esc(k.buoc) : '') + '</div><div><b>' + esc(k.ten) + '</b></div><p class="small muted" style="margin:4px 0 0">' + esc(k.mo_ta) + '</p></button>').join('') + '</div>';
+      '<button type="button" class="card" data-go="skill/' + esc(k.slug) + '"><div class="label">' + esc(k.cong_cu || 'Skill') + (k.buoc ? ' · ' + esc(t('skill.step', k.buoc)) : '') + '</div><div><b>' + esc(k.ten) + '</b></div><p class="small muted" style="margin:4px 0 0">' + esc(k.mo_ta) + '</p></button>').join('') + '</div>';
     return h;
   }
   function manMotSkill(slug) {
     const k = SKILL.find((x) => x.slug === slug);
-    if (!k) return '<div class="empty">Không tìm thấy skill này.</div>';
-    let h = '<div class="crumb"><button type="button" data-go="skill">Thư viện skill</button></div><h2>' + esc(k.ten) + '</h2>';
-    h += '<p class="muted">' + esc(k.mo_ta) + (k.cong_cu ? ' · Công cụ: ' + esc(k.cong_cu) : '') + (k.nguoi_viet ? ' · Người viết: ' + esc(k.nguoi_viet) : '') + '</p>';
-    h += '<div class="actions">' + (/^https?:\/\//.test(k.link) ? '<a class="btn primary" href="' + esc(k.link) + '" target="_blank" rel="noopener">Tải skill</a>' : '') +
-      '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(k.file) + '" target="_blank" rel="noopener">Sửa trên GitHub</a>' +
-      '<a class="btn danger" href="' + GH + '/delete/' + BRANCH + '/' + esc(k.file) + '" target="_blank" rel="noopener">Xoá trên GitHub</a></div>';
+    if (!k) return '<div class="empty">' + esc(t('skill.missing')) + '</div>';
+    let h = '<div class="crumb"><button type="button" data-go="skill">' + esc(t('skill.title')) + '</button></div><h2>' + esc(k.ten) + '</h2>';
+    h += '<p class="muted">' + esc(k.mo_ta) + (k.cong_cu ? ' · ' + esc(t('skill.tool', k.cong_cu)) : '') + (k.nguoi_viet ? ' · ' + esc(t('post.writer', k.nguoi_viet)) : '') + '</p>';
+    h += '<div class="actions">' + (/^https?:\/\//.test(k.link) ? '<a class="btn primary" href="' + esc(k.link) + '" target="_blank" rel="noopener">' + esc(t('skill.dl')) + '</a>' : '') +
+      '<a class="btn" href="' + GH + '/edit/' + BRANCH + '/' + esc(k.file) + '" target="_blank" rel="noopener">' + esc(t('post.editGh')) + '</a>' +
+      '<a class="btn danger" href="' + GH + '/delete/' + BRANCH + '/' + esc(k.file) + '" target="_blank" rel="noopener">' + esc(t('post.delGh')) + '</a></div>';
     h += '<div class="doc">' + markdown(k.noi_dung) + '</div>';
     return h;
   }
 
   let locTrangThai = '';
   function manDanhSach() {
-    let h = '<h2>Danh sách bài</h2><p class="muted small">Bài chưa viết đứng trước trong mỗi bước. Bấm vào một bài để mở.</p>';
-    h += '<div class="actions"><label class="small muted">Trạng thái <select id="loc"><option value="">Tất cả</option>' +
-      TRANG_THAI.map((t) => '<option' + (t === locTrangThai ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label></div>';
+    let h = '<h2>' + esc(t('nav.list')) + '</h2><p class="muted small">' + esc(t('list.lead')) + '</p>';
+    h += '<div class="actions"><label class="small muted">' + esc(t('list.status')) + ' <select id="loc"><option value="">' + esc(t('list.all')) + '</option>' +
+      TRANG_THAI.map((s) => '<option value="' + esc(s) + '"' + (s === locTrangThai ? ' selected' : '') + '>' + esc(tt(s)) + '</option>').join('') + '</select></label></div>';
     const thu = { 'Chưa viết': 0, 'Đang viết': 1, 'Có bản nháp': 2 };
     const rows = BAI.filter((b) => !locTrangThai || b.trang_thai === locTrangThai).slice()
       .sort((a, b) => (THU_TU_BUOC.indexOf(a.buoc) - THU_TU_BUOC.indexOf(b.buoc)) || ((thu[a.trang_thai] ?? 3) - (thu[b.trang_thai] ?? 3)));
-    h += '<div class="tbl"><table><thead><tr><th>Bước</th><th>Bài</th><th>Trạng thái</th><th>Người viết</th><th>Ghi chú</th></tr></thead><tbody>';
+    h += '<div class="tbl"><table><thead><tr><th>' + esc(t('list.step')) + '</th><th>' + esc(t('list.post')) + '</th><th>' + esc(t('list.status')) + '</th><th>' + esc(t('list.writer')) + '</th><th>' + esc(t('list.note')) + '</th></tr></thead><tbody>';
     h += rows.length ? rows.map((b) => '<tr><td class="small muted">' + esc((BUOC[b.buoc] || {}).ten || '') + '</td><td><a href="#bai/' + esc(b.slug) + '">' + esc(b.tieu_de) + '</a></td><td>' + pill(b.trang_thai) + '</td><td class="small muted">' + esc(b.nguoi_viet) + '</td><td class="small muted">' + esc(b.ghi_chu) + '</td></tr>').join('')
-      : '<tr><td colspan="5" class="muted">Không có bài nào ở trạng thái này.</td></tr>';
+      : '<tr><td colspan="5" class="muted">' + esc(t('list.empty')) + '</td></tr>';
     return h + '</tbody></table></div>';
   }
 
@@ -542,32 +789,32 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   function manVietBai() {
     const n = nhapDangMo || (nhapDangMo = nhapMoi('bai', 1));
     const laSkill = n.loai === 'skill';
-    let h = '<h2>Viết bài</h2><div class="notice">Bản nháp được lưu trên trình duyệt của máy này, người khác chưa thấy. Khi xong, bấm <b>Đăng lên GitHub</b>: GitHub mở trang tạo file đã điền sẵn, bạn bấm <b>Commit changes</b> để đăng. Bài mới hiện trên wiki sau khi đăng.</div>';
+    let h = '<h2>' + esc(t('nav.write')) + '</h2><div class="notice">' + t('ed.notice') + (t('ed.langNote') ? '<br>' + esc(t('ed.langNote')) : '') + '</div>';
     h += '<div class="form">' +
-      '<label>Loại<select id="f-loai"><option value="bai"' + (!laSkill ? ' selected' : '') + '>Bài wiki</option><option value="skill"' + (laSkill ? ' selected' : '') + '>Skill</option></select></label>' +
-      '<label>Tiêu đề<input type="text" id="f-tieu-de" value="' + esc(n.tieu_de) + '" placeholder="Ví dụ: Cách dựng nút 9-slice"></label>' +
-      '<label>Tên file<input type="text" id="f-slug" value="' + esc(n.slug) + '" placeholder="tự tạo từ tiêu đề"' + (n.slug_tay ? ' data-tay="1"' : '') + (n.file_goc ? ' disabled' : '') + '></label>' +
-      '<label>Bước<select id="f-buoc">' + THU_TU_BUOC.map((k) => '<option value="' + k + '"' + (String(n.buoc) === String(k) ? ' selected' : '') + '>' + esc(BUOC[k].nhan === BUOC[k].ten ? BUOC[k].ten : (k >= 1 && k <= 6 ? k + '. ' : '') + BUOC[k].ten) + '</option>').join('') + '</select></label>';
+      '<label>' + esc(t('ed.type')) + '<select id="f-loai"><option value="bai"' + (!laSkill ? ' selected' : '') + '>' + esc(t('ed.typePost')) + '</option><option value="skill"' + (laSkill ? ' selected' : '') + '>' + esc(t('ed.typeSkill')) + '</option></select></label>' +
+      '<label>' + esc(t('ed.title')) + '<input type="text" id="f-tieu-de" value="' + esc(n.tieu_de) + '" placeholder="' + esc(t('ed.titlePh')) + '"></label>' +
+      '<label>' + esc(t('ed.file')) + '<input type="text" id="f-slug" value="' + esc(n.slug) + '" placeholder="' + esc(t('ed.filePh')) + '"' + (n.slug_tay ? ' data-tay="1"' : '') + (n.file_goc ? ' disabled' : '') + '></label>' +
+      '<label>' + esc(t('ed.step')) + '<select id="f-buoc">' + THU_TU_BUOC.map((k) => '<option value="' + k + '"' + (String(n.buoc) === String(k) ? ' selected' : '') + '>' + esc(BUOC_VI[k].nhan === BUOC_VI[k].ten ? BUOC[k].ten : tenBuocNav(k)) + '</option>').join('') + '</select></label>';
     if (!laSkill) {
-      h += '<label>Trạng thái<select id="f-trang-thai">' + TRANG_THAI.map((t) => '<option' + (t === n.trang_thai ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' +
-        '<label>Người viết<input type="text" id="f-nguoi-viet" value="' + esc(n.nguoi_viet) + '"></label>' +
-        '<label>Ghi chú<input type="text" id="f-ghi-chu" value="' + esc(n.ghi_chu) + '"></label>';
+      h += '<label>' + esc(t('ed.status')) + '<select id="f-trang-thai">' + TRANG_THAI.map((s) => '<option value="' + esc(s) + '"' + (s === n.trang_thai ? ' selected' : '') + '>' + esc(tt(s)) + '</option>').join('') + '</select></label>' +
+        '<label>' + esc(t('ed.writer')) + '<input type="text" id="f-nguoi-viet" value="' + esc(n.nguoi_viet) + '"></label>' +
+        '<label>' + esc(t('ed.note')) + '<input type="text" id="f-ghi-chu" value="' + esc(n.ghi_chu) + '"></label>';
     } else {
-      h += '<label>Mô tả ngắn<input type="text" id="f-mo-ta" value="' + esc(n.mo_ta) + '"></label>' +
-        '<label>Công cụ<input type="text" id="f-cong-cu" value="' + esc(n.cong_cu) + '" placeholder="ChatGPT, Midjourney…"></label>' +
-        '<label>Link tải (Google Drive)<input type="text" id="f-link" value="' + esc(n.link) + '" placeholder="https://drive.google.com/…"></label>' +
-        '<label>Người viết<input type="text" id="f-nguoi-viet" value="' + esc(n.nguoi_viet) + '"></label>';
+      h += '<label>' + esc(t('ed.desc')) + '<input type="text" id="f-mo-ta" value="' + esc(n.mo_ta) + '"></label>' +
+        '<label>' + esc(t('ed.tool')) + '<input type="text" id="f-cong-cu" value="' + esc(n.cong_cu) + '" placeholder="' + esc(t('ed.toolPh')) + '"></label>' +
+        '<label>' + esc(t('ed.link')) + '<input type="text" id="f-link" value="' + esc(n.link) + '" placeholder="https://drive.google.com/…"></label>' +
+        '<label>' + esc(t('ed.writer')) + '<input type="text" id="f-nguoi-viet" value="' + esc(n.nguoi_viet) + '"></label>';
     }
-    h += '</div><div class="editor"><div><div class="label">Nội dung (Markdown)</div><textarea id="f-noi-dung" placeholder="## Mục tiêu&#10;&#10;Viết nội dung ở đây…">' + esc(n.noi_dung) + '</textarea></div>' +
-      '<div><div class="label">Xem trước</div><div class="preview doc" id="xem-truoc"></div></div></div>';
-    h += '<div class="actions"><button type="button" class="btn" id="luu-nhap">Lưu nháp</button>' +
-      '<button type="button" class="btn primary" id="dang-bai">Đăng lên GitHub</button>' +
-      '<button type="button" class="btn" id="nhap-moi">Bản nháp mới</button>' +
-      '<button type="button" class="btn danger" id="xoa-nhap">Xoá bản nháp này</button></div>';
+    h += '</div><div class="editor"><div><div class="label">' + esc(t('ed.body')) + '</div><textarea id="f-noi-dung" placeholder="' + esc(t('ed.bodyPh')).replace(/\n/g, '&#10;') + '">' + esc(n.noi_dung) + '</textarea></div>' +
+      '<div><div class="label">' + esc(t('ed.preview')) + '</div><div class="preview doc" id="xem-truoc"></div></div></div>';
+    h += '<div class="actions"><button type="button" class="btn" id="luu-nhap">' + esc(t('ed.save')) + '</button>' +
+      '<button type="button" class="btn primary" id="dang-bai">' + esc(t('ed.publish')) + '</button>' +
+      '<button type="button" class="btn" id="nhap-moi">' + esc(t('ed.new')) + '</button>' +
+      '<button type="button" class="btn danger" id="xoa-nhap">' + esc(t('ed.del')) + '</button></div>';
     const ds = docNhap();
-    h += '<h3>Bản nháp đã lưu trên máy này</h3>';
-    h += ds.length ? '<div class="list">' + ds.map((d) => '<div class="row" style="cursor:default"><span>' + esc(d.tieu_de || '(chưa có tiêu đề)') + ' <span class="note">· ' + (d.loai === 'skill' ? 'Skill' : esc((BUOC[d.buoc] || {}).ten || '')) + ' · lưu ' + esc(new Date(d.sua_luc).toLocaleString('vi-VN')) + '</span></span><span><button type="button" class="btn" data-mo-nhap="' + esc(d.id) + '">Mở</button> <button type="button" class="btn danger" data-xoa-nhap="' + esc(d.id) + '">Xoá</button></span></div>').join('') + '</div>'
-      : '<div class="empty">Chưa có bản nháp nào.</div>';
+    h += '<h3>' + esc(t('ed.saved')) + '</h3>';
+    h += ds.length ? '<div class="list">' + ds.map((d) => '<div class="row" style="cursor:default"><span>' + esc(d.tieu_de || t('ed.noTitle')) + ' <span class="note">· ' + (d.loai === 'skill' ? esc(t('ed.typeSkill')) : esc((BUOC[d.buoc] || {}).ten || '')) + ' · ' + esc(t('ed.savedAt', new Date(d.sua_luc).toLocaleString(LOCALE))) + '</span></span><span><button type="button" class="btn" data-mo-nhap="' + esc(d.id) + '">' + esc(t('ed.open')) + '</button> <button type="button" class="btn danger" data-xoa-nhap="' + esc(d.id) + '">' + esc(t('ed.delShort')) + '</button></span></div>').join('') + '</div>'
+      : '<div class="empty">' + esc(t('ed.none')) + '</div>';
     return h;
   }
   function docForm() {
@@ -584,7 +831,7 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   function luuNhap(im) {
     docForm(); const n = nhapDangMo; n.sua_luc = new Date().toISOString();
     const ds = docNhap().filter((d) => d.id !== n.id); ds.unshift(n); ghiNhap(ds);
-    if (!im) toast('Đã lưu nháp trên máy này');
+    if (!im) toast(t('toast.saved'));
   }
   function noiDungFile(n) {
     if (n.loai === 'skill') return taoFrontMatter({ ten: n.tieu_de, mo_ta: n.mo_ta, cong_cu: n.cong_cu, buoc: n.buoc, link: n.link, nguoi_viet: n.nguoi_viet }) + '\n' + n.noi_dung.trim() + '\n';
@@ -593,22 +840,22 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   }
   async function dangBai() {
     docForm(); const n = nhapDangMo;
-    if (!n.tieu_de.trim()) { toast('Bài cần có tiêu đề'); return; }
+    if (!n.tieu_de.trim()) { toast(t('toast.needTitle')); return; }
     luuNhap(true);
     const noiDung = noiDungFile(n);
     if (n.file_goc) {
-      try { await navigator.clipboard.writeText(noiDung); toast('Đã sao chép nội dung. Dán đè vào trang sửa trên GitHub rồi bấm Commit changes.'); } catch (e) { toast('Không sao chép được, hãy chép tay từ ô nội dung.'); }
+      try { await navigator.clipboard.writeText(noiDung); toast(t('toast.copiedEdit')); } catch (e) { toast(t('toast.copyFail')); }
       window.open(GH + '/edit/' + BRANCH + '/' + n.file_goc, '_blank', 'noopener');
       return;
     }
     const thuMuc = n.loai === 'skill' ? 'skills/' : 'bai/';
     const ten = thuMuc + slugify(n.slug || n.tieu_de) + '.md';
-    const dangTon = n.loai === 'skill' ? SKILL.some((k) => k.file === ten) : BAI.some((b) => b.file === ten);
-    if (dangTon) { toast('Đã có file cùng tên. Hãy đổi tên file hoặc tiêu đề.'); return; }
+    const dangTon = n.loai === 'skill' ? SKILL.some((k) => k.file === ten) : BAI.some((b) => (b.file_vi || b.file) === ten);
+    if (dangTon) { toast(t('toast.exists')); return; }
     let url = GH + '/new/' + BRANCH + '?filename=' + encodeURIComponent(ten) + '&value=' + encodeURIComponent(noiDung);
     if (url.length > 7000) {
       url = GH + '/new/' + BRANCH + '?filename=' + encodeURIComponent(ten);
-      try { await navigator.clipboard.writeText(noiDung); toast('Bài dài nên đã sao chép nội dung. Dán vào trang GitHub rồi bấm Commit changes.'); } catch (e) { toast('Bài dài: hãy chép nội dung rồi dán vào trang GitHub.'); }
+      try { await navigator.clipboard.writeText(noiDung); toast(t('toast.longCopied')); } catch (e) { toast(t('toast.longFail')); }
     }
     window.open(url, '_blank', 'noopener');
   }
@@ -617,10 +864,10 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   function route() { return decodeURIComponent((location.hash || '#tong-quan').slice(1)) || 'tong-quan'; }
   // Thư viện style art: trang riêng trong thu-vien-style/, nhúng vào đây theo tab
   function manStyle(tab) {
-    const ten = { art: 'Art style', ui: 'UI kit', play: 'Game chơi thử' };
-    if (!ten[tab]) tab = 'art';
-    return '<div class="crumb">Thư viện style · ' + ten[tab] + ' · <a href="thu-vien-style/?tab=' + tab + '" target="_blank" rel="noopener">Mở toàn màn hình</a></div>' +
-      '<iframe class="style-frame" title="Thư viện style: ' + ten[tab] + '" src="thu-vien-style/?embed=1&tab=' + tab + '"></iframe>';
+    if (!['art', 'ui', 'play'].includes(tab)) tab = 'art';
+    const ten = t('style.' + tab);
+    return '<div class="crumb">' + esc(t('style.crumb')) + ' · ' + esc(ten) + ' · <a href="thu-vien-style/?tab=' + tab + '&lang=' + LANG + '" target="_blank" rel="noopener">' + esc(t('style.full')) + '</a></div>' +
+      '<iframe class="style-frame" title="' + esc(t('style.crumb') + ': ' + ten) + '" src="thu-vien-style/?embed=1&tab=' + tab + '&lang=' + LANG + '"></iframe>';
   }
   function hienThi() {
     const r = route(), v = $('#view');
@@ -636,34 +883,37 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
     v.innerHTML = h;
     document.querySelector('.flow-wrap').hidden = r.startsWith('style/');
     veFlow(r);
-    if (r === 'viet-bai') { const t = $('#f-noi-dung'); if (t) $('#xem-truoc').innerHTML = markdown(t.value); }
+    if (r === 'viet-bai') { const el = $('#f-noi-dung'); if (el) $('#xem-truoc').innerHTML = markdown(el.value); }
     window.scrollTo({ top: 0 });
   }
   function di(r) { if (location.hash === '#' + r) hienThi(); else location.hash = r; }
 
   document.addEventListener('click', (e) => {
+    const lg = e.target.closest('#lang [data-lang]');
+    if (lg) { doiNgonNgu(lg.dataset.lang); return; }
     const go = e.target.closest('[data-go]');
     if (go) { e.preventDefault(); di(go.dataset.go); return; }
     const cp = e.target.closest('pre .copy');
-    if (cp) { const code = cp.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => toast('Đã sao chép')); return; }
+    if (cp) { const code = cp.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => toast(t('toast.copied'))); return; }
     const mb = e.target.closest('[data-moi-bai]');
     if (mb) { nhapDangMo = nhapMoi('bai', Number(mb.dataset.moiBai)); di('viet-bai'); return; }
     if (e.target.closest('[data-moi-skill]')) { nhapDangMo = nhapMoi('skill', 4); di('viet-bai'); return; }
     const sn = e.target.closest('[data-sua-nhap]');
     if (sn) {
       const b = BAI.find((x) => x.slug === sn.dataset.suaNhap);
-      if (b) { nhapDangMo = Object.assign(nhapMoi('bai', b.buoc), { tieu_de: b.tieu_de, slug: b.slug, trang_thai: b.trang_thai, nguoi_viet: b.nguoi_viet, ghi_chu: b.ghi_chu, noi_dung: b.noi_dung.trim(), file_goc: b.file, thu_tu: b.thu_tu }); luuNhap(true); di('viet-bai'); }
+      // Bản nháp luôn sửa bài gốc tiếng Việt
+      if (b) { nhapDangMo = Object.assign(nhapMoi('bai', b.buoc), { tieu_de: b.tieu_de_vi || b.tieu_de, slug: b.slug, trang_thai: b.trang_thai, nguoi_viet: b.nguoi_viet, ghi_chu: b.ghi_chu_vi != null ? b.ghi_chu_vi : b.ghi_chu, noi_dung: (b.noi_dung_vi != null ? b.noi_dung_vi : b.noi_dung).trim(), file_goc: b.file_vi || b.file, thu_tu: b.thu_tu }); luuNhap(true); di('viet-bai'); }
       return;
     }
     const mo = e.target.closest('[data-mo-nhap]');
     if (mo) { nhapDangMo = docNhap().find((d) => d.id === mo.dataset.moNhap) || nhapDangMo; hienThi(); return; }
     const xo = e.target.closest('[data-xoa-nhap]');
-    if (xo) { if (confirm('Xoá bản nháp này khỏi máy?')) { ghiNhap(docNhap().filter((d) => d.id !== xo.dataset.xoaNhap)); if (nhapDangMo && nhapDangMo.id === xo.dataset.xoaNhap) nhapDangMo = null; hienThi(); } return; }
+    if (xo) { if (confirm(t('confirm.delDraft'))) { ghiNhap(docNhap().filter((d) => d.id !== xo.dataset.xoaNhap)); if (nhapDangMo && nhapDangMo.id === xo.dataset.xoaNhap) nhapDangMo = null; hienThi(); } return; }
     if (e.target.id === 'luu-nhap') { luuNhap(); hienThi(); return; }
     if (e.target.id === 'dang-bai') { dangBai(); return; }
     if (e.target.id === 'nhap-moi') { docForm(); nhapDangMo = nhapMoi('bai', 1); hienThi(); return; }
     if (e.target.id === 'xoa-nhap') {
-      if (nhapDangMo && confirm('Xoá bản nháp đang mở?')) { ghiNhap(docNhap().filter((d) => d.id !== nhapDangMo.id)); nhapDangMo = null; hienThi(); }
+      if (nhapDangMo && confirm(t('confirm.delOpen'))) { ghiNhap(docNhap().filter((d) => d.id !== nhapDangMo.id)); nhapDangMo = null; hienThi(); }
     }
   });
   document.addEventListener('input', (e) => {
@@ -678,7 +928,8 @@ textarea { width: 100%; min-height: 340px; font-family: var(--mono); font-size: 
   window.addEventListener('hashchange', hienThi);
   window.addEventListener('resize', noiFlow);
 
-  taiDuLieu().then(hienThi, () => { $('#view').innerHTML = '<div class="empty">Không tải được wiki. Thử tải lại trang.</div>'; });
+  dichTrang();
+  taiDuLieu().then(hienThi, () => { $('#view').innerHTML = '<div class="empty">' + esc(t('load.fail')) + '</div>'; });
 })();
 </script>
 </body>

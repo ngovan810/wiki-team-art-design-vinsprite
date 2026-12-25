@@ -62,13 +62,18 @@ pre { background:var(--panel-2); border:1px solid var(--line); border-radius:8px
 .st { display:inline-block; font-size:12px; font-weight:600; border-radius:6px; padding:0 7px; margin-top:6px; background:var(--ok); color:#fff; } .st.wip { background:var(--none); }
 .grid.play { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
 @media (max-width:700px) { .box { grid-template-columns:1fr; } .box img { max-height:55vh; } }
+.hd { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.lang { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:none; }
+.lang button { all:unset; cursor:pointer; padding:3px 10px; font-size:13px; color:var(--muted); }
+.lang button + button { border-left:1px solid var(--line); }
+.lang button[aria-pressed=true] { background:var(--panel-2); color:var(--fg); font-weight:600; }
 html.embed header { display:none; } html.embed .tabs { display:none; }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>Thư viện style art</h1>
-<p>36 art style, 12 UI kit và các game chơi thử làm theo style. Mỗi style có ảnh mẫu, câu chất liệu để dán vào prompt và game tham chiếu.</p>
+<div class="hd"><h1 id="h-title">Thư viện style art</h1><span class="lang" id="lang"><button data-lang="vi">VI</button><button data-lang="en">EN</button><button data-lang="zh">中文</button></span></div>
+<p id="h-lead">36 art style, 12 UI kit và các game chơi thử làm theo style. Mỗi style có ảnh mẫu, câu chất liệu để dán vào prompt và game tham chiếu.</p>
 <div class="strip" id="strip"></div>
 </div></header>
 <main class="wrap">
@@ -78,13 +83,13 @@ html.embed header { display:none; } html.embed .tabs { display:none; }
 <div class="grid" id="grid">Đang tải…</div>
 <div id="other"></div>
 <section class="how" id="how">
-<h2>Cách dùng</h2>
-<ol>
+<h2 id="how-t">Cách dùng</h2>
+<ol id="how-ol">
 <li>Nói với Claude: "làm prototype … theo style <b>len nỉ</b>" hoặc "giống <b>Clash Royale</b>" (tên style, ID hoặc game tham chiếu).</li>
 <li>Claude vẽ khung hình mục tiêu của game mới bằng câu chất liệu của style đó, cho bạn duyệt.</li>
 <li>Mọi nhân vật, cảnh, UI sau đó vẽ theo khung hình mục tiêu. Không vẽ art bằng code.</li>
 </ol>
-<p style="color:var(--mute);margin:10px 0 0">Hạng A: dùng ngay. B: dùng được, cần chỉnh prompt. C: không khuyên dùng.</p>
+<p id="how-g" style="color:var(--muted);margin:10px 0 0">Hạng A: dùng ngay. B: dùng được, cần chỉnh prompt. C: không khuyên dùng.</p>
 </section>
 </main>
 <div id="det" role="dialog" aria-modal="true"></div>
@@ -92,33 +97,61 @@ html.embed header { display:none; } html.embed .tabs { display:none; }
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D=[],UI=[],G=[],f='all',T='art';const Q=new URLSearchParams(location.search);if(['art','ui','play'].includes(Q.get('tab')))T=Q.get('tab');if(Q.get('embed'))document.documentElement.classList.add('embed');
-const TB=[['art','Art style'],['ui','UI kit'],['play','Game chơi thử']];
-const F=[['all','Tất cả'],['craft','Chất liệu thủ công'],['paint','Hội hoạ 2D'],['anime','Anime & minh hoạ 2D'],['market3d','3D thị trường'],['retro','Retro & khối'],['premium','Sang trọng, tối & sci-fi'],['ui','UI kit'],['A','Chỉ hạng A'],['used','Đã dùng trong game']];
+let D=[],UI=[],G=[],f='all',T='art';const Q=new URLSearchParams(location.search);
+const LANGS=['vi','en','zh'],LK='wiki-vinsprite-lang';let L=Q.get('lang');if(LANGS.includes(L)){try{localStorage.setItem(LK,L)}catch(_){}}else{try{L=localStorage.getItem(LK)}catch(_){}if(!LANGS.includes(L))L='vi'}
+document.documentElement.lang={vi:'vi',en:'en',zh:'zh-Hans'}[L];
+const I={
+vi:{title:'Thư viện style art',doc:'Thư viện style art | Wiki Vinsprite',lead:'36 art style, 12 UI kit và các game chơi thử làm theo style. Mỗi style có ảnh mẫu, câu chất liệu để dán vào prompt và game tham chiếu.',tabs:['Art style','UI kit','Game chơi thử'],fam:{all:'Tất cả',craft:'Chất liệu thủ công',paint:'Hội hoạ 2D',anime:'Anime & minh hoạ 2D',market3d:'3D thị trường',retro:'Retro & khối',premium:'Sang trọng, tối & sci-fi',ui:'UI kit',A:'Chỉ hạng A',used:'Đã dùng trong game'},
+ qArt:'Tìm style: tên, chất liệu, genre, theme, game tham chiếu…',qUi:'Tìm UI kit: tên, art style hợp…',qPlay:'Tìm game: tên, style, cách chơi…',qAria:'Tìm style',none:'Không có kết quả. Thử từ khác hoặc chọn "Tất cả".',loading:'Đang tải…',
+ uGame:'game',uUi:'UI kit',uStyle:'style',wip:'Đang làm',styleL:'Style: ',fits:'Hợp: ',grade:'Hạng ',uiAlt:'Bảng UI mẫu ',artAlt:'Cảnh mẫu vẽ theo style ',fitArt:'Hợp với art style',uiSent:'Câu UI (dán vào prompt khi vẽ UI)',copy:'Copy',copied:'Đã copy',sel:'Chọn chữ để copy',close:'Đóng',how:'Cách dùng',
+ uiHow:'Vẽ bảng UI kit trống cho game bằng câu này, lấy khung hình mục tiêu của game làm reference, cắt từng mảnh. Chữ và số vẽ bằng font; khung, nút, thanh, icon là ảnh.',
+ alias:'Gọi bằng',status:'Trạng thái',look:'Nhìn như thế nào',famL:'Họ style',genres:'Hợp genre',themes:'Hợp theme',refs:'Game tham chiếu (cùng họ style)',kits:'UI kit hợp',fit:'Hợp với',avoid:'Tránh',mat:'Câu chất liệu (dán vào mọi prompt)',light:'Ánh sáng',pal:'Màu',ui:'Giao diện',best:'Game hợp nhất với style này',why:'Vì sao hợp: ',meta:'Meta: ',pit:'Lỗi hay gặp',
+ howT:'Cách dùng',howOl:'<li>Nói với Claude: "làm prototype … theo style <b>len nỉ</b>" hoặc "giống <b>Clash Royale</b>" (tên style, ID hoặc game tham chiếu).</li><li>Claude vẽ khung hình mục tiêu của game mới bằng câu chất liệu của style đó, cho bạn duyệt.</li><li>Mọi nhân vật, cảnh, UI sau đó vẽ theo khung hình mục tiêu. Không vẽ art bằng code.</li>',howG:'Hạng A: dùng ngay. B: dùng được, cần chỉnh prompt. C: không khuyên dùng.'},
+en:{title:'Art style library',doc:'Art style library | Vinsprite Wiki',lead:'36 art styles, 12 UI kits and playable games made in these styles. Each style has a sample image, a material sentence to paste into prompts, and reference games.',tabs:['Art styles','UI kits','Playable games'],fam:{all:'All',craft:'Craft materials',paint:'2D painting',anime:'Anime & 2D illustration',market3d:'Market 3D',retro:'Retro & blocks',premium:'Luxury, dark & sci-fi',ui:'UI kits',A:'Grade A only',used:'Used in a game'},
+ qArt:'Search styles: name, material, genre, theme, reference game…',qUi:'Search UI kits: name, matching art style…',qPlay:'Search games: name, style, gameplay…',qAria:'Search styles',none:'No results. Try another word or pick "All".',loading:'Loading…',
+ uGame:'games',uUi:'UI kits',uStyle:'styles',wip:'In progress',styleL:'Style: ',fits:'Fits: ',grade:'Grade ',uiAlt:'Sample UI sheet ',artAlt:'Sample scene in the style ',fitArt:'Fits art styles',uiSent:'UI sentence (paste into prompts when drawing UI)',copy:'Copy',copied:'Copied',sel:'Select the text to copy',close:'Close',how:'How to use',
+ uiHow:'Draw a blank UI kit sheet for the game with this sentence, using the game\'s target frame as reference, then cut out each piece. Text and numbers are set in fonts; frames, buttons, bars and icons are images.',
+ alias:'Also called',status:'Status',look:'What it looks like',famL:'Style family',genres:'Fits genres',themes:'Fits themes',refs:'Reference games (same style family)',kits:'Matching UI kits',fit:'Good for',avoid:'Avoid',mat:'Material sentence (paste into every prompt)',light:'Lighting',pal:'Colours',ui:'Interface',best:'Best-fit game for this style',why:'Why it fits: ',meta:'Meta: ',pit:'Common pitfalls',
+ howT:'How to use',howOl:'<li>Tell Claude: "make a prototype … in the <b>needle felt</b> style" or "like <b>Clash Royale</b>" (style name, ID or reference game).</li><li>Claude draws a target frame for the new game with that style\'s material sentence, for you to approve.</li><li>All characters, scenes and UI are then drawn to match the target frame. No art drawn in code.</li>',howG:'Grade A: use right away. B: usable, needs prompt tweaks. C: not recommended.'},
+zh:{title:'美术风格库',doc:'美术风格库 | Vinsprite Wiki',lead:'36 种美术风格、12 套 UI 套件，以及按这些风格制作的试玩游戏。每种风格都有示例图、可粘贴进提示词的材质句和参考游戏。',tabs:['美术风格','UI 套件','试玩游戏'],fam:{all:'全部',craft:'手工材质',paint:'2D 绘画',anime:'动漫与 2D 插画',market3d:'市场主流 3D',retro:'复古与方块',premium:'奢华、黑暗与科幻',ui:'UI 套件',A:'仅 A 级',used:'已用于游戏'},
+ qArt:'搜索风格：名称、材质、类型、主题、参考游戏…',qUi:'搜索 UI 套件：名称、匹配的美术风格…',qPlay:'搜索游戏：名称、风格、玩法…',qAria:'搜索风格',none:'没有结果。换个词试试，或选择“全部”。',loading:'加载中…',
+ uGame:'个游戏',uUi:'套 UI 套件',uStyle:'种风格',wip:'制作中',styleL:'风格：',fits:'适合：',grade:'等级 ',uiAlt:'UI 示例表 ',artAlt:'按此风格绘制的示例场景 ',fitArt:'适合的美术风格',uiSent:'UI 句（画 UI 时粘贴进提示词）',copy:'复制',copied:'已复制',sel:'请选中文字复制',close:'关闭',how:'用法',
+ uiHow:'用这句话为游戏画一张空白 UI 套件表，以游戏的目标画面为参考，再逐块切图。文字和数字用字体；边框、按钮、进度条、图标用图片。',
+ alias:'别称',status:'状态',look:'看起来什么样',famL:'风格类别',genres:'适合类型',themes:'适合主题',refs:'参考游戏（同类风格）',kits:'匹配的 UI 套件',fit:'适合',avoid:'避免',mat:'材质句（粘贴进每条提示词）',light:'光照',pal:'颜色',ui:'界面',best:'最适合此风格的游戏',why:'为什么适合：',meta:'Meta：',pit:'常见问题',
+ howT:'用法',howOl:'<li>对 Claude 说：“按<b>羊毛毡</b>风格做原型 …”或“像 <b>Clash Royale</b> 那样”（风格名、ID 或参考游戏）。</li><li>Claude 用该风格的材质句为新游戏画一张目标画面，交给你审核。</li><li>之后所有角色、场景、UI 都按目标画面来画。不用代码画美术。</li>',howG:'A 级：直接可用。B 级：可用，需调整提示词。C 级：不推荐。'}}[L];
+function dich(){document.title=I.doc;$('h-title').textContent=I.title;$('h-lead').textContent=I.lead;$('how-t').textContent=I.howT;$('how-ol').innerHTML=I.howOl;$('how-g').textContent=I.howG;$('q').setAttribute('aria-label',I.qAria);
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)))}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===L)return;try{localStorage.setItem(LK,b.dataset.lang)}catch(_){}const u=new URL(location.href);u.searchParams.set('lang',b.dataset.lang);location.href=u.toString()};
+// Bản dịch dữ liệu: data/i18n/<tên>.<lang>.json, thiếu thì giữ tiếng Việt
+const tron=(ds,tr)=>ds.map(x=>{const o=tr[x.id];x._st=x.status;if(!o)return x;const y=Object.assign({},x,o);if(o.game&&x.game)y.game=Object.assign({},x.game,o.game);return y});
+const tai=n=>L==='vi'?Promise.resolve({}):fetch('data/i18n/'+n+'.'+L+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+if(['art','ui','play'].includes(Q.get('tab')))T=Q.get('tab');if(Q.get('embed'))document.documentElement.classList.add('embed');
+const TB=[['art',I.tabs[0]],['ui',I.tabs[1]],['play',I.tabs[2]]];
+const F=['all','craft','paint','anime','market3d','retro','premium','ui','A','used'].map(k=>[k,I.fam[k]]);
 function tabs(){$('tabs').innerHTML=TB.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${T===k}">${t}</button>`).join('')}
 function nav(){$('nav').style.display=T==='art'?'':'none';$('nav').innerHTML=F.filter(x=>x[0]!=='ui').map(([k,t])=>`<button data-f="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}
-function ok(s){return f==='all'||s.grade===f||s.fam===f||(f==='used'&&s.status.startsWith('Đã dùng'))||(f==='new'&&s.status.startsWith('Mới'))}
+function ok(s){return f==='all'||s.grade===f||s.fam===f||(f==='used'&&(s._st||s.status).startsWith('Đã dùng'))||(f==='new'&&(s._st||s.status).startsWith('Mới'))}
 const bo=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function khop(...xs){const q=bo($('q').value).trim();if(!q)return true;const h=bo(xs.flat().join(' '));return q.split(/\s+/).every(w=>h.includes(w))}
 function dem(n,tong,ten){$('dem').textContent=n===tong?`${tong} ${ten}`:`${n} / ${tong} ${ten}`}
 function grid(){const o=$('other'),g=$('grid');o.innerHTML='';g.style.display='';g.className='grid';$('how').style.display=T==='art'||T==='ui'?'':'none';
- $('q').placeholder=T==='play'?'Tìm game: tên, style, cách chơi…':T==='ui'?'Tìm UI kit: tên, art style hợp…':'Tìm style: tên, chất liệu, genre, theme, game tham chiếu…';
- const rong='<p class="trong">Không có kết quả. Thử từ khác hoặc chọn "Tất cả".</p>';
- if(T==='play'){g.className='grid play';const L=G.filter(x=>khop(x.name,x.stylevn,x.style,x.desc,x.status));dem(L.length,G.length,'game');g.innerHTML=L.map(x=>{const st=`<span class="st${x.url?'':' wip'}">${esc(x.status)}</span>`,body=`${x.cover?`<img loading="lazy" src="${esc(x.cover)}" alt="">`:'<span class="ph">Đang làm</span>'}<div><h3>${esc(x.name)}</h3><small>Style: ${esc(x.stylevn)}</small>${st}<p>${esc(x.desc)}</p></div>`;return x.url?`<a class="gcard" href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="gcard">${body}</div>`}).join('')||rong;return}
- if(T==='ui'){const L=UI.filter(s=>khop(s.vn,s.id,s.arts,s.famname,s.desc));dem(L.length,UI.length,'UI kit');g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/ui/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>Hợp: ${esc(s.arts.join(', '))}</small></div></button>`).join('')||rong;return}
- const L=D.filter(s=>ok(s)&&khop(s.vn,s.alias,s.id,s.famname,s.genres,s.themes,s.look,s.status,(s.refs||[]).map(r=>r[0])));dem(L.length,D.length,'style');
- g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>${esc(s.famname)}</small><small>${esc(s.genres)}</small><span class="g g${esc(s.grade)}">Hạng ${esc(s.grade)}</span></div></button>`).join('')||rong}
+ $('q').placeholder=T==='play'?I.qPlay:T==='ui'?I.qUi:I.qArt;
+ const rong='<p class="trong">'+esc(I.none)+'</p>';
+ if(T==='play'){g.className='grid play';const L=G.filter(x=>khop(x.name,x.stylevn,x.style,x.desc,x.status));dem(L.length,G.length,I.uGame);g.innerHTML=L.map(x=>{const st=`<span class="st${x.url?'':' wip'}">${esc(x.status)}</span>`,body=`${x.cover?`<img loading="lazy" src="${esc(x.cover)}" alt="">`:`<span class="ph">${esc(I.wip)}</span>`}<div><h3>${esc(x.name)}</h3><small>${esc(I.styleL)}${esc(x.stylevn)}</small>${st}<p>${esc(x.desc)}</p></div>`;return x.url?`<a class="gcard" href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="gcard">${body}</div>`}).join('')||rong;return}
+ if(T==='ui'){const L=UI.filter(s=>khop(s.vn,s.id,s.arts,s.famname,s.desc));dem(L.length,UI.length,I.uUi);g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/ui/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>${esc(I.fits)}${esc(s.arts.join(', '))}</small></div></button>`).join('')||rong;return}
+ const L=D.filter(s=>ok(s)&&khop(s.vn,s.alias,s.id,s.famname,s.genres,s.themes,s.look,s.status,(s.refs||[]).map(r=>r[0])));dem(L.length,D.length,I.uStyle);
+ g.innerHTML=L.map(s=>`<button class="card" data-id="${esc(s.id)}"><img loading="lazy" src="img/${esc(s.id)}_t.jpg" alt=""><div><h3>${esc(s.vn)}</h3><small>${esc(s.famname)}</small><small>${esc(s.genres)}</small><span class="g g${esc(s.grade)}">${esc(I.grade)}${esc(s.grade)}</span></div></button>`).join('')||rong}
 function show(id){const u=UI.find(x=>x.id===id);if(u){const r=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
- $('det').innerHTML=`<div class="box"><img src="img/ui/${esc(u.id)}.jpg" alt="Bảng UI mẫu ${esc(u.vn)}" style="object-fit:contain;background:#ddd"><div class="in"><h2>${esc(u.vn)}</h2><dl>${r('ID',u.id)}${r('Hợp với art style',u.arts.join(', '))}<dt>Câu UI (dán vào prompt khi vẽ UI)</dt><dd><pre id="mat">${esc(u.desc)}</pre><div class="row"><button id="cp">Copy</button><button class="sec" id="cl">Đóng</button></div></dd>${r('Cách dùng','Vẽ bảng UI kit trống cho game bằng câu này, lấy khung hình mục tiêu của game làm reference, cắt từng mảnh. Chữ và số vẽ bằng font; khung, nút, thanh, icon là ảnh.')}</dl></div></div>`;
- $('det').className='on';$('cp').onclick=async e=>{try{await navigator.clipboard.writeText(u.desc);e.target.textContent='Đã copy'}catch(_){e.target.textContent='Chọn chữ để copy'}};$('cl').onclick=()=>{history.replaceState(null,'',' ');$('det').className=''};return}
+ $('det').innerHTML=`<div class="box"><img src="img/ui/${esc(u.id)}.jpg" alt="${esc(I.uiAlt+u.vn)}" style="object-fit:contain;background:#ddd"><div class="in"><h2>${esc(u.vn)}</h2><dl>${r('ID',u.id)}${r(I.fitArt,u.arts.join(', '))}<dt>${esc(I.uiSent)}</dt><dd><pre id="mat">${esc(u.desc)}</pre><div class="row"><button id="cp">${esc(I.copy)}</button><button class="sec" id="cl">${esc(I.close)}</button></div></dd>${r(I.how,I.uiHow)}</dl></div></div>`;
+ $('det').className='on';$('cp').onclick=async e=>{try{await navigator.clipboard.writeText(u.desc);e.target.textContent=I.copied}catch(_){e.target.textContent=I.sel}};$('cl').onclick=()=>{history.replaceState(null,'',' ');$('det').className=''};return}
  const s=D.find(x=>x.id===id);if(!s){$('det').className='';return}
  const r=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
- $('det').innerHTML=`<div class="box"><img src="img/${esc(s.id)}.jpg" alt="Cảnh mẫu vẽ theo style ${esc(s.vn)}"><div class="in"><h2>${esc(s.vn)}</h2><span class="g g${esc(s.grade)}">Hạng ${esc(s.grade)}</span>
- <dl>${r('Gọi bằng',s.alias+' (ID: '+s.id+')')}${r('Trạng thái',s.status)}${r('Nhìn như thế nào',s.look)}${r('Họ style',s.famname)}${r('Hợp genre',s.genres)}${r('Hợp theme',s.themes)}${s.refs.length?`<dt>Game tham chiếu (cùng họ style)</dt><dd>${s.refs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}</dd>`:''}${r('UI kit hợp',(s.uikits||[]).join(', '))}${r('Hợp với',s.fit)}${r('Tránh',s.avoid)}
- <dt>Câu chất liệu (dán vào mọi prompt)</dt><dd><pre id="mat">${esc(s.mat)}</pre><div class="row"><button id="cp">Copy</button><button class="sec" id="cl">Đóng</button></div></dd>
- ${r('Ánh sáng',s.light)}${r('Màu',s.pal)}${r('Giao diện',s.ui)}${s.game&&s.game.score?`<dt>Game hợp nhất với style này</dt><dd><b>${esc(s.game.name)}</b> (${s.game.score}/5): ${esc(s.game.rule)}<br><small>Vì sao hợp: ${esc(s.game.why)} · Meta: ${esc(s.game.meta)}</small></dd>`:''}${r('Lỗi hay gặp',s.pit)}</dl></div></div>`;
+ $('det').innerHTML=`<div class="box"><img src="img/${esc(s.id)}.jpg" alt="${esc(I.artAlt+s.vn)}"><div class="in"><h2>${esc(s.vn)}</h2><span class="g g${esc(s.grade)}">${esc(I.grade)}${esc(s.grade)}</span>
+ <dl>${r(I.alias,s.alias+' (ID: '+s.id+')')}${r(I.status,s.status)}${r(I.look,s.look)}${r(I.famL,s.famname)}${r(I.genres,s.genres)}${r(I.themes,s.themes)}${s.refs.length?`<dt>${esc(I.refs)}</dt><dd>${s.refs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}</dd>`:''}${r(I.kits,(s.uikits||[]).join(', '))}${r(I.fit,s.fit)}${r(I.avoid,s.avoid)}
+ <dt>${esc(I.mat)}</dt><dd><pre id="mat">${esc(s.mat)}</pre><div class="row"><button id="cp">${esc(I.copy)}</button><button class="sec" id="cl">${esc(I.close)}</button></div></dd>
+ ${r(I.light,s.light)}${r(I.pal,s.pal)}${r(I.ui,s.ui)}${s.game&&s.game.score?`<dt>${esc(I.best)}</dt><dd><b>${esc(s.game.name)}</b> (${s.game.score}/5): ${esc(s.game.rule)}<br><small>${esc(I.why)}${esc(s.game.why)} · ${esc(I.meta)}${esc(s.game.meta)}</small></dd>`:''}${r(I.pit,s.pit)}</dl></div></div>`;
  $('det').className='on';
- $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(s.mat);e.target.textContent='Đã copy'}catch(_){e.target.textContent='Chọn chữ để copy'}};
+ $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(s.mat);e.target.textContent=I.copied}catch(_){e.target.textContent=I.sel}};
  $('cl').onclick=()=>{history.replaceState(null,'',' ');$('det').className=''};
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;T=b.dataset.t;$('q').value='';tabs();nav();grid()};
@@ -128,7 +161,8 @@ $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)location.hash=c.dat
 $('det').onclick=e=>{if(e.target.id==='det'){history.replaceState(null,'',' ');$('det').className=''}};
 addEventListener('keydown',e=>{if(e.key==='Escape'){history.replaceState(null,'',' ');$('det').className=''}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-Promise.all([fetch('data/styles.json').then(r=>r.json()),fetch('data/ui.json').then(r=>r.json()),fetch('data/games.json').then(r=>r.json())]).then(([d,ui,g])=>{D=d;UI=ui;G=g;tabs();nav();grid();
+dich();$('grid').textContent=I.loading;
+Promise.all([fetch('data/styles.json').then(r=>r.json()),fetch('data/ui.json').then(r=>r.json()),fetch('data/games.json').then(r=>r.json()),tai('styles'),tai('ui'),tai('games')]).then(([d,ui,g,td,tu,tg])=>{D=tron(d,td).map(s=>Object.assign(s,{famname:I.fam[s.fam]||s.famname}));UI=tron(ui,tu);G=tron(g,tg);tabs();nav();grid();
  $('strip').innerHTML=['claymation','crochet','anime-cel','luxury-casino','rubber-hose','ukiyoe','chunky-3d','dark-fantasy'].map(k=>`<img src="img/${k}_t.jpg" alt="">`).join('');
  if(location.hash.length>1)show(location.hash.slice(1))});
 }
