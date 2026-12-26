@@ -1,38 +1,721 @@
 {
-"claymation": {"vn": "Stop-motion clay", "status": "Used in a game: Wok & Roar", "look": "Characters sculpted from soft clay, with fingerprints and soft shadows, like a stop-motion cartoon.", "fit": "Fun games, cooking, cute monsters, casual battle, broad audience.", "avoid": "Dark or serious games; games that need lots of small text.", "light": "Warm studio light, soft shadows, slightly blurred background (depth of field) so characters pop.", "pal": "Warm colours with medium saturation: orange, red, purple, green; night-blue or cream background.", "ui": "Text and buttons are \"sculpted clay\" too (thick letters, cream outline, drop shadow). Font Lilita One.", "pit": "Food must say \"toy food sculpted from plasticine\", otherwise it comes out photoreal. This is the quality bar the user liked most (25/12).", "genres": "casual battle, cooking, party", "themes": "comedy, cute monsters, food", "game": {"name": "Wok & Roar", "rule": "Catch food in the wok, toss to cook, swipe up to throw it to hungry clay monsters; full monsters fall asleep.", "why": "Clay makes food and monsters feel \"squishable\" and they wiggle like stop-motion; squashing and bouncing feels good.", "meta": "Build night-market stalls, recipe book, new woks."}},
-"felt": {"vn": "Needle felt", "status": "Used: Knit Paws (felt pets), Wok & Roar (alt style)", "look": "Everything is a handmade needle-felted sculpture, fuzzy, soft-edged and warm.", "fit": "Cozy, puzzle, pets, gentle games, wool or sewing themes.", "avoid": "Fast action that needs sharp edges; small objects (the fuzz blurs them).", "light": "Soft diffuse light, few hard shadows.", "pal": "Warm pastels, cream, wood brown; avoid neon.", "ui": "Felt frames with stitching, round buttons like coat buttons.", "pit": "Shrunken objects lose detail easily; add a dark outline or shadow to separate them from the background. Details: research/knit-paws-art.md.", "genres": "puzzle, cozy, merge", "themes": "pets, wool, winter", "game": {"name": "Knit Paws (felt)", "rule": "Tap yarn spools in the right order to knit sweaters for cold pets.", "why": "Needle felt = warm, soft, right on the sewing theme.", "meta": "Collection of pets in sweaters, a cosy room."}},
-"crochet": {"vn": "Crochet pets (amigurumi)", "status": "New, test-rendered", "look": "Everything crocheted from cotton yarn, with clear stitches and plastic bead eyes.", "fit": "Cozy, puzzle, pets, wool themes (unlike needle felt: visible yarn, tidier).", "avoid": "Harsh action.", "light": "Warm, soft light.", "pal": "Warm yarn colours, cream, red, green.", "ui": "Crocheted lettering, buttons like balls of yarn.", "pit": "Works well on the first try. Small stitches stay readable better than felt.", "genres": "puzzle, cozy, merge", "themes": "pets, wool, toys", "game": {"name": "Knit Paws (crochet)", "rule": "Like Knit Paws: tap yarn spools to crochet rows of granny squares and give sweaters to amigurumi pets.", "why": "Each finished square is a real crochet square, so material and mechanic are one.", "meta": "Unlock new amigurumi pets, decorate the windowsill."}},
-"porcelain": {"vn": "Glazed porcelain", "status": "Used: Wok & Roar (alt style)", "look": "Glossy glazed porcelain figures, hand-painted blue and white patterns, sharp reflections.", "fit": "Luxury games, Asian themes, premium puzzle, decor idle.", "avoid": "Characters that need soft expressions.", "light": "Lights with sharp highlights so the glaze shines.", "pal": "Porcelain white, cobalt blue, gold accents.", "ui": "Porcelain frames with gold rims, blue and white patterns.", "pit": "Sometimes keeps the fur of the reference; write \"no fur texture\".", "genres": "puzzle, idle, decor", "themes": "Asia, luxury", "game": {"name": "Kintsugi Shop", "rule": "Fit broken vase shards (rotate, match edges) then pour gold into the cracks; fast fitting = combo.", "why": "Glossy porcelain plus kintsugi gold seams is a \"beautiful\" moment at the end of each level.", "meta": "Antique shop, vase collection by dynasty."}},
-"inflatable": {"vn": "Inflatable", "status": "New, test-rendered", "look": "Everything is inflatable plastic: puffy, wet-glossy, welded seams, air valves.", "fit": "Fun casual, party, physics, beach or pool, comedy battle.", "avoid": "Serious games.", "light": "Bright light, big white reflections.", "pal": "Saturated candy colours.", "ui": "Puffy balloon lettering.", "pit": "Long prompts lose the inflatable look; put the material in the first sentence. Great for a deflating effect when monsters \"die\".", "genres": "physics, party, casual battle", "themes": "beach, pool, comedy", "game": {"name": "Pool Party Brawl", "rule": "Inflate your pool toy to knock opponents out of the pool; over-inflate and it pops.", "why": "Inflatables = bouncy, puffy, deflating physics that is very funny.", "meta": "Float collection, decorated pool, weekly tournament."}},
-"paper": {"vn": "Layered cut paper", "status": "Used: Wok & Roar (alt style)", "look": "Images built from layers of cut coloured paper, clean cut edges, small shadows between layers, like a pop-up book.", "fit": "Fairy tales, puzzle, story games, book themes.", "avoid": "Characters that need to turn to many angles.", "light": "Light from one side so the shadows between paper layers read clearly.", "pal": "Solid, slightly muted paper colours (art paper).", "ui": "Stuck-on paper labels, zigzag edges.", "pit": "When a clay image is used as a layout reference, characters still look a bit \"sculpted\". For a clear paper look, generate from text only, without clay images.", "genres": "puzzle, storytelling", "themes": "fairy tale, books", "game": {"name": "Pop-up Siege", "rule": "Pull open pop-up book pages to raise walls and traps that block incoming paper monsters.", "why": "Layered paper = open the page and a world stands up.", "meta": "Book library (each book is a chapter)."}},
-"wood": {"vn": "Wooden toys", "status": "Used: Wok & Roar (alt style)", "look": "Turned and carved wooden toys, wood grain under glossy paint, jointed like wooden dolls.", "fit": "Cozy builder, kids' games, stacking, town builder.", "avoid": "Soft, furry creatures.", "light": "Warm sunlight, light reflections on paint.", "pal": "Toy-paint red, blue and yellow on raw wood.", "ui": "Carved wooden signs, buttons like painted blocks.", "pit": "Furry monsters still come out furry; describe \"smooth carved wood, no fur\".", "genres": "builder, puzzle, kids", "themes": "toys, village", "game": {"name": "Toy Town Domino", "rule": "Stack wooden toy blocks, then push one so the whole town topples in a chain onto the target.", "why": "Wood has weight and a clacking sound; stacking and toppling feels great.", "meta": "A growing toy town, new blocks."}},
-"vinyl": {"vn": "Vinyl toys", "status": "Used: Wok & Roar (alt style)", "look": "Collectible vinyl toys, smooth matte surface, simple chubby shapes.", "fit": "Gacha, character collecting, idle, casual.", "avoid": "Games that need a handmade feel.", "light": "Clean studio light, simple background.", "pal": "Candy colours, pastel or saturated; little detail.", "ui": "Glossy plastic buttons, rounded lettering.", "pit": "Close to common casual 3D, easy to look like competitors (per the Knit Paws research).", "genres": "gacha, idle, collecting", "themes": "toys, urban", "game": {"name": "Capsule Crew", "rule": "Open capsules to get vinyl toys, form a team of 3 for auto battles; duplicates upgrade.", "why": "Vinyl = collectible toys, fits gacha and showing off a collection.", "meta": "Display shelf, seasonal series."}},
-"origami": {"vn": "Origami", "status": "New, test-rendered", "look": "Characters and scenes folded from paper, sharp creases.", "fit": "Puzzle, folding or transforming games.", "avoid": "When characters need expressions.", "light": "Soft studio light.", "pal": "Solid coloured paper.", "ui": "Folded paper labels.", "pit": "The first try looked more like low-poly than folded paper. Redo with a short prompt if used.", "genres": "puzzle", "themes": "Japan, paper", "game": {"name": "Fold Beast", "rule": "Fold the paper along creases (swipe) into the animal the level needs: a boat to cross the river, a bird to fly over the gap.", "why": "Folding paper is the mechanic itself.", "meta": "Fold pattern book, rare patterned paper."}},
-"miniature": {"vn": "Tilt-shift miniature", "status": "Tried, NOT used", "look": "Hand-painted plastic models shot in macro.", "fit": "Not recommended.", "avoid": "Comes out almost identical to clay.", "pit": "Tried on 25/12 on Wok & Roar: characters looked like clay, not different enough. Only consider for scenes (diorama), not characters.", "genres": "-", "themes": "-", "game": {"name": "(not proposed)", "rule": "Grade C style, no dedicated game.", "why": "-", "meta": "-"}},
-"gouache": {"vn": "Storybook gouache", "status": "New, test-rendered", "look": "Gouache on paper like a classic children's book, visible brush strokes, warm slightly faded colours.", "fit": "Cozy, adventure, storytelling, cooking, exploration.", "avoid": "Games that need a 3D, solid feel.", "light": "Warm light, hand-painted shadows.", "pal": "Warm, muted: earth orange, brick red, night blue.", "ui": "Hand-painted lettering, paper frames.", "pit": "Works well on the first try.", "genres": "adventure, cozy, storytelling", "themes": "nature, fairy tale", "game": {"name": "Picnic Path", "rule": "Draw a trail for a group of animals going on a picnic through a storybook forest, avoiding rain and foxes.", "why": "Storybook gouache = a warm storytelling stroll.", "meta": "Picture album for each trip, new picnic baskets."}},
-"watercolor": {"vn": "Watercolour and ink", "status": "New, test-rendered", "look": "Loose black ink lines and watercolour washes on cream paper, with white paper left showing.", "fit": "Relaxing, puzzle, travel, journal, word games.", "avoid": "Levels crowded with objects (gets messy).", "light": "Bright, lots of white paper.", "pal": "Thin washes, mostly cream paper.", "ui": "Handwritten lettering, ink-line frames.", "pit": "The light background means objects need bold lines to read at small sizes.", "genres": "puzzle, relaxing, words", "themes": "travel, journal", "game": {"name": "Ink Haiku Travel", "rule": "Place words or shapes into frames to complete the watercolour painting of each travel spot.", "why": "Soft watercolour suits a slow, relaxing pace.", "meta": "Travel journal, collectible postcards."}},
-"oil": {"vn": "Fantasy oil painting", "status": "Used: Emberwing", "look": "Classic fantasy oil painting, thick brush strokes, warm firelight on a dark background.", "fit": "Fantasy, dragons, strategy, top-down games.", "avoid": "Kids' casual.", "light": "Strong contrast, fire or sunset light source.", "pal": "Earth brown, fiery orange-gold, night blue.", "ui": "Carved gold frames, old serif lettering.", "pit": "Top-down view, then slice the dragon into segments. Details: prototypes/emberwing/README.md.", "genres": "strategy, action, top-down", "themes": "fantasy, dragons, medieval", "game": {"name": "Emberwing", "rule": "Hold to fly the dragon and breathe fire, release to beat its wings and fan the flames across an oil-painted map.", "why": "Fire on a classic oil painting = a strong image.", "meta": "A growing gold hoard, dragon eggs."}},
-"ukiyoe": {"vn": "Japanese woodblock (ukiyo-e)", "status": "Used: Koi Ascendant", "look": "Japanese woodblock print: bold ink lines, flat colour areas, curling waves, yellowed washi paper.", "fit": "Eastern action, yokai, fish, samurai, rhythm.", "avoid": "Modern or sci-fi games.", "light": "No 3D lighting; depth comes from layers and lines.", "pal": "Prussian blue, vermilion, paper cream, ink black.", "ui": "Scroll frames, red seals. Fonts Potta One + Shippori Mincho B1.", "pit": "Bending characters must be cut into many slices (18 slices for the fish). Details: prototypes/koi-ascendant/README.md.", "genres": "action, rhythm", "themes": "Japan, yokai, sea", "game": {"name": "Koi Ascendant", "rule": "Hold to dive, release so the koi leaps and smashes yokai in chains, climbing the Dragon Gate.", "why": "Ukiyo-e waves and the koi-turns-dragon legend are ready-made symbols.", "meta": "Shrine pond, new koi breeds."}},
-"stained-glass": {"vn": "Cathedral stained glass", "status": "Used: Shatterlight", "look": "Gothic stained glass, black lead lines, light shining through, shattering into shards.", "fit": "Action with shatter effects, dark fantasy, roguelite.", "avoid": "Cozy.", "light": "Backlit glass, dark background.", "pal": "Ruby red, sapphire blue, emerald, amber on black.", "ui": "Gothic stone frames, serif lettering.", "pit": "Render on a flat #1c1c1c background, then remove the background locally. Details: prototypes/shatterlight/README.md.", "genres": "action, roguelite", "themes": "gothic, cathedral", "game": {"name": "Shatterlight", "rule": "Dash through stained-glass monsters; flying shards break the next ones in a chain.", "why": "Breaking glass = the most satisfying visual and sound feedback.", "meta": "Restore the cathedral window shard by shard."}},
-"art-nouveau": {"vn": "Art Nouveau (Mucha)", "status": "Used: Maestra", "look": "Art Nouveau illustration: soft curves, ornamental borders, gold, like a Mucha poster.", "fit": "Music, rhythm, theatre, elegant feminine games.", "avoid": "Rough action.", "light": "Stage light, ornamental halos.", "pal": "Gold, moss green, wine red, cream.", "ui": "Curved ornamental frames, fonts Cinzel Decorative + Marcellus.", "pit": "Details: prototypes/maestro/README.md.", "genres": "rhythm, music", "themes": "theatre, elegance", "game": {"name": "Maestra", "rule": "Swipe on the beat to call strings, brass and drums to fight back the army of silence.", "why": "Art Nouveau = theatre and musical curves.", "meta": "Restore the opera house."}},
-"sunset-painted": {"vn": "Hand-painted sunset", "status": "Used: Beacon Isle (from the user's reference image)", "look": "Hand-painted cartoon illustration, pink-orange sunset sky, seaside city.", "fit": "Base defence, city building, adventure.", "avoid": "Games that need a physical material.", "light": "Warm sunset, pink-orange gradient sky.", "pal": "Pink, orange, light purple, sea blue.", "ui": "Clean, modern round buttons.", "pit": "Original reference image: prototypes/beacon-isle/assets/gdd/style-ref.jpg.", "genres": "base defence, city builder", "themes": "island, sunset, war", "game": {"name": "Beacon Isle", "rule": "Build the island by day; by night run the hero to the gaps to defend.", "why": "A hand-painted sunset gives the feel of a long campaign, warm and melancholic.", "meta": "1,000 days, a growing island."}},
-"anime-cel": {"vn": "3D anime cel-shade (open-world gacha)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Slender 3D anime characters, big glossy eyes, sharp two-tone shading, rim light, flowing hair and cloth, glow effects.", "fit": "Gacha RPG, action RPG, character collecting, long stories.", "avoid": "Hyper-casual; solo devs who need many characters (real 3D is very costly).", "light": "Rim light, bloom, shimmering sunset or night sky.", "pal": "Clear bright colours, gold, jade, vermilion.", "ui": "Gold winged frames, glowing round skill buttons.", "pit": "The standard scene (cartoon monsters) pulls images towards cartoon. Describe the hero as an \"anime hero\" and write \"3D ANIME TOON-SHADER RENDER\" in the first sentence. It was right on the second try.", "genres": "gacha RPG, action RPG", "themes": "fantasy, adventure", "game": {"name": "Skyward Chef Gacha", "rule": "Cook dish combos (match 3) to trigger the skills of an anime chef team fighting monsters.", "why": "3D anime = beautiful characters to collect; gacha sells characters.", "meta": "Character gacha, flying restaurant, story."}},
-"toon": {"vn": "Cel-shaded toon", "status": "New, test-rendered", "look": "Anime-style shaded 3D: black outlines, sharp two-tone shading, vivid colours.", "fit": "Action, battle, young audience.", "avoid": "Cozy, handmade.", "light": "Hard two-tone shadows.", "pal": "Highly saturated.", "ui": "Bold outlined lettering, speed effects.", "pit": "Comes out close to common casual illustration; stress \"bold outlines\".", "genres": "action, battle", "themes": "fantasy, teens", "game": {"name": "Brawl Lane", "rule": "Swipe to pick a lane, toon heroes fight on their own; combine skill cards mid-battle.", "why": "Toon cel-shading reads fast action clearly.", "meta": "New heroes, seasons."}},
-"chibi-gacha": {"vn": "2D chibi gacha", "status": "New, test-rendered (market styles batch 25/12)", "look": "Super cute characters with big heads and tiny bodies, clean coloured outlines, light cel shading, pastels, sparkles.", "fit": "Gacha, idle RPG, merge, collecting, puzzle RPG.", "avoid": "Dark games.", "light": "Even light, few shadows.", "pal": "Pastel pink, mint green, cream yellow.", "ui": "Rounded frames, star stickers.", "pit": "Side characters come out chibi well; the main character sometimes turns into a normal cartoon. Stress \"huge heads, tiny bodies\".", "genres": "gacha, idle RPG, merge", "themes": "cute, fantasy", "game": {"name": "Chibi Pocket Inn", "rule": "Merge items to serve chibi guests; happy guests join your idle adventure team.", "why": "Chibi = cute, fits idle + collecting.", "meta": "Expanding inn, rare characters."}},
-"rubber-hose": {"vn": "1930s cartoon (rubber hose, Cuphead-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Hand-inked lines, pie-cut eyes, bendy limbs, white gloves, sepia film grain, watercolour backgrounds.", "fit": "Boss rush, platformer, run and gun, rhythm, comedy battle.", "avoid": "Games that need bright modern colours.", "light": "Flat light, film grain, dark vignette.", "pal": "Sepia, cream, brick red, pale blue.", "ui": "Silent-film title cards, old ornamental frames.", "pit": "Very distinctive and instantly recognisable. Animation needs many frames to feel right.", "genres": "boss rush, platformer, rhythm", "themes": "vintage, comedy", "game": {"name": "Boss Bakery 1930", "rule": "Each level is a pastry boss fight; throw cakes on the jazz beat and dodge attacks.", "why": "Rubber hose = bosses dancing to the music, full of character.", "meta": "Bakery, boss recipes."}},
-"flat-vector": {"vn": "Minimal flat vector", "status": "New, test-rendered (market styles batch 25/12)", "look": "Clean geometric shapes, no outlines, flat colours with soft gradients, long soft shadows.", "fit": "Puzzle, 2D hyper-casual, idle, educational games, word games.", "avoid": "When you need a material \"wow\".", "light": "No real lighting needed, long shadows.", "pal": "Few colours, clear contrast.", "ui": "Flat UI, single-colour icons.", "pit": "Easy to rebuild in SVG (but still design it first, never improvise art in code).", "genres": "puzzle, hyper-casual, idle", "themes": "minimal, modern", "game": {"name": "Metro Knots", "rule": "Connect same-coloured stations with non-crossing lines before passengers overflow.", "why": "Flat vector = clarity for line-connecting puzzles.", "meta": "New cities, daily mode."}},
-"kawaii-2d": {"vn": "2D casual kawaii", "status": "New, test-rendered", "look": "Round chubby characters with dot eyes and pink cheeks, soft outlines, flat shading with highlights, fresh colours; UI of cream wooden boards with thick orange outlines.", "fit": "Casual puzzle, sort and pen puzzles, merge, farm, idle, broad audience.", "avoid": "Serious, dark games.", "light": "Even daylight.", "pal": "Grass green, cream, orange, pink.", "ui": "Use the \"Cream wood casual\" UI kit (ui-wood-cream).", "pit": "Works well on the first try. Don't confuse it with outlined 3D toon games (Meadow Roundup is 3D, see toon-outline-3d).", "genres": "casual puzzle, merge, farm, idle", "themes": "farm, pets, cute", "game": {"name": "Pen Pals Sort", "rule": "Tap round animals to herd them into pens of the same kind; full pens unlock new animals.", "why": "Round kawaii animals read easily, great for sort puzzles.", "meta": "A growing farm, animal collection."}},
-"toon-outline-3d": {"vn": "Flat-shaded outlined 3D toon (Meadow Roundup)", "status": "In use: Meadow Roundup (the studio's game)", "look": "Chubby round 3D animals with big faces (based on reworked Kenney Cube Pets), flat colours with almost no shading and no real materials; each object has an outline in a darker shade of its own colour (not a shared black outline), and the outline thickens when zooming. Scene: a floating island in blue sky, earth cliffs on both sides, grass, yellow wooden fences, haystacks, bushes. Fresh, bright, slightly pastel colours.", "fit": "Casual puzzle, sort and pen, farm, merge, idle, animal collecting; real lightweight models are feasible (Kenney + Blender).", "avoid": "Games that need a material wow or a dark mood.", "light": "Almost no shadows; bright blue sky, white clouds.", "pal": "Fresh, bright, slightly pastel: grass green, straw yellow, barn red, sky blue.", "ui": "2D UI per Figma: cream wooden boards and frames with leaf decorations in the corners; glossy candy buttons with cream-gold rims (green, blue, purple); red dot for move counts; font Fredoka Bold, brown text on cream, white text on coloured buttons. Closest UI kit: ui-wood-cream.", "pit": "At first I mistook it for 2D kawaii; it is 3D. The exact description is in VIEN-CHUAN.md of the Meadow Roundup project (outside this project). The sample image is the standard scene drawn in this style, not a real game screenshot.", "genres": "casual puzzle, farm, merge, idle", "themes": "farm, pets, floating island", "game": {"name": "Meadow Roundup", "rule": "(the studio's game) Herd 3D animals into pens on a floating island.", "why": "It is the style in use.", "meta": "Floating islands unlock one by one."}},
-"chunky-3d": {"vn": "Chunky 3D cartoon (Supercell-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Big heads and big hands, exaggerated proportions, hand-painted textures on 3D shapes, tidy shadows, silhouettes that read from afar.", "fit": "Strategy, PvP battle, tower defense, idle army.", "avoid": "Subtle cozy, art games.", "light": "Warm sunlight, soft AO.", "pal": "Warm saturated: red, blue, yellow, grass green.", "ui": "Thick raised buttons, black-outlined lettering, wood or stone banners.", "pit": "Looks very much like the mobile mainstream; easy to blend in with competitors, needs a unique hook (colour, theme).", "genres": "strategy, PvP, tower defense", "themes": "medieval fantasy, warriors", "game": {"name": "Gate Lords", "rule": "Drag and drop multiply/add gates for a chunky army to run through, then hit the enemy towers.", "why": "Chunky 3D cartoon reads big crowds clearly, fits PvP battle.", "meta": "Troop cards, castle, alliances."}},
-"glossy-candy": {"vn": "Glossy candy 3D (top match-3)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Surfaces glossy like plastic candy, saturated colours, puffy round shapes, strong white highlights.", "fit": "Match-3, casual puzzle, merge, decor.", "avoid": "Serious games.", "light": "Bright, big white highlights.", "pal": "Vivid candy colours.", "ui": "Puffy glossy buttons, candy lettering.", "pit": "On the standard scene it comes out close to chunky 3D cartoon; best for items and puzzle tiles rather than characters.", "genres": "match-3, merge, decor", "themes": "candy, royalty, home", "game": {"name": "Jelly Royale Merge", "rule": "Merge candies to open rooms in a candy castle; each room has a puzzle level.", "why": "Glossy candy = an eye-pleasing reward when tiles pop.", "meta": "Castle decorating, seasonal events."}},
-"farm-cartoon": {"vn": "Sunny 3D farm (Hay Day-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Fresh sunshine, friendly round shapes, plastic-toy shading, lush green plants.", "fit": "Farm, town builder, merge, decor, idle.", "avoid": "Serious battle.", "light": "Daytime sun.", "pal": "Green, sunny yellow, red roofs.", "ui": "Wooden boards, ribbons.", "pit": "Close to chunky 3D cartoon; the difference is mostly the daytime scene and plants.", "genres": "farm, town builder, merge", "themes": "farm, countryside", "game": {"name": "Harvest Hustle", "rule": "Swipe to mow, gather the harvest and fill orders before the season ends.", "why": "A sunny farm = a feeling of caring and growth.", "meta": "Farm, workshops, boat orders."}},
-"painted-mmo": {"vn": "Hand-painted 3D fantasy (MMO/Warcraft-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "3D shapes with hand-painted textures showing brush strokes, exaggerated architecture and armour, bold colours, dramatic warm light.", "fit": "RPG, fantasy strategy, card battle, tower defense.", "avoid": "Light casual, young kids.", "light": "Warm lamps, deep shadows.", "pal": "Wood brown, bronze gold, moss green, red.", "ui": "Carved stone or wood frames, crest shields.", "pit": "On the standard scene it comes out close to chunky 3D cartoon; stress \"visible brush strokes on textures\" and fantasy architecture.", "genres": "RPG, card battle, strategy", "themes": "high fantasy, orcs, knights", "game": {"name": "Rune Tavern", "rule": "1v1 card battles in a tavern: match 3-colour runes to summon troops.", "why": "Hand-painted MMO = a rich fantasy world for a card game.", "meta": "Decks, tavern, seasons."}},
-"hypercasual-3d": {"vn": "Minimal hyper-casual 3D (Voodoo-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Simple shapes, smooth matte surfaces, fresh flat colours, soft shadows, empty backgrounds that read instantly.", "fit": "Hyper/hybrid-casual, runner, crowd, io, physics.", "avoid": "Games that need a deep world.", "light": "Soft one-directional light.", "pal": "2–3 main colours, light background.", "ui": "Big-text UI, flat round buttons.", "pit": "The easiest to build real models for in Blender; fits the project's hybrid-casual direction.", "genres": "hyper/hybrid-casual, runner, crowd, io", "themes": "neutral, urban", "game": {"name": "Crowd Tide", "rule": "Drag the crowd through multiplier gates, sweep up lone people, crush the rival crowd.", "why": "Simple shapes make numbers easy to read; easy to build for real in Blender.", "meta": "Skins, cities, speed upgrades."}},
-"lowpoly": {"vn": "Low-poly 3D", "status": "New, test-rendered", "look": "Low-polygon 3D, flat single-colour faces, pastel, minimal.", "fit": "Puzzle, runner, idle, light 3D games (easy to build real models in Blender).", "avoid": "Subtle character expressions.", "light": "Soft pastel ambient light.", "pal": "Pastel, few colours.", "ui": "Flat, minimal UI.", "pit": "Long prompts lose the low-poly look. Keep it short, material in the first sentence.", "genres": "runner, puzzle, idle", "themes": "nature, neutral", "game": {"name": "Fox Trails", "rule": "A low-poly runner through seasonal forests; swipe to change paths and pick fruit for the fox cubs.", "why": "Low-poly is light and looks good at high speed.", "meta": "Fox den, new seasons."}},
-"pixel": {"vn": "16-bit pixel art", "status": "New, test-rendered", "look": "16-bit pixel art, clear square pixels, limited palette, dithering.", "fit": "Roguelite, retro action, idle, games for low-end devices.", "avoid": "When you need a material \"wow\".", "light": "Light drawn in pixels, no blur.", "pal": "32-colour palette.", "ui": "Pixel font, pixel frames.", "pit": "Long prompts produce ordinary paintings. Put \"PIXEL ART\" first and state the low resolution. Cut sprites must be downscaled to the exact pixel grid (nearest neighbour).", "genres": "roguelite, retro action, idle", "themes": "retro, dungeon", "game": {"name": "Dungeon Pocket", "rule": "One-finger roguelite: tap a tile to move, and monsters move one step each time you do.", "why": "Pixels read the grid clearly, great for roguelites.", "meta": "Character classes, rare gear."}},
-"voxel": {"vn": "Voxel (cubes)", "status": "New, test-rendered", "look": "Everything built from small cubes, like a voxel diorama.", "fit": "Builder, sandbox, idle, light 3D games (easy to build real models in MagicaVoxel).", "avoid": "Characters that need curves.", "light": "Warm light, blocky shadows.", "pal": "Anything, medium saturation.", "ui": "Blocky font, square buttons.", "pit": "Easily compared to a famous block game; keep the cubes small and detailed.", "genres": "sandbox, builder, idle", "themes": "blocks, adventure", "game": {"name": "Block Siege", "rule": "Throw rocks to break a voxel castle block by block; falling blocks crush the troops inside.", "why": "Breaking voxels block by block is the most satisfying.", "meta": "Build your own castle, catapult crew."}},
-"luxury-casino": {"vn": "Luxury casino (gold, gems)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Polished gold, sparkling gems, purple and red velvet, carved gilded frames, light flares.", "fit": "Slots, social casino, Coin Master-likes, premium merge, premium UI frames for any game.", "avoid": "Cozy, kids.", "light": "Stage lights, star glints on metal.", "pal": "Gold, deep purple, wine red, emerald.", "ui": "Gold frames, gem buttons, embossed gold lettering.", "pit": "Very strong for UI and frames; characters still come out cartoon, so use it as a secondary UI style if the game is not a casino.", "genres": "slots, casino, coin, premium merge", "themes": "Vegas, treasure, royalty", "game": {"name": "Golden Heist Spin", "rule": "Spin the lucky wheel for gold, use the gold to raid other players' vaults.", "why": "Gold and gems = the feeling of wealth and reward.", "meta": "Mansion, cards, events."}},
-"dark-fantasy": {"vn": "Dark fantasy (Diablo-like)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Rough detailed textures, torchlight and embers, desaturated colours with fiery orange accents, heavy shadows.", "fit": "Action RPG, roguelite, dungeon crawler, light horror.", "avoid": "Cozy, kids.", "light": "Torches, embers, fog.", "pal": "Stone grey, mud brown, fire orange, blood red.", "ui": "Rusty iron frames, engraved lettering.", "pit": "Cute monsters turn into scary ones: right for the style, but watch the age rating.", "genres": "action RPG, roguelite, dungeon", "themes": "gothic, demons, darkness", "game": {"name": "Torchbound", "rule": "You only see inside the torchlight; drag the light circle to dissolve ghosts, and torch oil is your health.", "why": "Darkness plus torchlight turns light into the mechanic.", "meta": "Sanctuary village, new torches."}},
-"scifi-hard": {"vn": "Hard-surface sci-fi (mech)", "status": "New, test-rendered (market styles batch 25/12)", "look": "Glossy armour plates, metal and carbon, glowing cyan energy lines, hologram HUD.", "fit": "Shooter, mech battle, sci-fi tower defense, strategy.", "avoid": "Cozy.", "light": "Cinematic rim light.", "pal": "Steel grey, cyan, warning orange.", "ui": "Hologram HUD, bevelled-corner frames.", "pit": "Organic characters turn into robots; to keep humans, write \"human cook in armour\".", "genres": "shooter, mech battle, sci-fi TD", "themes": "robots, space", "game": {"name": "Mech Drop", "rule": "Drag and drop mechs onto the battlefield, attach modules (guns, shields) mid-battle.", "why": "Hard metal plus holograms suits mech building.", "meta": "Hangar, rare modules."}},
-"neon": {"vn": "Neon synthwave", "status": "New, test-rendered", "look": "Glowing purple, pink and blue neon tubes on a glossy dark background, wet reflective streets.", "fit": "Arcade, rhythm, runner, sci-fi, fast battle.", "avoid": "Cozy, young kids.", "light": "Glow (bloom), dark background.", "pal": "Magenta pink, cyan, purple on black.", "ui": "Neon-outlined lettering.", "pit": "Comes out as illustration with neon lights rather than \"all neon\". To push it: \"everything drawn only with neon light lines\".", "genres": "arcade, rhythm, runner", "themes": "cyberpunk, synthwave", "game": {"name": "Neon Pulse Runner", "rule": "Tap on the beat to switch lanes and smash obstacles to synthwave music.", "why": "Neon glows in time with the music.", "meta": "Tracks, new cars."}}
+"claymation": {
+"vn": "Stop-motion clay",
+"status": "Used in a game: Wok & Roar",
+"look": "Characters sculpted from soft clay, with fingerprints and soft shadows, like a stop-motion cartoon.",
+"fit": "Fun games, cooking, cute monsters, casual battle, broad audience.",
+"avoid": "Dark or serious games; games that need lots of small text.",
+"light": "Warm studio light, soft shadows, slightly blurred background (depth of field) so characters pop.",
+"pal": "Warm colours with medium saturation: orange, red, purple, green; night-blue or cream background.",
+"ui": "Text and buttons are \"sculpted clay\" too (thick letters, cream outline, drop shadow). Font Lilita One.",
+"pit": "Food must say \"toy food sculpted from plasticine\", otherwise it comes out photoreal. This is the quality bar the user liked most (25/12).",
+"genres": "casual battle, cooking, party",
+"themes": "comedy, cute monsters, food",
+"game": {
+"name": "Wok & Roar",
+"rule": "Catch food in the wok, toss to cook, swipe up to throw it to hungry clay monsters; full monsters fall asleep.",
+"why": "Clay makes food and monsters feel \"squishable\" and they wiggle like stop-motion; squashing and bouncing feels good.",
+"meta": "Build night-market stalls, recipe book, new woks."
+}
+},
+"felt": {
+"vn": "Needle felt",
+"status": "Used: Knit Paws (felt pets), Wok & Roar (alt style)",
+"look": "Everything is a handmade needle-felted sculpture, fuzzy, soft-edged and warm.",
+"fit": "Cozy, puzzle, pets, gentle games, wool or sewing themes.",
+"avoid": "Fast action that needs sharp edges; small objects (the fuzz blurs them).",
+"light": "Soft diffuse light, few hard shadows.",
+"pal": "Warm pastels, cream, wood brown; avoid neon.",
+"ui": "Felt frames with stitching, round buttons like coat buttons.",
+"pit": "Shrunken objects lose detail easily; add a dark outline or shadow to separate them from the background. Details: research/knit-paws-art.md.",
+"genres": "puzzle, cozy, merge",
+"themes": "pets, wool, winter",
+"game": {
+"name": "Knit Paws (felt)",
+"rule": "Tap yarn spools in the right order to knit sweaters for cold pets.",
+"why": "Needle felt = warm, soft, right on the sewing theme.",
+"meta": "Collection of pets in sweaters, a cosy room."
+}
+},
+"crochet": {
+"vn": "Crochet pets (amigurumi)",
+"status": "New, test-rendered",
+"look": "Everything crocheted from cotton yarn, with clear stitches and plastic bead eyes.",
+"fit": "Cozy, puzzle, pets, wool themes (unlike needle felt: visible yarn, tidier).",
+"avoid": "Harsh action.",
+"light": "Warm, soft light.",
+"pal": "Warm yarn colours, cream, red, green.",
+"ui": "Crocheted lettering, buttons like balls of yarn.",
+"pit": "Works well on the first try. Small stitches stay readable better than felt.",
+"genres": "puzzle, cozy, merge",
+"themes": "pets, wool, toys",
+"game": {
+"name": "Knit Paws (crochet)",
+"rule": "Like Knit Paws: tap yarn spools to crochet rows of granny squares and give sweaters to amigurumi pets.",
+"why": "Each finished square is a real crochet square, so material and mechanic are one.",
+"meta": "Unlock new amigurumi pets, decorate the windowsill."
+}
+},
+"porcelain": {
+"vn": "Glazed porcelain",
+"status": "Used: Wok & Roar (alt style)",
+"look": "Glossy glazed porcelain figures, hand-painted blue and white patterns, sharp reflections.",
+"fit": "Luxury games, Asian themes, premium puzzle, decor idle.",
+"avoid": "Characters that need soft expressions.",
+"light": "Lights with sharp highlights so the glaze shines.",
+"pal": "Porcelain white, cobalt blue, gold accents.",
+"ui": "Porcelain frames with gold rims, blue and white patterns.",
+"pit": "Sometimes keeps the fur of the reference; write \"no fur texture\".",
+"genres": "puzzle, idle, decor",
+"themes": "Asia, luxury",
+"game": {
+"name": "Kintsugi Shop",
+"rule": "Fit broken vase shards (rotate, match edges) then pour gold into the cracks; fast fitting = combo.",
+"why": "Glossy porcelain plus kintsugi gold seams is a \"beautiful\" moment at the end of each level.",
+"meta": "Antique shop, vase collection by dynasty."
+}
+},
+"inflatable": {
+"vn": "Inflatable",
+"status": "New, test-rendered",
+"look": "Everything is inflatable plastic: puffy, wet-glossy, welded seams, air valves.",
+"fit": "Fun casual, party, physics, beach or pool, comedy battle.",
+"avoid": "Serious games.",
+"light": "Bright light, big white reflections.",
+"pal": "Saturated candy colours.",
+"ui": "Puffy balloon lettering.",
+"pit": "Long prompts lose the inflatable look; put the material in the first sentence. Great for a deflating effect when monsters \"die\".",
+"genres": "physics, party, casual battle",
+"themes": "beach, pool, comedy",
+"game": {
+"name": "Pool Party Brawl",
+"rule": "Inflate your pool toy to knock opponents out of the pool; over-inflate and it pops.",
+"why": "Inflatables = bouncy, puffy, deflating physics that is very funny.",
+"meta": "Float collection, decorated pool, weekly tournament."
+}
+},
+"paper": {
+"vn": "Layered cut paper",
+"status": "Used: Wok & Roar (alt style)",
+"look": "Images built from layers of cut coloured paper, clean cut edges, small shadows between layers, like a pop-up book.",
+"fit": "Fairy tales, puzzle, story games, book themes.",
+"avoid": "Characters that need to turn to many angles.",
+"light": "Light from one side so the shadows between paper layers read clearly.",
+"pal": "Solid, slightly muted paper colours (art paper).",
+"ui": "Stuck-on paper labels, zigzag edges.",
+"pit": "When a clay image is used as a layout reference, characters still look a bit \"sculpted\". For a clear paper look, generate from text only, without clay images.",
+"genres": "puzzle, storytelling",
+"themes": "fairy tale, books",
+"game": {
+"name": "Pop-up Siege",
+"rule": "Pull open pop-up book pages to raise walls and traps that block incoming paper monsters.",
+"why": "Layered paper = open the page and a world stands up.",
+"meta": "Book library (each book is a chapter)."
+}
+},
+"wood": {
+"vn": "Wooden toys",
+"status": "Used: Wok & Roar (alt style)",
+"look": "Turned and carved wooden toys, wood grain under glossy paint, jointed like wooden dolls.",
+"fit": "Cozy builder, kids' games, stacking, town builder.",
+"avoid": "Soft, furry creatures.",
+"light": "Warm sunlight, light reflections on paint.",
+"pal": "Toy-paint red, blue and yellow on raw wood.",
+"ui": "Carved wooden signs, buttons like painted blocks.",
+"pit": "Furry monsters still come out furry; describe \"smooth carved wood, no fur\".",
+"genres": "builder, puzzle, kids",
+"themes": "toys, village",
+"game": {
+"name": "Toy Town Domino",
+"rule": "Stack wooden toy blocks, then push one so the whole town topples in a chain onto the target.",
+"why": "Wood has weight and a clacking sound; stacking and toppling feels great.",
+"meta": "A growing toy town, new blocks."
+}
+},
+"vinyl": {
+"vn": "Vinyl toys",
+"status": "Used: Wok & Roar (alt style)",
+"look": "Collectible vinyl toys, smooth matte surface, simple chubby shapes.",
+"fit": "Gacha, character collecting, idle, casual.",
+"avoid": "Games that need a handmade feel.",
+"light": "Clean studio light, simple background.",
+"pal": "Candy colours, pastel or saturated; little detail.",
+"ui": "Glossy plastic buttons, rounded lettering.",
+"pit": "Close to common casual 3D, easy to look like competitors (per the Knit Paws research).",
+"genres": "gacha, idle, collecting",
+"themes": "toys, urban",
+"game": {
+"name": "Capsule Crew",
+"rule": "Open capsules to get vinyl toys, form a team of 3 for auto battles; duplicates upgrade.",
+"why": "Vinyl = collectible toys, fits gacha and showing off a collection.",
+"meta": "Display shelf, seasonal series."
+}
+},
+"origami": {
+"vn": "Origami",
+"status": "New, test-rendered",
+"look": "Characters and scenes folded from paper, sharp creases.",
+"fit": "Puzzle, folding or transforming games.",
+"avoid": "When characters need expressions.",
+"light": "Soft studio light.",
+"pal": "Solid coloured paper.",
+"ui": "Folded paper labels.",
+"pit": "The first try looked more like low-poly than folded paper. Redo with a short prompt if used.",
+"genres": "puzzle",
+"themes": "Japan, paper",
+"game": {
+"name": "Fold Beast",
+"rule": "Fold the paper along creases (swipe) into the animal the level needs: a boat to cross the river, a bird to fly over the gap.",
+"why": "Folding paper is the mechanic itself.",
+"meta": "Fold pattern book, rare patterned paper."
+}
+},
+"miniature": {
+"vn": "Tilt-shift miniature",
+"status": "Tried, NOT used",
+"look": "Hand-painted plastic models shot in macro.",
+"fit": "Not recommended.",
+"avoid": "Comes out almost identical to clay.",
+"pit": "Tried on 25/12 on Wok & Roar: characters looked like clay, not different enough. Only consider for scenes (diorama), not characters.",
+"genres": "-",
+"themes": "-",
+"game": {
+"name": "(not proposed)",
+"rule": "Grade C style, no dedicated game.",
+"why": "-",
+"meta": "-"
+}
+},
+"gouache": {
+"vn": "Storybook gouache",
+"status": "New, test-rendered",
+"look": "Gouache on paper like a classic children's book, visible brush strokes, warm slightly faded colours.",
+"fit": "Cozy, adventure, storytelling, cooking, exploration.",
+"avoid": "Games that need a 3D, solid feel.",
+"light": "Warm light, hand-painted shadows.",
+"pal": "Warm, muted: earth orange, brick red, night blue.",
+"ui": "Hand-painted lettering, paper frames.",
+"pit": "Works well on the first try.",
+"genres": "adventure, cozy, storytelling",
+"themes": "nature, fairy tale",
+"game": {
+"name": "Picnic Path",
+"rule": "Draw a trail for a group of animals going on a picnic through a storybook forest, avoiding rain and foxes.",
+"why": "Storybook gouache = a warm storytelling stroll.",
+"meta": "Picture album for each trip, new picnic baskets."
+}
+},
+"watercolor": {
+"vn": "Watercolour and ink",
+"status": "New, test-rendered",
+"look": "Loose black ink lines and watercolour washes on cream paper, with white paper left showing.",
+"fit": "Relaxing, puzzle, travel, journal, word games.",
+"avoid": "Levels crowded with objects (gets messy).",
+"light": "Bright, lots of white paper.",
+"pal": "Thin washes, mostly cream paper.",
+"ui": "Handwritten lettering, ink-line frames.",
+"pit": "The light background means objects need bold lines to read at small sizes.",
+"genres": "puzzle, relaxing, words",
+"themes": "travel, journal",
+"game": {
+"name": "Ink Haiku Travel",
+"rule": "Place words or shapes into frames to complete the watercolour painting of each travel spot.",
+"why": "Soft watercolour suits a slow, relaxing pace.",
+"meta": "Travel journal, collectible postcards."
+}
+},
+"oil": {
+"vn": "Fantasy oil painting",
+"status": "Used: Emberwing",
+"look": "Classic fantasy oil painting, thick brush strokes, warm firelight on a dark background.",
+"fit": "Fantasy, dragons, strategy, top-down games.",
+"avoid": "Kids' casual.",
+"light": "Strong contrast, fire or sunset light source.",
+"pal": "Earth brown, fiery orange-gold, night blue.",
+"ui": "Carved gold frames, old serif lettering.",
+"pit": "Top-down view, then slice the dragon into segments. Details: prototypes/emberwing/README.md.",
+"genres": "strategy, action, top-down",
+"themes": "fantasy, dragons, medieval",
+"game": {
+"name": "Emberwing",
+"rule": "Hold to fly the dragon and breathe fire, release to beat its wings and fan the flames across an oil-painted map.",
+"why": "Fire on a classic oil painting = a strong image.",
+"meta": "A growing gold hoard, dragon eggs."
+}
+},
+"ukiyoe": {
+"vn": "Japanese woodblock (ukiyo-e)",
+"status": "Used: Koi Ascendant",
+"look": "Japanese woodblock print: bold ink lines, flat colour areas, curling waves, yellowed washi paper.",
+"fit": "Eastern action, yokai, fish, samurai, rhythm.",
+"avoid": "Modern or sci-fi games.",
+"light": "No 3D lighting; depth comes from layers and lines.",
+"pal": "Prussian blue, vermilion, paper cream, ink black.",
+"ui": "Scroll frames, red seals. Fonts Potta One + Shippori Mincho B1.",
+"pit": "Bending characters must be cut into many slices (18 slices for the fish). Details: prototypes/koi-ascendant/README.md.",
+"genres": "action, rhythm",
+"themes": "Japan, yokai, sea",
+"game": {
+"name": "Koi Ascendant",
+"rule": "Hold to dive, release so the koi leaps and smashes yokai in chains, climbing the Dragon Gate.",
+"why": "Ukiyo-e waves and the koi-turns-dragon legend are ready-made symbols.",
+"meta": "Shrine pond, new koi breeds."
+}
+},
+"stained-glass": {
+"vn": "Cathedral stained glass",
+"status": "Used: Shatterlight",
+"look": "Gothic stained glass, black lead lines, light shining through, shattering into shards.",
+"fit": "Action with shatter effects, dark fantasy, roguelite.",
+"avoid": "Cozy.",
+"light": "Backlit glass, dark background.",
+"pal": "Ruby red, sapphire blue, emerald, amber on black.",
+"ui": "Gothic stone frames, serif lettering.",
+"pit": "Render on a flat #1c1c1c background, then remove the background locally. Details: prototypes/shatterlight/README.md.",
+"genres": "action, roguelite",
+"themes": "gothic, cathedral",
+"game": {
+"name": "Shatterlight",
+"rule": "Dash through stained-glass monsters; flying shards break the next ones in a chain.",
+"why": "Breaking glass = the most satisfying visual and sound feedback.",
+"meta": "Restore the cathedral window shard by shard."
+}
+},
+"art-nouveau": {
+"vn": "Art Nouveau (Mucha)",
+"status": "Used: Maestra",
+"look": "Art Nouveau illustration: soft curves, ornamental borders, gold, like a Mucha poster.",
+"fit": "Music, rhythm, theatre, elegant feminine games.",
+"avoid": "Rough action.",
+"light": "Stage light, ornamental halos.",
+"pal": "Gold, moss green, wine red, cream.",
+"ui": "Curved ornamental frames, fonts Cinzel Decorative + Marcellus.",
+"pit": "Details: prototypes/maestro/README.md.",
+"genres": "rhythm, music",
+"themes": "theatre, elegance",
+"game": {
+"name": "Maestra",
+"rule": "Swipe on the beat to call strings, brass and drums to fight back the army of silence.",
+"why": "Art Nouveau = theatre and musical curves.",
+"meta": "Restore the opera house."
+}
+},
+"sunset-painted": {
+"vn": "Hand-painted sunset",
+"status": "Used: Beacon Isle (from the user's reference image)",
+"look": "Hand-painted cartoon illustration, pink-orange sunset sky, seaside city.",
+"fit": "Base defence, city building, adventure.",
+"avoid": "Games that need a physical material.",
+"light": "Warm sunset, pink-orange gradient sky.",
+"pal": "Pink, orange, light purple, sea blue.",
+"ui": "Clean, modern round buttons.",
+"pit": "Original reference image: prototypes/beacon-isle/assets/gdd/style-ref.jpg.",
+"genres": "base defence, city builder",
+"themes": "island, sunset, war",
+"game": {
+"name": "Beacon Isle",
+"rule": "Build the island by day; by night run the hero to the gaps to defend.",
+"why": "A hand-painted sunset gives the feel of a long campaign, warm and melancholic.",
+"meta": "1,000 days, a growing island."
+}
+},
+"anime-cel": {
+"vn": "3D anime cel-shade (open-world gacha)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Slender 3D anime characters, big glossy eyes, sharp two-tone shading, rim light, flowing hair and cloth, glow effects.",
+"fit": "Gacha RPG, action RPG, character collecting, long stories.",
+"avoid": "Hyper-casual; solo devs who need many characters (real 3D is very costly).",
+"light": "Rim light, bloom, shimmering sunset or night sky.",
+"pal": "Clear bright colours, gold, jade, vermilion.",
+"ui": "Gold winged frames, glowing round skill buttons.",
+"pit": "The standard scene (cartoon monsters) pulls images towards cartoon. Describe the hero as an \"anime hero\" and write \"3D ANIME TOON-SHADER RENDER\" in the first sentence. It was right on the second try.",
+"genres": "gacha RPG, action RPG",
+"themes": "fantasy, adventure",
+"game": {
+"name": "Skyward Chef Gacha",
+"rule": "Cook dish combos (match 3) to trigger the skills of an anime chef team fighting monsters.",
+"why": "3D anime = beautiful characters to collect; gacha sells characters.",
+"meta": "Character gacha, flying restaurant, story."
+}
+},
+"toon": {
+"vn": "Cel-shaded toon",
+"status": "New, test-rendered",
+"look": "Anime-style shaded 3D: black outlines, sharp two-tone shading, vivid colours.",
+"fit": "Action, battle, young audience.",
+"avoid": "Cozy, handmade.",
+"light": "Hard two-tone shadows.",
+"pal": "Highly saturated.",
+"ui": "Bold outlined lettering, speed effects.",
+"pit": "Comes out close to common casual illustration; stress \"bold outlines\".",
+"genres": "action, battle",
+"themes": "fantasy, teens",
+"game": {
+"name": "Brawl Lane",
+"rule": "Swipe to pick a lane, toon heroes fight on their own; combine skill cards mid-battle.",
+"why": "Toon cel-shading reads fast action clearly.",
+"meta": "New heroes, seasons."
+}
+},
+"chibi-gacha": {
+"vn": "2D chibi gacha",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Super cute characters with big heads and tiny bodies, clean coloured outlines, light cel shading, pastels, sparkles.",
+"fit": "Gacha, idle RPG, merge, collecting, puzzle RPG.",
+"avoid": "Dark games.",
+"light": "Even light, few shadows.",
+"pal": "Pastel pink, mint green, cream yellow.",
+"ui": "Rounded frames, star stickers.",
+"pit": "Side characters come out chibi well; the main character sometimes turns into a normal cartoon. Stress \"huge heads, tiny bodies\".",
+"genres": "gacha, idle RPG, merge",
+"themes": "cute, fantasy",
+"game": {
+"name": "Chibi Pocket Inn",
+"rule": "Merge items to serve chibi guests; happy guests join your idle adventure team.",
+"why": "Chibi = cute, fits idle + collecting.",
+"meta": "Expanding inn, rare characters."
+}
+},
+"rubber-hose": {
+"vn": "1930s cartoon (rubber hose, Cuphead-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Hand-inked lines, pie-cut eyes, bendy limbs, white gloves, sepia film grain, watercolour backgrounds.",
+"fit": "Boss rush, platformer, run and gun, rhythm, comedy battle.",
+"avoid": "Games that need bright modern colours.",
+"light": "Flat light, film grain, dark vignette.",
+"pal": "Sepia, cream, brick red, pale blue.",
+"ui": "Silent-film title cards, old ornamental frames.",
+"pit": "Very distinctive and instantly recognisable. Animation needs many frames to feel right.",
+"genres": "boss rush, platformer, rhythm",
+"themes": "vintage, comedy",
+"game": {
+"name": "Boss Bakery 1930",
+"rule": "Each level is a pastry boss fight; throw cakes on the jazz beat and dodge attacks.",
+"why": "Rubber hose = bosses dancing to the music, full of character.",
+"meta": "Bakery, boss recipes."
+}
+},
+"flat-vector": {
+"vn": "Minimal flat vector",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Clean geometric shapes, no outlines, flat colours with soft gradients, long soft shadows.",
+"fit": "Puzzle, 2D hyper-casual, idle, educational games, word games.",
+"avoid": "When you need a material \"wow\".",
+"light": "No real lighting needed, long shadows.",
+"pal": "Few colours, clear contrast.",
+"ui": "Flat UI, single-colour icons.",
+"pit": "Easy to rebuild in SVG (but still design it first, never improvise art in code).",
+"genres": "puzzle, hyper-casual, idle",
+"themes": "minimal, modern",
+"game": {
+"name": "Metro Knots",
+"rule": "Connect same-coloured stations with non-crossing lines before passengers overflow.",
+"why": "Flat vector = clarity for line-connecting puzzles.",
+"meta": "New cities, daily mode."
+}
+},
+"kawaii-2d": {
+"vn": "2D casual kawaii",
+"status": "New, test-rendered",
+"look": "Round chubby characters with dot eyes and pink cheeks, soft outlines, flat shading with highlights, fresh colours; UI of cream wooden boards with thick orange outlines.",
+"fit": "Casual puzzle, sort and pen puzzles, merge, farm, idle, broad audience.",
+"avoid": "Serious, dark games.",
+"light": "Even daylight.",
+"pal": "Grass green, cream, orange, pink.",
+"ui": "Use the \"Cream wood casual\" UI kit (ui-wood-cream).",
+"pit": "Works well on the first try. Don't confuse it with outlined 3D toon games (Meadow Roundup is 3D, see toon-outline-3d).",
+"genres": "casual puzzle, merge, farm, idle",
+"themes": "farm, pets, cute",
+"game": {
+"name": "Pen Pals Sort",
+"rule": "Tap round animals to herd them into pens of the same kind; full pens unlock new animals.",
+"why": "Round kawaii animals read easily, great for sort puzzles.",
+"meta": "A growing farm, animal collection."
+}
+},
+"toon-outline-3d": {
+"vn": "Flat-shaded outlined 3D toon (Meadow Roundup)",
+"status": "In use: Meadow Roundup (the studio's game)",
+"look": "Chubby round 3D animals with big faces (based on reworked Kenney Cube Pets), flat colours with almost no shading and no real materials; each object has an outline in a darker shade of its own colour (not a shared black outline), and the outline thickens when zooming. Scene: a floating island in blue sky, earth cliffs on both sides, grass, yellow wooden fences, haystacks, bushes. Fresh, bright, slightly pastel colours.",
+"fit": "Casual puzzle, sort and pen, farm, merge, idle, animal collecting; real lightweight models are feasible (Kenney + Blender).",
+"avoid": "Games that need a material wow or a dark mood.",
+"light": "Almost no shadows; bright blue sky, white clouds.",
+"pal": "Fresh, bright, slightly pastel: grass green, straw yellow, barn red, sky blue.",
+"ui": "2D UI per Figma: cream wooden boards and frames with leaf decorations in the corners; glossy candy buttons with cream-gold rims (green, blue, purple); red dot for move counts; font Fredoka Bold, brown text on cream, white text on coloured buttons. Closest UI kit: ui-wood-cream.",
+"pit": "At first I mistook it for 2D kawaii; it is 3D. The exact description is in VIEN-CHUAN.md of the Meadow Roundup project (outside this project). The sample image is the standard scene drawn in this style, not a real game screenshot.",
+"genres": "casual puzzle, farm, merge, idle",
+"themes": "farm, pets, floating island",
+"game": {
+"name": "Meadow Roundup",
+"rule": "(the studio's game) Herd 3D animals into pens on a floating island.",
+"why": "It is the style in use.",
+"meta": "Floating islands unlock one by one."
+}
+},
+"chunky-3d": {
+"vn": "Chunky 3D cartoon (Supercell-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Big heads and big hands, exaggerated proportions, hand-painted textures on 3D shapes, tidy shadows, silhouettes that read from afar.",
+"fit": "Strategy, PvP battle, tower defense, idle army.",
+"avoid": "Subtle cozy, art games.",
+"light": "Warm sunlight, soft AO.",
+"pal": "Warm saturated: red, blue, yellow, grass green.",
+"ui": "Thick raised buttons, black-outlined lettering, wood or stone banners.",
+"pit": "Looks very much like the mobile mainstream; easy to blend in with competitors, needs a unique hook (colour, theme).",
+"genres": "strategy, PvP, tower defense",
+"themes": "medieval fantasy, warriors",
+"game": {
+"name": "Gate Lords",
+"rule": "Drag and drop multiply/add gates for a chunky army to run through, then hit the enemy towers.",
+"why": "Chunky 3D cartoon reads big crowds clearly, fits PvP battle.",
+"meta": "Troop cards, castle, alliances."
+}
+},
+"glossy-candy": {
+"vn": "Glossy candy 3D (top match-3)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Surfaces glossy like plastic candy, saturated colours, puffy round shapes, strong white highlights.",
+"fit": "Match-3, casual puzzle, merge, decor.",
+"avoid": "Serious games.",
+"light": "Bright, big white highlights.",
+"pal": "Vivid candy colours.",
+"ui": "Puffy glossy buttons, candy lettering.",
+"pit": "On the standard scene it comes out close to chunky 3D cartoon; best for items and puzzle tiles rather than characters.",
+"genres": "match-3, merge, decor",
+"themes": "candy, royalty, home",
+"game": {
+"name": "Jelly Royale Merge",
+"rule": "Merge candies to open rooms in a candy castle; each room has a puzzle level.",
+"why": "Glossy candy = an eye-pleasing reward when tiles pop.",
+"meta": "Castle decorating, seasonal events."
+}
+},
+"farm-cartoon": {
+"vn": "Sunny 3D farm (Hay Day-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Fresh sunshine, friendly round shapes, plastic-toy shading, lush green plants.",
+"fit": "Farm, town builder, merge, decor, idle.",
+"avoid": "Serious battle.",
+"light": "Daytime sun.",
+"pal": "Green, sunny yellow, red roofs.",
+"ui": "Wooden boards, ribbons.",
+"pit": "Close to chunky 3D cartoon; the difference is mostly the daytime scene and plants.",
+"genres": "farm, town builder, merge",
+"themes": "farm, countryside",
+"game": {
+"name": "Harvest Hustle",
+"rule": "Swipe to mow, gather the harvest and fill orders before the season ends.",
+"why": "A sunny farm = a feeling of caring and growth.",
+"meta": "Farm, workshops, boat orders."
+}
+},
+"painted-mmo": {
+"vn": "Hand-painted 3D fantasy (MMO/Warcraft-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "3D shapes with hand-painted textures showing brush strokes, exaggerated architecture and armour, bold colours, dramatic warm light.",
+"fit": "RPG, fantasy strategy, card battle, tower defense.",
+"avoid": "Light casual, young kids.",
+"light": "Warm lamps, deep shadows.",
+"pal": "Wood brown, bronze gold, moss green, red.",
+"ui": "Carved stone or wood frames, crest shields.",
+"pit": "On the standard scene it comes out close to chunky 3D cartoon; stress \"visible brush strokes on textures\" and fantasy architecture.",
+"genres": "RPG, card battle, strategy",
+"themes": "high fantasy, orcs, knights",
+"game": {
+"name": "Rune Tavern",
+"rule": "1v1 card battles in a tavern: match 3-colour runes to summon troops.",
+"why": "Hand-painted MMO = a rich fantasy world for a card game.",
+"meta": "Decks, tavern, seasons."
+}
+},
+"hypercasual-3d": {
+"vn": "Minimal hyper-casual 3D (Voodoo-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Simple shapes, smooth matte surfaces, fresh flat colours, soft shadows, empty backgrounds that read instantly.",
+"fit": "Hyper/hybrid-casual, runner, crowd, io, physics.",
+"avoid": "Games that need a deep world.",
+"light": "Soft one-directional light.",
+"pal": "2–3 main colours, light background.",
+"ui": "Big-text UI, flat round buttons.",
+"pit": "The easiest to build real models for in Blender; fits the project's hybrid-casual direction.",
+"genres": "hyper/hybrid-casual, runner, crowd, io",
+"themes": "neutral, urban",
+"game": {
+"name": "Crowd Tide",
+"rule": "Drag the crowd through multiplier gates, sweep up lone people, crush the rival crowd.",
+"why": "Simple shapes make numbers easy to read; easy to build for real in Blender.",
+"meta": "Skins, cities, speed upgrades."
+}
+},
+"lowpoly": {
+"vn": "Low-poly 3D",
+"status": "New, test-rendered",
+"look": "Low-polygon 3D, flat single-colour faces, pastel, minimal.",
+"fit": "Puzzle, runner, idle, light 3D games (easy to build real models in Blender).",
+"avoid": "Subtle character expressions.",
+"light": "Soft pastel ambient light.",
+"pal": "Pastel, few colours.",
+"ui": "Flat, minimal UI.",
+"pit": "Long prompts lose the low-poly look. Keep it short, material in the first sentence.",
+"genres": "runner, puzzle, idle",
+"themes": "nature, neutral",
+"game": {
+"name": "Fox Trails",
+"rule": "A low-poly runner through seasonal forests; swipe to change paths and pick fruit for the fox cubs.",
+"why": "Low-poly is light and looks good at high speed.",
+"meta": "Fox den, new seasons."
+}
+},
+"pixel": {
+"vn": "16-bit pixel art",
+"status": "New, test-rendered",
+"look": "16-bit pixel art, clear square pixels, limited palette, dithering.",
+"fit": "Roguelite, retro action, idle, games for low-end devices.",
+"avoid": "When you need a material \"wow\".",
+"light": "Light drawn in pixels, no blur.",
+"pal": "32-colour palette.",
+"ui": "Pixel font, pixel frames.",
+"pit": "Long prompts produce ordinary paintings. Put \"PIXEL ART\" first and state the low resolution. Cut sprites must be downscaled to the exact pixel grid (nearest neighbour).",
+"genres": "roguelite, retro action, idle",
+"themes": "retro, dungeon",
+"game": {
+"name": "Dungeon Pocket",
+"rule": "One-finger roguelite: tap a tile to move, and monsters move one step each time you do.",
+"why": "Pixels read the grid clearly, great for roguelites.",
+"meta": "Character classes, rare gear."
+}
+},
+"voxel": {
+"vn": "Voxel (cubes)",
+"status": "New, test-rendered",
+"look": "Everything built from small cubes, like a voxel diorama.",
+"fit": "Builder, sandbox, idle, light 3D games (easy to build real models in MagicaVoxel).",
+"avoid": "Characters that need curves.",
+"light": "Warm light, blocky shadows.",
+"pal": "Anything, medium saturation.",
+"ui": "Blocky font, square buttons.",
+"pit": "Easily compared to a famous block game; keep the cubes small and detailed.",
+"genres": "sandbox, builder, idle",
+"themes": "blocks, adventure",
+"game": {
+"name": "Block Siege",
+"rule": "Throw rocks to break a voxel castle block by block; falling blocks crush the troops inside.",
+"why": "Breaking voxels block by block is the most satisfying.",
+"meta": "Build your own castle, catapult crew."
+}
+},
+"luxury-casino": {
+"vn": "Luxury casino (gold, gems)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Polished gold, sparkling gems, purple and red velvet, carved gilded frames, light flares.",
+"fit": "Slots, social casino, Coin Master-likes, premium merge, premium UI frames for any game.",
+"avoid": "Cozy, kids.",
+"light": "Stage lights, star glints on metal.",
+"pal": "Gold, deep purple, wine red, emerald.",
+"ui": "Gold frames, gem buttons, embossed gold lettering.",
+"pit": "Very strong for UI and frames; characters still come out cartoon, so use it as a secondary UI style if the game is not a casino.",
+"genres": "slots, casino, coin, premium merge",
+"themes": "Vegas, treasure, royalty",
+"game": {
+"name": "Golden Heist Spin",
+"rule": "Spin the lucky wheel for gold, use the gold to raid other players' vaults.",
+"why": "Gold and gems = the feeling of wealth and reward.",
+"meta": "Mansion, cards, events."
+}
+},
+"dark-fantasy": {
+"vn": "Dark fantasy (Diablo-like)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Rough detailed textures, torchlight and embers, desaturated colours with fiery orange accents, heavy shadows.",
+"fit": "Action RPG, roguelite, dungeon crawler, light horror.",
+"avoid": "Cozy, kids.",
+"light": "Torches, embers, fog.",
+"pal": "Stone grey, mud brown, fire orange, blood red.",
+"ui": "Rusty iron frames, engraved lettering.",
+"pit": "Cute monsters turn into scary ones: right for the style, but watch the age rating.",
+"genres": "action RPG, roguelite, dungeon",
+"themes": "gothic, demons, darkness",
+"game": {
+"name": "Torchbound",
+"rule": "You only see inside the torchlight; drag the light circle to dissolve ghosts, and torch oil is your health.",
+"why": "Darkness plus torchlight turns light into the mechanic.",
+"meta": "Sanctuary village, new torches."
+}
+},
+"scifi-hard": {
+"vn": "Hard-surface sci-fi (mech)",
+"status": "New, test-rendered (market styles batch 25/12)",
+"look": "Glossy armour plates, metal and carbon, glowing cyan energy lines, hologram HUD.",
+"fit": "Shooter, mech battle, sci-fi tower defense, strategy.",
+"avoid": "Cozy.",
+"light": "Cinematic rim light.",
+"pal": "Steel grey, cyan, warning orange.",
+"ui": "Hologram HUD, bevelled-corner frames.",
+"pit": "Organic characters turn into robots; to keep humans, write \"human cook in armour\".",
+"genres": "shooter, mech battle, sci-fi TD",
+"themes": "robots, space",
+"game": {
+"name": "Mech Drop",
+"rule": "Drag and drop mechs onto the battlefield, attach modules (guns, shields) mid-battle.",
+"why": "Hard metal plus holograms suits mech building.",
+"meta": "Hangar, rare modules."
+}
+},
+"neon": {
+"vn": "Neon synthwave",
+"status": "New, test-rendered",
+"look": "Glowing purple, pink and blue neon tubes on a glossy dark background, wet reflective streets.",
+"fit": "Arcade, rhythm, runner, sci-fi, fast battle.",
+"avoid": "Cozy, young kids.",
+"light": "Glow (bloom), dark background.",
+"pal": "Magenta pink, cyan, purple on black.",
+"ui": "Neon-outlined lettering.",
+"pit": "Comes out as illustration with neon lights rather than \"all neon\". To push it: \"everything drawn only with neon light lines\".",
+"genres": "arcade, rhythm, runner",
+"themes": "cyberpunk, synthwave",
+"game": {
+"name": "Neon Pulse Runner",
+"rule": "Tap on the beat to switch lanes and smash obstacles to synthwave music.",
+"why": "Neon glows in time with the music.",
+"meta": "Tracks, new cars."
+}
+},
+"pixel-dark": {
+"vn": "Dark roguelike pixel",
+"status": "New (26/12), drawn for ARES-3",
+"look": "Dark-toned 16-bit pixel art: rust-red ground, violet-blue shadows; only bullets, XP gems, enemies and effects glow. Indie roguelike feel, big hordes stay readable.",
+"fit": "Roguelike, survivor-like, bullet heaven, dungeon, solo-dev games (cheap, fast assets).",
+"avoid": "Games that need a \"wow\" material, or bright kids' casual (use regular pixel).",
+"light": "Dark background, light comes from bullets, explosions and glowing enemies; no blur.",
+"pal": "Rust red, night violet-blue, glowing orange, XP green, cyan.",
+"ui": "Rusty pixel metal frames, 2-pixel borders, orange buttons, pixel font.",
+"pit": "Keep prompts short with \"PIXEL ART\" first. The hero must be bigger (about 1/6 of the width) and a different colour from enemies or it gets lost. In a 3D game: render at low resolution + nearest neighbour + limited palette.",
+"genres": "roguelike, survivor-like, bullet heaven, dungeon",
+"themes": "sci-fi, dark, alien",
+"game": {
+"name": "ARES-3: Mars Grafts",
+"rule": "A lone mech on Mars auto-fires; at night alien hordes swarm in; defeat bosses to graft their parts onto the mech.",
+"why": "Dark pixel keeps hordes, bullets and XP gems clearest on a small screen; it is the native language of roguelikes.",
+"meta": "ARES station: loadout, upgrades, maintenance, logs; mission and survival modes."
+}
+},
+"fog-3d": {
+"vn": "Sharp-edged 3D with fog",
+"status": "New (26/12), drawn for ARES-3",
+"look": "Minimal 3D with angular shapes, flat untextured colours, thick fog and volumetric light; a lonely feeling on an alien planet.",
+"fit": "3D roguelike, exploration, survival, sci-fi, games that need atmosphere.",
+"avoid": "Small screens with small characters (they sink into the fog); bright casual.",
+"light": "Thick depth fog, volumetric light shafts, big moon; the hero has a cyan rim light to stand out.",
+"pal": "Red-violet haze, red-brown rock, glowing orange enemies, cyan accents.",
+"ui": "Thin minimal UI: cut-corner frames, glowing cyan lines on dark glass, orange accents.",
+"pit": "The hero sinks easily: add a rim light and make it about 1/5 of the width. On the standard scene monsters stay rounded; write \"angular faceted\". Easy to build directly in Three.js (fog + flat shading).",
+"genres": "3D roguelike, survival, exploration",
+"themes": "sci-fi, alien planet, lonely",
+"game": {
+"name": "ARES-3: Mars Grafts",
+"rule": "A lone mech on Mars auto-fires; at night alien hordes swarm in; defeat bosses to graft their parts onto the mech.",
+"why": "Fog and a big moon give the lonely mood of the story; close to the current low-poly build so fewer changes.",
+"meta": "ARES station: loadout, upgrades, maintenance, logs; mission and survival modes."
+}
+}
 }

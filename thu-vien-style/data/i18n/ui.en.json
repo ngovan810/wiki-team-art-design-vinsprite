@@ -34,5 +34,11 @@
 },
 "ui-dark-gothic": {
 "vn": "UI kit: Dark gothic"
+},
+"ui-pixel-scifi": {
+"vn": "UI kit: Dark sci-fi pixel"
+},
+"ui-scifi-thin": {
+"vn": "UI kit: Thin minimal sci-fi"
 }
 }
